@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>누리클라우드 — 중소 제조사를 위한 재고·생산 관리</title>
+<meta name="description" content="입출고를 찍으면 재고가 바로 맞춰지는 제조 현장 클라우드. 재고·생산 일정·원가 리포트를 한 화면에서. 샘플 템플릿입니다.">
+<meta name="theme-color" content="#0c1526">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/samples.css">
+<style>
+  /* ---- 회사 소개형 전용 ---- */
+  .company-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(760px 420px at 88% -10%, rgba(27, 77, 255, .45), transparent 62%),
+      #0c1526;
+    color: #fff;
+    padding: 84px 0 76px;
+  }
+  .company-hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(600px 380px at 20% 30%, #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(600px 380px at 20% 30%, #000, transparent 75%);
+    pointer-events: none;
+  }
+  .company-hero .s-wrap { position: relative; z-index: 1; }
+  .ch-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+  .ch-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+    color: #a9bdff;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.05);
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .company-hero h1 {
+    margin-top: 20px;
+    font-size: clamp(32px, 4.6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.16;
+  }
+  .company-hero h1 em { color: #8faeff; font-style: normal; }
+  .company-hero .s-lead { color: rgba(255,255,255,.72); max-width: 460px; }
+  .ch-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .ch-actions .s-btn--ghost { color: #fff; border-color: rgba(255,255,255,.28); }
+  .ch-actions .s-btn--ghost:hover { border-color: #fff; }
+  .ch-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 13px; color: rgba(255,255,255,.58); }
+  .ch-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .ch-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #6f93ff; }
+
+  .dash {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.85);
+    overflow: hidden;
+    color: #0d1526;
+    transform: rotate(-1.2deg);
+  }
+  .dash-top { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid #edf0f5; }
+  .dash-top i { width: 7px; height: 7px; border-radius: 50%; background: #dfe4ec; }
+  .dash-top span { margin-left: 6px; font-size: 11px; color: #8a94a3; font-weight: 600; }
+  .dash-body { padding: 18px 18px 20px; }
+  .dash-title { font-size: 12px; font-weight: 700; color: #6b7688; }
+  .dash-big { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+  .dash-big strong { font-size: 28px; font-weight: 800; letter-spacing: -.04em; }
+  .dash-big small { font-size: 11px; font-weight: 700; color: #1b9e6a; background: #e6f7ef; border-radius: 5px; padding: 2px 6px; }
+  .dash-chart { display: flex; align-items: flex-end; gap: 5px; height: 62px; margin-top: 16px; }
+  .dash-chart i { flex: 1; border-radius: 3px 3px 0 0; background: #dbe4ff; }
+  .dash-chart i:nth-child(3n) { background: #1b4dff; }
+  .dash-rows { margin-top: 16px; border-top: 1px solid #eef1f6; }
+  .dash-rows div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f4f6fa; font-size: 11.5px; color: #5a6577; }
+  .dash-rows div:last-child { border-bottom: 0; }
+  .dash-rows b { color: #0d1526; font-weight: 700; }
+  .dash-float {
+    position: absolute;
+    right: -14px;
+    bottom: -18px;
+    background: #fff;
+    color: #0d1526;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 20px 40px -22px rgba(0,0,0,.7);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .dash-float::before {
+    content: ""; width: 16px; height: 16px; border-radius: 50%;
+    background: #1b4dff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 9px no-repeat;
+  }
+  .dash-wrap { position: relative; }
+
+  .service-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+  .service-card .tag {
+    display: inline-block; margin-top: 16px; font-size: 11.5px; font-weight: 700;
+    color: var(--s-accent); background: var(--s-accent-soft); border-radius: 5px; padding: 3px 8px;
+  }
+
+  .why-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 48px; align-items: start; }
+  .why-list { display: grid; gap: 22px; }
+  .why-list li { display: flex; gap: 14px; }
+  .why-list .ico {
+    flex: none; width: 38px; height: 38px; border-radius: 10px;
+    background: var(--s-accent-soft); color: var(--s-accent); display: grid; place-items: center;
+  }
+  .why-list strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .why-list p { margin-top: 3px; font-size: 14.5px; color: var(--s-muted); line-height: 1.65; }
+
+  .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: start; }
+  .info-list { display: grid; gap: 0; border-top: 1px solid var(--s-line); }
+  .info-list div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--s-line); font-size: 14.5px; }
+  .info-list dt { color: var(--s-muted); font-weight: 600; }
+  .info-list dd { margin: 0; color: var(--s-fg); }
+  .map-box {
+    margin-top: 18px;
+    height: 150px;
+    border-radius: 14px;
+    background:
+      linear-gradient(90deg, transparent 46%, #e8edf6 46%, #e8edf6 54%, transparent 54%),
+      linear-gradient(0deg, transparent 58%, #e8edf6 58%, #e8edf6 64%, transparent 64%),
+      #f4f7fc;
+    border: 1px solid var(--s-line);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-box::after {
+    content: "누리빌딩";
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--s-accent); color: #fff;
+    font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px;
+    box-shadow: 0 8px 18px -8px rgba(27,77,255,.9);
+  }
+  @media (max-width: 900px) {
+    .ch-grid, .why-grid, .visit { grid-template-columns: 1fr; gap: 36px; }
+    .company-hero { padding: 60px 0 64px; }
+    .dash { transform: none; max-width: 460px; }
+    .dash-float { right: 10px; }
+  }
+</style>
+</head>
+<body class="sample theme-company">
+
+<!-- 샘플 복귀 바 -->
+<div class="sample-bar">
+  <div class="wrap">
+    <a href="../index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      스튜디오로 돌아가기
+    </a>
+    <span class="sample-tag">샘플 템플릿 · 회사 소개형</span>
+  </div>
+</div>
+
+<header class="s-header">
+  <div class="s-wrap">
+    <nav class="s-brand" aria-label="누리클라우드">
+      <span class="mark" aria-hidden="true">N</span>
+      누리클라우드
+    </nav>
+    <nav class="s-nav" aria-label="주요 메뉴">
+      <a href="#service">서비스</a>
+      <a href="#why">왜 누리인가</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="s-btn s-btn--sm" href="#contact">도입 상담</a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="company-hero">
+    <div class="s-wrap">
+      <div class="ch-grid">
+        <div>
+          <span class="ch-kicker">중소 제조사를 위한 재고·생산 클라우드</span>
+          <h1>재고는 <em>실시간</em>으로,<br>보고서는 자동으로.</h1>
+          <p class="s-lead">엑셀과 수기 장부로 버티던 재고·생산 관리를 한 화면으로 옮겨 드립니다. 설치도, 서버도 필요 없습니다.</p>
+          <div class="ch-actions">
+            <a class="s-btn" href="#contact">무료 상담 신청</a>
+            <a class="s-btn s-btn--ghost" href="#service">서비스 살펴보기</a>
+          </div>
+          <div class="ch-meta">
+            <span>도입 상담 3일 내</span>
+            <span>엑셀 그대로 이전</span>
+            <span>국내 서버 · 자동 백업</span>
+          </div>
+        </div>
+
+        <div class="dash-wrap">
+          <div class="dash" aria-hidden="true">
+            <div class="dash-top"><i></i><i></i><i></i><span>nuriclo.kr / 재고 현황</span></div>
+            <div class="dash-body">
+              <div class="dash-title">이번 달 출고</div>
+              <div class="dash-big"><strong>1,284건</strong><small>+12%</small></div>
+              <div class="dash-chart">
+                <i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i>
+                <i style="height:66%"></i><i style="height:58%"></i><i style="height:78%"></i>
+                <i style="height:62%"></i><i style="height:88%"></i><i style="height:72%"></i>
+                <i style="height:96%"></i><i style="height:80%"></i><i style="height:100%"></i>
+              </div>
+              <div class="dash-rows">
+                <div><span>A-12 알루미늄 커버</span><b>320 EA</b></div>
+                <div><span>B-04 모터 하우징</span><b>128 EA</b></div>
+                <div><span>납기 지연 위험</span><b style="color:#e8583c">2건</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-float">입출고 등록 완료 · 재고 자동 반영</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 서비스 -->
+  <section class="s-sec" id="service">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">Service</span>
+        <h2 class="s-h2">현장에서 매일 쓰는 세 가지</h2>
+        <p class="s-lead">거창한 기능보다, 매일 손으로 하던 일을 줄이는 데 집중했습니다.</p>
+      </div>
+      <div class="s-grid-3">
+        <article class="s-card service-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          </div>
+          <h3>재고 관리</h3>
+          <p>입출고를 한 번 찍으면 재고 수량이 바로 맞춰집니다. 창고별, 품목별로 지금 몇 개가 있는지 실시간으로 확인하세요.</p>
+          <span class="tag">실시간 재고</span>
+        </article>
+
+        <article class="s-card service-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16h6"/></svg>
+          </div>
+          <h3>생산 일정</h3>
+          <p>수주와 납기를 한 화면에 놓고 봅니다. 오늘 무엇을 먼저 만들어야 하는지, 어디서 밀리는지 바로 보입니다.</p>
+          <span class="tag">납기 관리</span>
+        </article>
+
+        <article class="s-card service-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>매출·원가 리포트</h3>
+          <p>품목별 원가와 마진을 자동으로 계산해 매달 보고서로 만들어 드립니다. 대표님께 숫자로 말할 수 있습니다.</p>
+          <span class="tag">자동 리포트</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 강점 -->
+  <section class="s-sec s-sec--tint" id="why">
+    <div class="s-wrap">
+      <div class="why-grid">
+        <div>
+          <span class="s-eyebrow">Why Nuri</span>
+          <h2 class="s-h2">새 시스템을<br>배우지 않아도 됩니다</h2>
+          <p class="s-lead">도입이 어려워서 실패하는 경우를 너무 많이 봤습니다. 누리클라우드는 현장 담당자가 오늘부터 쓸 수 있는 것부터 시작합니다.</p>
+          <ul class="s-checks" style="margin-top:26px">
+            <li>기존 엑셀 품목·거래처 목록을 그대로 업로드</li>
+            <li>버튼 몇 개로 입출고 등록, 교육 영상과 매뉴얼 포함</li>
+            <li>PC·태블릿·현장 단말에서 같은 화면</li>
+            <li>도입 첫 달은 담당 매니저가 매주 확인</li>
+          </ul>
+        </div>
+
+        <ul class="why-list">
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <div><strong>설치 없이 브라우저에서</strong><p>프로그램을 깔지 않습니다. 주소만 열면 오늘 바로 시작할 수 있습니다.</p></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h3"/></svg></span>
+            <div><strong>엑셀을 버리지 않아도 됩니다</strong><p>쓰던 파일을 그대로 올리면 품목 코드와 단가가 자동으로 정리됩니다.</p></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><strong>현장 담당자가 10분이면</strong><p>입출고 등록은 버튼 세 번이면 끝납니다. 교육 자료와 영상이 함께 제공됩니다.</p></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><strong>데이터는 국내 서버에, 자동 백업</strong><p>권한을 직원별로 나눌 수 있고, 매일 자동으로 백업됩니다.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 / 문의 -->
+  <section class="s-sec" id="visit">
+    <div class="s-wrap">
+      <div class="visit">
+        <div>
+          <span class="s-eyebrow">Visit us</span>
+          <h2 class="s-h2" style="font-size:clamp(24px,3vw,32px)">오시는 길</h2>
+          <p class="s-lead">방문 상담을 원하시면 미리 연락 주세요. 회의실을 준비해 두겠습니다.</p>
+          <dl class="info-list">
+            <div><dt>주소</dt><dd>서울 성동구 아차산로 100, 누리빌딩 5층</dd></div>
+            <div><dt>지하철</dt><dd>2호선 성수역 3번 출구 도보 5분</dd></div>
+            <div><dt>주차</dt><dd>건물 지하 주차장 2시간 무료</dd></div>
+            <div><dt>대표전화</dt><dd>02-0000-0000 (평일 09:00–18:00)</dd></div>
+            <div><dt>이메일</dt><dd>hello@nuriclo.example</dd></div>
+          </dl>
+          <div class="map-box" role="img" aria-label="누리빌딩 위치 약도"></div>
+        </div>
+
+        <div class="s-form-card" id="contact">
+          <h2 class="s-h3">도입 상담 신청</h2>
+          <p class="s-note" style="margin:8px 0 20px">담당자가 영업일 기준 하루 안에 연락드립니다. 부담 없이 문의하세요.</p>
+          <form id="companyForm" data-done="companyDone" data-who-label="#c-person" data-who-suffix="신청 내용을 확인하고 연락드리겠습니다." novalidate>
+            <div class="s-form-grid">
+              <div class="s-field">
+                <label for="c-company">회사명 <span style="color:#1b4dff">*</span></label>
+                <input id="c-company" type="text" placeholder="예: (주)한빛정밀" required>
+              </div>
+              <div class="s-field">
+                <label for="c-person">담당자 성함</label>
+                <input id="c-person" type="text" placeholder="홍길동">
+              </div>
+              <div class="s-field span2">
+                <label for="c-phone">연락처 <span style="color:#1b4dff">*</span></label>
+                <input id="c-phone" type="tel" placeholder="010-0000-0000" required>
+              </div>
+              <div class="s-field span2">
+                <label for="c-memo">문의 내용</label>
+                <textarea id="c-memo" placeholder="예: 품목 200개 정도, 재고와 생산을 같이 관리하고 싶습니다."></textarea>
+              </div>
+            </div>
+            <p class="s-error" id="c-error" role="alert"></p>
+            <button class="s-btn s-btn--block" type="submit" style="margin-top:16px">상담 신청하기</button>
+            <p class="s-note" style="margin-top:12px">샘플 페이지라 실제로 전송되지는 않습니다.</p>
+          </form>
+
+          <div class="s-done" id="companyDone" aria-live="polite">
+            <span class="badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3>상담 신청이 접수되었습니다</h3>
+            <p>영업일 기준 하루 안에 담당자가 연락드립니다.<br><span data-who></span></p>
+            <button class="s-btn s-btn--ghost s-btn--sm" type="button" data-reset="companyForm" style="margin-top:18px">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <div class="s-wrap">
+    <div class="top">
+      <div>
+        <span class="s-brand"><span class="mark" aria-hidden="true">N</span>누리클라우드</span>
+        <p>중소 제조사의 재고·생산·원가를 한 화면에서. 설치 없는 클라우드 ERP.</p>
+      </div>
+      <div class="links">
+        <div>
+          <a href="#service">서비스</a>
+          <a href="#why">왜 누리인가</a>
+          <a href="#visit">오시는 길</a>
+        </div>
+        <div>
+          <a href="../index.html" class="back">← 스튜디오로 돌아가기</a>
+          <a href="../samples/event.html">행사 샘플</a>
+          <a href="../samples/shop.html">학원·매장 샘플</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 누리클라우드 · 서울 성동구 아차산로 100 · 02-0000-0000</span>
+      <span>이 페이지는 킹 웹스튜디오의 샘플 템플릿입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="s-toast" id="sToast" role="status" aria-live="polite"></div>
+<script src="../assets/samples.js" defer></script>
+</body>
+</html>

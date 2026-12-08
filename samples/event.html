@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 업무 자동화 실무 워크숍 — 모멘텀랩</title>
+<meta name="description" content="반복 업무는 AI에게, 사람은 판단에. 2027년 1월 22일 코엑스. 실무 예제로 배우는 업무 자동화 워크숍. 샘플 템플릿입니다.">
+<meta name="theme-color" content="#100e1a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/samples.css">
+<style>
+  /* ---- 행사·모집 랜딩형 전용 ---- */
+  body.theme-event { background: #100e1a; }
+  .ev-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 0 68px;
+    background:
+      radial-gradient(620px 420px at 82% -6%, rgba(198, 240, 77, .18), transparent 62%),
+      radial-gradient(700px 500px at 0% 100%, rgba(122, 92, 255, .28), transparent 60%);
+  }
+  .ev-hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(600px 400px at 70% 20%, #000, transparent 78%);
+    -webkit-mask-image: radial-gradient(600px 400px at 70% 20%, #000, transparent 78%);
+    pointer-events: none;
+  }
+  .ev-hero .s-wrap { position: relative; z-index: 1; }
+  .ev-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--s-accent); color: var(--s-on-accent);
+    font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .ev-badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: #14120a;
+    box-shadow: 0 0 0 3px rgba(20,18,10,.18);
+  }
+  .ev-hero h1 {
+    margin-top: 22px;
+    font-size: clamp(34px, 5.4vw, 62px);
+    font-weight: 800;
+    letter-spacing: -.05em;
+    line-height: 1.14;
+    color: #fff;
+  }
+  .ev-hero h1 .stroke {
+    color: var(--s-accent);
+  }
+  .ev-sub { margin-top: 20px; max-width: 540px; font-size: clamp(15px, 1.8vw, 18px); line-height: 1.7; color: rgba(244,242,255,.7); }
+  .ev-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .ev-facts div {
+    border: 1px solid var(--s-line);
+    background: rgba(255,255,255,.04);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 150px;
+  }
+  .ev-facts dt { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--s-accent); text-transform: uppercase; }
+  .ev-facts dd { margin: 3px 0 0; font-size: 14.5px; font-weight: 700; color: #fff; }
+  .ev-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .ev-actions .s-btn--ghost { color: #fff; border-color: rgba(255,255,255,.24); }
+  .ev-actions .s-btn--ghost:hover { border-color: #fff; }
+
+  /* 타임테이블 */
+  .tt { border-top: 1px solid var(--s-line); }
+  .tt-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--s-line);
+    transition: background .18s ease;
+  }
+  .tt-row:hover { background: rgba(255,255,255,.03); }
+  .tt-time { font-size: 14px; font-weight: 800; color: var(--s-accent); letter-spacing: -.01em; }
+  .tt-main strong { display: block; font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+  .tt-main span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--s-muted); }
+  .tt-tag {
+    font-size: 11.5px; font-weight: 700;
+    color: var(--s-accent);
+    background: var(--s-accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .tt-row.is-break { color: var(--s-muted); }
+  .tt-row.is-break .tt-main strong { color: var(--s-muted); font-weight: 600; }
+
+  /* 연사 */
+  .sp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .sp-card {
+    border: 1px solid var(--s-line);
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .sp-avatar {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 18px; font-weight: 800;
+    background: var(--s-accent-soft);
+    color: var(--s-accent);
+    border: 1px solid rgba(198,240,77,.35);
+    margin-bottom: 16px;
+  }
+  .sp-card h3 { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+  .sp-card .role { font-size: 13px; color: var(--s-accent); font-weight: 700; margin-top: 2px; }
+  .sp-card p { margin-top: 10px; font-size: 13.5px; line-height: 1.7; color: var(--s-muted); }
+
+  /* FAQ */
+  .ev-faq details { border-bottom: 1px solid var(--s-line); }
+  .ev-faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 20px 2px; cursor: pointer; list-style: none;
+    font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -.02em;
+  }
+  .ev-faq summary::-webkit-details-marker { display: none; }
+  .ev-faq summary::after {
+    content: "+";
+    flex: none;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--s-line);
+    display: grid; place-items: center;
+    font-size: 15px; color: var(--s-accent);
+    transition: transform .2s ease;
+  }
+  .ev-faq details[open] summary::after { transform: rotate(45deg); }
+  .ev-faq .ans { padding: 0 2px 22px; font-size: 14.5px; line-height: 1.75; color: var(--s-muted); max-width: 700px; }
+  /* 신청 섹션 */
+  .apply-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; align-items: start; }
+  .apply-side { border: 1px solid var(--s-line); border-radius: 20px; padding: 26px; background: rgba(255,255,255,.03); }
+  .apply-side h3 { font-size: 16px; font-weight: 800; color: #fff; }
+  .apply-side .s-checks { margin-top: 16px; }
+  .apply-side .s-checks li { font-size: 13.5px; color: var(--s-muted); }
+  .apply-side .s-checks li::before { background: rgba(198,240,77,.12); }
+  .venue {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--s-line);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--s-muted);
+  }
+  .venue strong { color: #fff; display: block; margin-bottom: 4px; font-size: 14px; }
+  .ev-form label { color: rgba(244,242,255,.85); }
+  .ev-form input, .ev-form textarea, .ev-form select {
+    background: rgba(255,255,255,.05);
+    border-color: rgba(255,255,255,.16);
+    color: #fff;
+  }
+  .ev-form select option { color: #14121f; }
+  .ev-form input::placeholder, .ev-form textarea::placeholder { color: rgba(244,242,255,.35); }
+  .ev-form .agree {
+    display: flex; gap: 9px; align-items: flex-start;
+    font-size: 13px; color: var(--s-muted); line-height: 1.6;
+  }
+  .ev-form .agree input { width: 17px; height: 17px; margin-top: 2px; accent-color: #c6f04d; flex: none; }
+  @media (max-width: 900px) {
+    .sp-grid { grid-template-columns: 1fr; }
+    .apply-grid { grid-template-columns: 1fr; }
+    .ev-hero { padding: 56px 0 52px; }
+  }
+  @media (max-width: 620px) {
+    .tt-row { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 16px 2px; }
+    .tt-tag { display: none; }
+    .tt-main strong { font-size: 15px; }
+    .ev-facts { display: grid; gap: 8px; }
+    .ev-facts div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 16px;
+    }
+    .ev-facts dt { font-size: 11px; }
+    .ev-facts dd { margin: 0; font-size: 14px; text-align: right; }
+    .ev-actions .s-btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body class="sample theme-event">
+
+<div class="sample-bar">
+  <div class="wrap">
+    <a href="../index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      스튜디오로 돌아가기
+    </a>
+    <span class="sample-tag">샘플 템플릿 · 행사·모집형</span>
+  </div>
+</div>
+
+<header class="s-header">
+  <div class="s-wrap">
+    <nav class="s-brand" aria-label="모멘텀랩">
+      <span class="mark" aria-hidden="true">M</span>
+      모멘텀랩
+    </nav>
+    <nav class="s-nav" aria-label="주요 메뉴">
+      <a href="#program">프로그램</a>
+      <a href="#speakers">연사</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="s-btn s-btn--sm" href="#apply">참가 신청</a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="ev-hero">
+    <div class="s-wrap">
+      <span class="ev-badge">무료 · 선착순 80석</span>
+      <h1>반복 업무는 AI에게,<br><span class="stroke">사람은 판단</span>에.</h1>
+      <p class="ev-sub">보고서 정리, 메일 분류, 자료 조사에 쓰는 하루 두 시간. 실습 노트북 하나 들고 오시면 4시간 뒤에는 자동화 한 세트를 갖고 돌아갑니다.</p>
+
+      <dl class="ev-facts">
+        <div><dt>Date</dt><dd>2027. 01. 22 (금)</dd></div>
+        <div><dt>Time</dt><dd>13:00 – 17:30</dd></div>
+        <div><dt>Place</dt><dd>서울 코엑스 3층</dd></div>
+      </dl>
+
+      <div class="ev-actions">
+        <a class="s-btn" href="#apply">참가 신청하기</a>
+        <a class="s-btn s-btn--ghost" href="#program">프로그램 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 프로그램 -->
+  <section class="s-sec" id="program">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">Program</span>
+        <h2 class="s-h2">4시간 30분, 손으로 따라 하는 시간</h2>
+        <p class="s-lead">듣기만 하는 강의는 넣지 않았습니다. 세션마다 노트북을 열고 예제를 직접 완성합니다.</p>
+      </div>
+
+      <div class="tt">
+        <div class="tt-row">
+          <span class="tt-time">13:00</span>
+          <div class="tt-main"><strong>등록 및 준비</strong><span>노트북 세팅, 실습 계정 안내</span></div>
+          <span class="tt-tag">등록</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-time">13:30</span>
+          <div class="tt-main"><strong>세션 1 · 내 업무에서 자동화할 일 찾기</strong><span>업무를 3단계로 쪼개고, 자동화가 되는 부분을 표시하는 법</span></div>
+          <span class="tt-tag">실습</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-time">14:20</span>
+          <div class="tt-main"><strong>세션 2 · 자료 조사와 요약 자동화</strong><span>웹 문서·회의록을 정해진 형식의 보고서로 바꾸는 워크플로</span></div>
+          <span class="tt-tag">실습</span>
+        </div>
+        <div class="tt-row is-break">
+          <span class="tt-time">15:10</span>
+          <div class="tt-main"><strong>휴식</strong><span>커피와 간단한 다과</span></div>
+          <span class="tt-tag">break</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-time">15:30</span>
+          <div class="tt-main"><strong>세션 3 · 메일·일정 처리 자동화</strong><span>분류 규칙 만들기, 답장 초안 만들기, 놓치지 않는 리마인더</span></div>
+          <span class="tt-tag">실습</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-time">16:20</span>
+          <div class="tt-main"><strong>패널 토크 · 도입하면서 생긴 문제들</strong><span>보안, 사내 설득, 실패한 자동화 이야기</span></div>
+          <span class="tt-tag">토크</span>
+        </div>
+        <div class="tt-row">
+          <span class="tt-time">17:00</span>
+          <div class="tt-main"><strong>마무리 · 내 자동화 계획 세우기</strong><span>다음 주에 바로 할 일 3개 정하고 끝냅니다</span></div>
+          <span class="tt-tag">정리</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 연사 -->
+  <section class="s-sec s-sec--tint" id="speakers">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">Speakers</span>
+        <h2 class="s-h2">현장에서 쓰는 사람들</h2>
+      </div>
+      <div class="sp-grid">
+        <article class="sp-card">
+          <div class="sp-avatar" aria-hidden="true">김</div>
+          <h3>김서연</h3>
+          <p class="role">모멘텀랩 · 리드</p>
+          <p>스타트업 5곳의 업무 자동화를 설계했습니다. 도구보다 순서가 중요하다고 믿습니다.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-avatar" aria-hidden="true">박</div>
+          <h3>박준호</h3>
+          <p class="role">제조사 IT팀 · 과장</p>
+          <p>현장에서 자동화를 도입하고 실패한 이야기를 합니다. 사내 설득이 제일 어려웠습니다.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-avatar" aria-hidden="true">이</div>
+          <h3>이하늘</h3>
+          <p class="role">콘텐츠 팀 · 에디터</p>
+          <p>회의록과 자료 조사를 자동화해 주 6시간을 줄였습니다. 그 시간에 뭘 했는지도 말씀드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s-sec" id="faq">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">FAQ</span>
+        <h2 class="s-h2">신청 전에 많이 묻는 것</h2>
+      </div>
+      <div class="ev-faq" style="max-width:760px">
+        <details>
+          <summary>노트북이 꼭 필요한가요?</summary>
+          <div class="ans">네, 실습이 절반입니다. 노트북과 충전기를 가져와 주세요. 태블릿은 실습에 불편할 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>코딩을 몰라도 들을 수 있나요?</summary>
+          <div class="ans">괜찮습니다. 코드를 쓰는 세션은 없고, 이미 있는 도구를 조합하는 방법을 다룹니다. 다만 엑셀·메일 정도는 평소에 쓰시는 분이 대상입니다.</div>
+        </details>
+        <details>
+          <summary>참가비가 정말 무료인가요?</summary>
+          <div class="ans">무료입니다. 대신 자리가 80석뿐이라, 못 오시게 되면 미리 알려 주세요. 노쇼가 반복되면 다음 회차 신청이 제한됩니다.</div>
+        </details>
+        <details>
+          <summary>주차와 식사는 어떻게 되나요?</summary>
+          <div class="ans">코엑스 지하 주차장을 이용하실 수 있고, 3시간까지 할인됩니다. 식사는 제공하지 않으며 간단한 다과만 준비합니다.</div>
+        </details>
+        <details>
+          <summary>녹화본을 받을 수 있나요?</summary>
+          <div class="ans">현장 녹화는 하지 않습니다. 대신 세션에서 쓰는 실습 노트와 예제 파일을 행사 뒤 메일로 보내 드립니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 참가 신청 -->
+  <section class="s-sec s-sec--tint" id="apply">
+    <div class="s-wrap">
+      <div class="apply-grid">
+        <div class="s-form-card ev-form">
+          <h2 class="s-h3" style="color:#fff">참가 신청</h2>
+          <p class="s-note" style="margin:8px 0 20px">신청 후 하루 안에 확인 메일을 보내 드립니다.</p>
+          <form id="eventForm" data-done="eventDone" data-who-label="#e-name" data-who-suffix="신청이 접수되었습니다. 확인 메일을 보내 드릴게요." novalidate>
+            <div class="s-form-grid">
+              <div class="s-field">
+                <label for="e-name">이름 <span style="color:#c6f04d">*</span></label>
+                <input id="e-name" type="text" placeholder="홍길동" autocomplete="name" required>
+              </div>
+              <div class="s-field">
+                <label for="e-org">소속 · 직무</label>
+                <input id="e-org" type="text" placeholder="예: 한빛물산 / 운영">
+              </div>
+              <div class="s-field span2">
+                <label for="e-email">이메일 <span style="color:#c6f04d">*</span></label>
+                <input id="e-email" type="email" placeholder="name@company.com" autocomplete="email" required>
+              </div>
+              <div class="s-field span2">
+                <label for="e-topic">가장 알고 싶은 것</label>
+                <select id="e-topic">
+                  <option>자료 조사 · 보고서 요약</option>
+                  <option>메일 · 일정 처리</option>
+                  <option>사내 도입과 설득</option>
+                  <option>기타</option>
+                </select>
+              </div>
+              <label class="agree span2">
+                <input type="checkbox" id="e-agree" required>
+                <span>개인정보 수집·이용(이름, 이메일, 소속)에 동의합니다. 행사 안내 목적으로만 사용하고 종료 후 파기합니다.</span>
+              </label>
+            </div>
+            <p class="s-error" id="e-error" role="alert"></p>
+            <button class="s-btn s-btn--block" type="submit" style="margin-top:16px">신청 완료하기</button>
+            <p class="s-note" style="margin-top:12px">샘플 페이지라 실제로 전송되지는 않습니다.</p>
+          </form>
+
+          <div class="s-done" id="eventDone" aria-live="polite">
+            <span class="badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3>신청이 접수되었습니다</h3>
+            <p>2027년 1월 22일 (금) 13:00, 코엑스 3층에서 뵙겠습니다.<br><span data-who></span></p>
+            <button class="s-btn s-btn--ghost s-btn--sm" type="button" data-reset="eventForm" style="margin-top:18px">다른 사람 신청하기</button>
+          </div>
+        </div>
+
+        <aside class="apply-side">
+          <h3>오시는 길</h3>
+          <div class="venue">
+            <strong>코엑스 3층 컨퍼런스룸 301호</strong>
+            서울 강남구 영동대로 513<br>
+            2호선 삼성역 5번 출구, 지하로 바로 연결됩니다.
+          </div>
+          <h3 style="margin-top:24px">준비물</h3>
+          <ul class="s-checks">
+            <li>노트북과 충전기</li>
+            <li>평소 쓰는 업무 계정 (선택)</li>
+            <li>자동화하고 싶은 반복 업무 하나</li>
+          </ul>
+          <h3 style="margin-top:24px">참가 안내</h3>
+          <ul class="s-checks">
+            <li>무료 · 선착순 80석</li>
+            <li>신청 후 확인 메일 발송</li>
+            <li>행사 3일 전 리마인더 안내</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <div class="s-wrap">
+    <div class="top">
+      <div>
+        <span class="s-brand"><span class="mark" aria-hidden="true">M</span>모멘텀랩</span>
+        <p>일하는 방식을 바꾸는 워크숍을 만듭니다. 2027 업무 자동화 실무 워크숍.</p>
+      </div>
+      <div class="links">
+        <div>
+          <a href="#program">프로그램</a>
+          <a href="#speakers">연사</a>
+          <a href="#faq">FAQ</a>
+          <a href="#apply">참가 신청</a>
+        </div>
+        <div>
+          <a href="../index.html" class="back">← 스튜디오로 돌아가기</a>
+          <a href="../samples/company.html">회사 샘플</a>
+          <a href="../samples/shop.html">학원·매장 샘플</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 모멘텀랩 · 서울 강남구 영동대로 513</span>
+      <span>이 페이지는 킹 웹스튜디오의 샘플 템플릿입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="s-toast" id="sToast" role="status" aria-live="polite"></div>
+<script src="../assets/samples.js" defer></script>
+</body>
+</html>

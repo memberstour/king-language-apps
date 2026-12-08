@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루영어학원 성수점 — 말하기 중심 초등·중등 영어</title>
+<meta name="description" content="영어가 처음 나오는 순간부터 입이 트이는 수업. 소수정예 6명, 원어민 스피킹존, 정기 학부모 상담. 상담 예약은 전화 또는 온라인으로. 샘플 템플릿입니다.">
+<meta name="theme-color" content="#fdf8f1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/samples.css">
+<style>
+  /* ---- 학원·매장형 전용 ---- */
+  .shop-hero { position: relative; padding: 62px 0 70px; background: linear-gradient(180deg, #f7ede0, #fdf8f1 78%); overflow: hidden; }
+  .shop-hero::after {
+    content: "";
+    position: absolute; right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(210, 132, 84, .22), transparent 65%);
+    pointer-events: none;
+  }
+  .shop-hero .s-wrap { position: relative; z-index: 1; }
+  .sh-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 44px; align-items: center; }
+  .sh-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff;
+    border: 1px solid #e8dccb;
+    color: #a9613a;
+    font-size: 12.5px; font-weight: 800;
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .sh-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #d2694a; }
+  .shop-hero h1 { margin-top: 20px; font-size: clamp(32px, 4.8vw, 54px); font-weight: 800; letter-spacing: -.05em; line-height: 1.16; color: #1c2b24; }
+  .shop-hero h1 em { font-style: normal; color: #1f5c45; background: #dfeae2; border-radius: 8px; padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .shop-hero .s-lead { max-width: 450px; color: #5d6d64; }
+  .sh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .sh-quick { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 13.5px; color: #6b7a72; font-weight: 600; }
+  .sh-quick span { display: inline-flex; align-items: center; gap: 6px; }
+  .sh-quick svg { color: #1f5c45; flex: none; }
+
+  .timetable {
+    background: #fffdfa;
+    border: 1px solid #e6dccd;
+    border-radius: 20px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 26px 50px -34px rgba(52, 40, 24, .55);
+    transform: rotate(1deg);
+  }
+  .timetable h2 { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: #a9613a; text-transform: uppercase; }
+  .timetable .sub { font-size: 12px; color: #8a978f; margin-top: 2px; }
+  .tt2 { margin-top: 14px; }
+  .tt2 div {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 0; border-bottom: 1px dashed #e8ddcd; font-size: 13.5px; color: #33443c;
+  }
+  .tt2 div:last-child { border-bottom: 0; }
+  .tt2 b { font-weight: 700; }
+  .tt2 span { font-size: 12px; font-weight: 700; color: #1f5c45; background: #e8f0e9; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+  .tt2 .off span { color: #a9613a; background: #f6e7db; }
+
+  /* 안내 카드 */
+  .info-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .info-card { background: var(--s-card); border: 1px solid var(--s-line); border-radius: 18px; padding: 26px; }
+  .info-card .s-icon { background: #e8f0e9; color: #1f5c45; }
+  .info-card h3 { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .info-card dl { margin-top: 12px; display: grid; gap: 6px; font-size: 14px; color: var(--s-muted); }
+  .info-card dl div { display: flex; justify-content: space-between; gap: 12px; }
+  .info-card dt { font-weight: 600; }
+  .info-card dd { margin: 0; text-align: right; color: #2c3f36; font-weight: 600; }
+  .info-card .sm { font-size: 12.5px; color: var(--s-muted); margin-top: 10px; line-height: 1.6; }
+
+  /* 커리큘럼 가격표 */
+  .courses { border: 1px solid var(--s-line); border-radius: 20px; overflow: hidden; background: var(--s-card); }
+  .course-head, .course-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) .7fr .7fr;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 24px;
+  }
+  .course-head { background: #f4ece0; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: #7d6a55; }
+  .course-head > :nth-child(2), .course-head > :nth-child(3) { text-align: right; }
+  .course-row { border-top: 1px solid var(--s-line); }
+  .course-row .name { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: #1d2f28; }
+  .course-row .for { font-size: 12.5px; color: var(--s-muted); margin-top: 2px; font-weight: 500; }
+  .course-row .time { font-size: 14px; color: #41544b; text-align: right; }
+  .course-row .fee { font-size: 15px; font-weight: 800; color: #1f5c45; text-align: right; white-space: nowrap; }
+  .course-row .fee small { font-size: 11.5px; font-weight: 600; color: var(--s-muted); }
+  .course-note { padding: 14px 24px 20px; font-size: 12.5px; color: var(--s-muted); line-height: 1.7; }
+
+  /* 특징 */
+  .feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .feat { display: flex; gap: 14px; padding: 22px; border-radius: 16px; background: var(--s-card); border: 1px solid var(--s-line); }
+  .feat .n {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    background: #1f5c45; color: #fff; display: grid; place-items: center;
+    font-size: 13px; font-weight: 800;
+  }
+  .feat strong { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+  .feat p { margin-top: 4px; font-size: 14px; line-height: 1.65; color: var(--s-muted); }
+
+  .quote {
+    margin-top: 34px;
+    border-left: 3px solid #1f5c45;
+    padding: 6px 0 6px 22px;
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: #33443c;
+  }
+  .quote footer { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--s-muted); }
+
+  .reserve-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 36px; align-items: start; }
+  .call-box {
+    background: #1f5c45; color: #fff; border-radius: 20px; padding: 28px;
+  }
+  .call-box h3 { font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+  .call-box p { margin-top: 8px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.78); }
+  .call-box .tel {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: 18px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: #fff;
+  }
+  .call-box .tel svg { flex: none; }
+  .call-box .hours { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; line-height: 1.8; color: rgba(255,255,255,.72); }
+
+  @media (max-width: 900px) {
+    .sh-grid, .reserve-grid { grid-template-columns: 1fr; gap: 32px; }
+    .info-cards { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .timetable { transform: none; }
+    .shop-hero { padding: 44px 0 52px; }
+  }
+  @media (max-width: 620px) {
+    .course-head { display: none; }
+    .course-row { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px 18px; }
+    .course-row .name { grid-column: 1; }
+    .course-row .for { grid-column: 1; }
+    .course-row .time { grid-column: 1; text-align: left; font-size: 12.5px; color: var(--s-muted); }
+    .course-row .fee { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .course-note { padding: 12px 18px 18px; }
+    .tt2 div { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body class="sample theme-shop">
+
+<div class="sample-bar">
+  <div class="wrap">
+    <a href="../index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      스튜디오로 돌아가기
+    </a>
+    <span class="sample-tag">샘플 템플릿 · 학원·매장형</span>
+  </div>
+</div>
+
+<header class="s-header">
+  <div class="s-wrap">
+    <nav class="s-brand" aria-label="하루영어학원">
+      <span class="mark" aria-hidden="true">H</span>
+      하루영어학원 <span style="font-size:11.5px;font-weight:600;color:var(--s-muted)">성수점</span>
+    </nav>
+    <nav class="s-nav" aria-label="주요 메뉴">
+      <a href="#courses">수업·수강료</a>
+      <a href="#about">학원 소개</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="s-btn s-btn--sm" href="#reserve">상담 예약</a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="shop-hero">
+    <div class="s-wrap">
+      <div class="sh-grid">
+        <div>
+          <span class="sh-tag">2027 겨울학기 신규반 모집 중</span>
+          <h1>영어는 <em>말할 때</em><br>늘어납니다.</h1>
+          <p class="s-lead">문법 문제를 푸는 시간보다, 소리 내어 말하는 시간을 더 많이 만듭니다. 한 반 6명, 선생님이 아이 이름과 약점을 다 알고 시작합니다.</p>
+          <div class="sh-actions">
+            <a class="s-btn" href="#reserve">상담 예약하기</a>
+            <a class="s-btn s-btn--ghost" href="#courses">수강료 보기</a>
+          </div>
+          <div class="sh-quick">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>평일 13:00–21:00</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>성수역 3번 출구 3분</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4h10v2M8 14h3"/></svg>건물 주차 5대</span>
+          </div>
+        </div>
+
+        <div class="timetable" aria-hidden="true">
+          <h2>이번 주 시간표</h2>
+          <p class="sub">성수점 · 초등부 기준</p>
+          <div class="tt2">
+            <div><b>파닉스 A반</b><span>월·수 15:00</span></div>
+            <div><b>스피킹 베이직</b><span>화·목 16:30</span></div>
+            <div><b>중등 내신+회화</b><span>화·목·금 18:30</span></div>
+            <div class="off"><b>성인 회화</b><span>토 10:00</span></div>
+            <div class="off"><b>원어민 스피킹존</b><span>상시 예약</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용 안내 -->
+  <section class="s-sec" id="visit" style="padding-top:70px">
+    <div class="s-wrap">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>영업시간</h3>
+          <dl>
+            <div><dt>평일</dt><dd>13:00 – 21:00</dd></div>
+            <div><dt>토요일</dt><dd>10:00 – 15:00</dd></div>
+            <div><dt>일·공휴일</dt><dd>휴무</dd></div>
+          </dl>
+          <p class="sm">상담은 평일 14:00–19:00에 가장 빠릅니다.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>위치</h3>
+          <dl>
+            <div><dt>주소</dt><dd>서울 성동구 연무장길 33</dd></div>
+            <div><dt>건물</dt><dd>한결빌딩 3층</dd></div>
+            <div><dt>지하철</dt><dd>2호선 성수역 3번 출구</dd></div>
+          </dl>
+          <p class="sm">출구에서 도보 3분, 1층에 편의점이 있는 건물입니다.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="s-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4h10v2M8 14h3"/></svg>
+          </div>
+          <h3>주차</h3>
+          <dl>
+            <div><dt>건물 주차</dt><dd>5대 (30분 무료)</dd></div>
+            <div><dt>이후 요금</dt><dd>10분당 500원</dd></div>
+            <div><dt>대안</dt><dd>성수역 공영주차장</dd></div>
+          </dl>
+          <p class="sm">30분 넘게 주차하실 땐 데스크에 말씀해 주세요. 할인 처리해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 수업 · 수강료 -->
+  <section class="s-sec s-sec--tint" id="courses">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">Classes</span>
+        <h2 class="s-h2">수업과 수강료</h2>
+        <p class="s-lead">모든 반은 6명 이하 소수정예입니다. 첫 달은 수업을 들어 보고 반을 바꿀 수 있습니다.</p>
+      </div>
+
+      <div class="courses">
+        <div class="course-head" aria-hidden="true">
+          <span>반 · 대상</span><span>수업 시간</span><span>수강료</span>
+        </div>
+        <div class="course-row">
+          <div>
+            <div class="name">파닉스 A반</div>
+            <div class="for">초등 1–2학년 · 영어 첫걸음</div>
+          </div>
+          <div class="time">주 2회 · 60분</div>
+          <div class="fee">180,000<small>원 / 월</small></div>
+        </div>
+        <div class="course-row">
+          <div>
+            <div class="name">스피킹 베이직</div>
+            <div class="for">초등 3–4학년 · 짧은 문장 말하기</div>
+          </div>
+          <div class="time">주 3회 · 60분</div>
+          <div class="fee">240,000<small>원 / 월</small></div>
+        </div>
+        <div class="course-row">
+          <div>
+            <div class="name">중등 내신 + 회화</div>
+            <div class="for">중등 1–3학년 · 내신과 말하기 병행</div>
+          </div>
+          <div class="time">주 3회 · 90분</div>
+          <div class="fee">320,000<small>원 / 월</small></div>
+        </div>
+        <div class="course-row">
+          <div>
+            <div class="name">성인 회화반</div>
+            <div class="for">성인 · 여행·업무 영어</div>
+          </div>
+          <div class="time">주 2회 · 90분</div>
+          <div class="fee">260,000<small>원 / 월</small></div>
+        </div>
+        <div class="course-note">
+          · 교재비는 반별 15,000–25,000원이며 첫 달에만 발생합니다.<br>
+          · 형제·자매 동시 등록 시 둘째부터 수강료 10% 할인됩니다.<br>
+          · 표시된 수강료는 예시이며, 상담 시 정확한 금액을 안내드립니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학원 소개 -->
+  <section class="s-sec" id="about">
+    <div class="s-wrap">
+      <div class="s-head">
+        <span class="s-eyebrow">About</span>
+        <h2 class="s-h2">아이가 말할 때까지<br>기다려 주는 수업</h2>
+        <p class="s-lead">발표를 잘하는 아이보다, 틀려도 일단 말해 보는 아이를 만듭니다. 선생님은 답을 고쳐 주기 전에 한 번 더 기다립니다.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat">
+          <span class="n" aria-hidden="true">1</span>
+          <div><strong>한 반 6명</strong><p>한 시간에 아이 한 명이 말하는 시간을 최대한 많이 만듭니다. 조용한 아이도 차례가 돌아옵니다.</p></div>
+        </div>
+        <div class="feat">
+          <span class="n" aria-hidden="true">2</span>
+          <div><strong>원어민 스피킹존</strong><p>수업 전후 15분, 원어민 선생님과 1:1로 오늘 배운 표현을 써 봅니다. 따로 비용 받지 않습니다.</p></div>
+        </div>
+        <div class="feat">
+          <span class="n" aria-hidden="true">3</span>
+          <div><strong>영어도서관</strong><p>레벨별 도서 300권을 학원에서 빌려 갈 수 있습니다. 읽은 책은 독서 노트로 남깁니다.</p></div>
+        </div>
+        <div class="feat">
+          <span class="n" aria-hidden="true">4</span>
+          <div><strong>정기 학부모 상담</strong><p>두 달에 한 번, 아이의 말하기 변화를 영상과 함께 보여 드립니다. 전화 상담도 가능합니다.</p></div>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        “영어를 잘해서 말하는 게 아니라, 말하다 보면 잘하게 됩니다. 학원은 아이가 틀려도 괜찮은 곳이어야 한다고 생각합니다.”
+        <footer>— 하루영어학원 성수점 원장</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 상담 예약 -->
+  <section class="s-sec s-sec--tint" id="reserve">
+    <div class="s-wrap">
+      <div class="reserve-grid">
+        <div class="call-box">
+          <h3>전화가 더 편하시면</h3>
+          <p>레벨 테스트와 반 배정은 10분이면 끝납니다. 지금 아이 학년과 원하는 시간대를 알려 주세요.</p>
+          <a class="tel" href="tel:0200000000">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>
+            02-0000-0000
+          </a>
+          <div class="hours">
+            평일 13:00 – 21:00 · 토 10:00 – 15:00<br>
+            일·공휴일 휴무
+          </div>
+        </div>
+
+        <div class="s-form-card">
+          <h2 class="s-h3">상담 예약</h2>
+          <p class="s-note" style="margin:8px 0 20px">아래 내용을 남겨 주시면 확인 후 연락드립니다. (샘플 페이지라 실제 전송은 되지 않습니다)</p>
+          <form id="shopForm" data-done="shopDone" data-who-label="#s-name" data-who-suffix="예약이 접수되었습니다. 확인 후 연락드릴게요." novalidate>
+            <div class="s-form-grid">
+              <div class="s-field">
+                <label for="s-name">학생 이름 <span style="color:#1f5c45">*</span></label>
+                <input id="s-name" type="text" placeholder="홍하늘" required>
+              </div>
+              <div class="s-field">
+                <label for="s-grade">학년 / 구분</label>
+                <select id="s-grade">
+                  <option>초등 1–2학년</option>
+                  <option>초등 3–4학년</option>
+                  <option>초등 5–6학년</option>
+                  <option>중등</option>
+                  <option>성인</option>
+                </select>
+              </div>
+              <div class="s-field span2">
+                <label for="s-phone">연락처 <span style="color:#1f5c45">*</span></label>
+                <input id="s-phone" type="tel" placeholder="010-0000-0000" required>
+              </div>
+              <div class="s-field span2">
+                <label for="s-when">희망 상담 시간</label>
+                <select id="s-when">
+                  <option>평일 오후 2–5시</option>
+                  <option>평일 오후 5–7시</option>
+                  <option>평일 저녁 7시 이후</option>
+                  <option>토요일 오전</option>
+                </select>
+              </div>
+              <div class="s-field span2">
+                <label for="s-memo">하고 싶은 말</label>
+                <textarea id="s-memo" placeholder="예: 영어를 처음 시작해요 / 발음이 부끄러워서 말을 안 해요"></textarea>
+              </div>
+            </div>
+            <p class="s-error" id="s-error" role="alert"></p>
+            <button class="s-btn s-btn--block" type="submit" style="margin-top:16px">상담 예약하기</button>
+          </form>
+
+          <div class="s-done" id="shopDone" aria-live="polite">
+            <span class="badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3>예약이 접수되었습니다</h3>
+            <p>확인 후 문자로 연락드립니다.<br><span data-who></span></p>
+            <button class="s-btn s-btn--ghost s-btn--sm" type="button" data-reset="shopForm" style="margin-top:18px">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <div class="s-wrap">
+    <div class="top">
+      <div>
+        <span class="s-brand"><span class="mark" aria-hidden="true">H</span>하루영어학원</span>
+        <p>말하기 중심 초등·중등 영어. 서울 성동구 연무장길 33, 한결빌딩 3층 · 02-0000-0000</p>
+      </div>
+      <div class="links">
+        <div>
+          <a href="#courses">수업·수강료</a>
+          <a href="#about">학원 소개</a>
+          <a href="#visit">오시는 길</a>
+          <a href="#reserve">상담 예약</a>
+        </div>
+        <div>
+          <a href="../index.html" class="back">← 스튜디오로 돌아가기</a>
+          <a href="../samples/company.html">회사 샘플</a>
+          <a href="../samples/event.html">행사 샘플</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 하루영어학원 성수점 · 대표 000 · 사업자등록번호 000-00-00000</span>
+      <span>이 페이지는 킹 웹스튜디오의 샘플 템플릿입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="s-toast" id="sToast" role="status" aria-live="polite"></div>
+<script src="../assets/samples.js" defer></script>
+</body>
+</html>
