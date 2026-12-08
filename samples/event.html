@@ -68,6 +68,38 @@
   .ev-actions .s-btn--ghost { color: #fff; border-color: rgba(255,255,255,.24); }
   .ev-actions .s-btn--ghost:hover { border-color: #fff; }
 
+  .ev-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 54px; align-items: center; }
+  .ev-side {
+    border: 1px solid var(--s-line);
+    border-radius: 20px;
+    padding: 24px 24px 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    box-shadow: 0 34px 60px -40px rgba(0,0,0,.9);
+    transform: rotate(.9deg);
+  }
+  .ev-side h2 { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--s-accent); }
+  .ev-side ol { margin-top: 10px; }
+  .ev-side li {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(255,255,255,.13);
+    font-size: 13.5px;
+    color: #fff;
+    line-height: 1.45;
+  }
+  .ev-side li:last-child { border-bottom: 0; }
+  .ev-side .t { flex: none; width: 42px; font-size: 12px; font-weight: 800; color: var(--s-accent); padding-top: 1px; }
+  .ev-side b { font-weight: 700; }
+  .ev-side .d { display: block; margin-top: 2px; font-size: 12px; color: var(--s-muted); }
+  .ev-side footer {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--s-line);
+    font-size: 12px;
+    color: var(--s-muted);
+  }
+
   /* 타임테이블 */
   .tt { border-top: 1px solid var(--s-line); }
   .tt-row {
@@ -165,6 +197,13 @@
     font-size: 13px; color: var(--s-muted); line-height: 1.6;
   }
   .ev-form .agree input { width: 17px; height: 17px; margin-top: 2px; accent-color: #c6f04d; flex: none; }
+  @media (max-width: 980px) {
+    .ev-grid { grid-template-columns: 1fr; gap: 34px; }
+    .ev-side { max-width: 440px; transform: none; }
+  }
+  @media (max-width: 620px) {
+    .ev-side { display: none; }
+  }
   @media (max-width: 900px) {
     .sp-grid { grid-template-columns: 1fr; }
     .apply-grid { grid-template-columns: 1fr; }
@@ -220,6 +259,8 @@
   <!-- 히어로 -->
   <section class="ev-hero">
     <div class="s-wrap">
+      <div class="ev-grid">
+      <div>
       <span class="ev-badge">무료 · 선착순 80석</span>
       <h1>반복 업무는 AI에게,<br><span class="stroke">사람은 판단</span>에.</h1>
       <p class="ev-sub">보고서 정리, 메일 분류, 자료 조사에 쓰는 하루 두 시간. 실습 노트북 하나 들고 오시면 4시간 뒤에는 자동화 한 세트를 갖고 돌아갑니다.</p>
@@ -233,6 +274,19 @@
       <div class="ev-actions">
         <a class="s-btn" href="#apply">참가 신청하기</a>
         <a class="s-btn s-btn--ghost" href="#program">프로그램 보기</a>
+      </div>
+      </div>
+
+      <aside class="ev-side" aria-label="프로그램 요약">
+        <h2>This session</h2>
+        <ol>
+          <li><span class="t">13:30</span><span><b>내 업무에서 자동화할 일 찾기</b><span class="d">업무를 3단계로 쪼개는 법</span></span></li>
+          <li><span class="t">14:20</span><span><b>자료 조사와 요약 자동화</b><span class="d">정해진 형식의 보고서로</span></span></li>
+          <li><span class="t">15:30</span><span><b>메일·일정 처리 자동화</b><span class="d">분류 규칙과 답장 초안</span></span></li>
+          <li><span class="t">17:00</span><span><b>내 자동화 계획 세우기</b><span class="d">다음 주에 할 일 3개</span></span></li>
+        </ol>
+        <footer>4시간 30분 · 실습 중심 · 노트북 지참</footer>
+      </aside>
       </div>
     </div>
   </section>
