@@ -3,7 +3,8 @@
 홈페이지 제작·월 구독 관리 대행 사업용 홍보 사이트 + 샘플 템플릿 3종.
 순수 정적 HTML/CSS/JS — 빌드 과정 없음, GitHub Pages에 그대로 올라갑니다.
 
-라이브: https://memberstour.github.io/king-web-studio/
+라이브: https://memberstour.github.io/king-language-apps/
+(GitHub 저장소: https://github.com/memberstour/king-language-apps — 사이트는 이 저장소에 올라가 있습니다)
 
 ## 파일 구성
 
@@ -48,3 +49,4 @@ git push origin main:gh-pages
 ```
 
 `main`과 `gh-pages` 두 브랜치에 같은 내용이 올라가고, GitHub Pages는 `gh-pages` 브랜치를 바라봅니다.
+저장소: `github.com/memberstour/king-language-apps` (로컬 폴더 이름은 `king-web-studio`).
