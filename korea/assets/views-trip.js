@@ -693,7 +693,7 @@
         carNo: String(2 + (r.times.length % 4)), seatNo: seatFor(r.id.length * 7), total: fare * (P().railPax || 1)
       };
       state.passes.unshift(pass);
-      addPlan(P().railDate > 3 ? 2 : 2, pass.time, ["Seoul → " + (L(r.to))].map(function (x) { return x; }), noteOf("plan_note_rail"));
+      addPlan(2, pass.time, r.to.map(function (v) { return t("rl_seoul") + " → " + v; }), noteOf("plan_note_rail"));
       K.persist(); K.render();
       openTripSheet("pass", pass.code);
       K.toast(t("book_done"));

@@ -145,6 +145,7 @@ window.STR = Object.assign(window.STR || {}, {
   rl_one_way: ["one way", "편도", "片道", "单程", "solo ida", "aller simple"],
   rl_qr_note: ["Your ticket QR opens the gate — no paper ticket needed.", "티켓 QR로 게이트를 통과해요. 종이 승차권은 필요 없어요.", "QRで改札を通過。紙の切符は不要です。", "凭车票二维码过闸，无需纸质票。", "El QR abre el torno; sin billete de papel.", "Le QR ouvre le portillon ; pas de billet papier."],
   rl_tip: ["SRT leaves from Suseo (Gangnam) and is 30 min faster to Busan; KTX leaves Seoul Station.", "SRT는 수서(강남)에서 출발해 부산까지 30분 빠르고, KTX는 서울역에서 출발해요.", "SRTは水西（江南）発で釜山まで30分速い。KTXはソウル駅発。", "SRT 从水西（江南）出发，到釜山快30分钟；KTX 从首尔站出发。", "El SRT sale de Suseo (Gangnam), 30 min más rápido a Busan; el KTX sale de Seúl.", "Le SRT part de Suseo (Gangnam), 30 min plus rapide ; le KTX de la gare de Séoul."],
+  rl_seoul: ["Seoul", "서울", "ソウル", "首尔", "Seúl", "Séoul"],
   rl_sub: ["Seoul ↔ Busan · Gangneung · Gyeongju · Jeonju", "서울 ↔ 부산·강릉·경주·전주", "ソウル ↔ 釜山・江陵・慶州・全州", "首尔 ↔ 釜山、江陵、庆州、全州", "Seúl ↔ Busan · Gangneung · Gyeongju · Jeonju", "Séoul ↔ Busan · Gangneung · Gyeongju · Jeonju"],
   rl_car: ["Car", "호차", "号車", "车厢", "Coche", "Voiture"],
   rl_seat: ["Seat", "좌석", "座席", "座位", "Asiento", "Siège"],
