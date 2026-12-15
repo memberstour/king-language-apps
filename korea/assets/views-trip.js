@@ -215,8 +215,7 @@
 
   /* ================= RAIL ================= */
   function railPill() {
-    return '<div><div class="section-head"><div><h2>' + esc(t("rl_date")) + "</h2><p>" + esc(t("rl_sub")) + "</p></div>" +
-        '<span class="badge-ok">' + esc(P().railClass === "first" ? t("rl_first") : t("rl_std")) + "</span></div>" +
+    return '<div><div class="section-head"><div><h2>' + esc(t("rl_date")) + "</h2><p>" + esc(t("rl_sub")) + "</p></div></div>" +
         chipRow([[3, fmtDate(3)], [4, fmtDate(4)], [5, fmtDate(5)]], P().railDate, "railDate", "v") +
         segRow([["std", "rl_std"], ["first", "rl_first"]], P().railClass, "railClass", "v") + "</div>" +
       '<div class="rows" style="gap:9px">' + D.railRoutes.map(function (r) {

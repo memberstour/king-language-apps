@@ -62,6 +62,7 @@
 .pickrow.purposes .pick{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pick.add{display:inline-flex;align-items:center;gap:5px;justify-content:flex-start}
 .pickrow.addons .pick.add{width:100%;justify-content:space-between}
+.pickrow.addons .pick.add span{flex:1 1 auto;text-align:left;margin-left:3px}
 .pick.add b{font-size:10.4px;font-weight:750;opacity:.8}
 .pick.add.on b{opacity:1}
 
