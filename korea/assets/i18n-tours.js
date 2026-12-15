@@ -54,7 +54,7 @@ window.STR = Object.assign(window.STR || {}, {
   tour_nights_n: ["{n} nights", "{n}박", "{n}泊", "{n}晚", "{n} noches", "{n} nuits"],
   tour_glangs: ["Guide languages", "가이드 언어", "ガイド言語", "导游语言", "Idiomas del guía", "Langues du guide"],
   tour_included: ["Included", "포함", "含まれるもの", "包含", "Incluido", "Inclus"],
-  tour_ask_ai: ["✨ Ask AI to customize", "✨ AI에게 맞춤 설계", "✨ AIにカスタム依頼", "✨ 让AI定制", "✨ Pedir a la AI", "✨ Demander à l'IA"],
+  tour_ask_ai: ["Ask AI to customize", "AI에게 맞춤 설계", "AIにカスタム依頼", "让AI定制", "Pedir a la AI", "Demander à l'IA"],
   tour_book: ["Get a quote", "견적 받기", "見積もり", "获取报价", "Pedir cotización", "Obtenir un devis"],
   tour_sheet_title: ["Book or quote", "예약·견적", "予約・見積もり", "预订或报价", "Reservar o cotizar", "Réserver ou devis"],
   tour_date: ["Start date", "시작일", "開始日", "开始日期", "Fecha de inicio", "Date de début"],
