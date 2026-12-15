@@ -23,14 +23,18 @@
     const outVal = (state.fxKrw / c.rate);
     const nx = nextStop();
     const tiles = [
+      { act: "tripGo", pill: "flights", ic: "plane", cls: "coral", n: "tile_flights", d: "tile_flights_d" },
+      { act: "tripGo", pill: "stays", ic: "bed", cls: "amber", n: "tile_stays", d: "tile_stays_d" },
+      { act: "tripGo", pill: "cars", ic: "car", cls: "teal", n: "tile_cars", d: "tile_cars_d" },
+      { act: "tripGo", pill: "guides", ic: "guide", cls: "violet", n: "tile_guides", d: "tile_guides_d" },
       { act: "esim", ic: "sim", cls: "coral", n: "tile_esim", d: "tile_esim_d" },
       { act: "goTopup", ic: "train", cls: "", n: "tile_tmoney", d: "tile_tmoney_d" },
       { act: "goEat", ic: "scooter", cls: "teal", n: "tile_delivery", d: "tile_delivery_d" },
       { act: "goBook", ic: "ticket", cls: "amber", n: "tile_booking", d: "tile_booking_d" },
       { act: "lensTile", ic: "camera", cls: "violet", n: "tile_translate", d: "tile_translate_d" },
       { act: "goWallet", ic: "receipt", cls: "", n: "tile_tax", d: "tile_tax_d" },
-      { act: "goHelp", ic: "alert", cls: "coral", n: "tile_sos", d: "tile_sos_d" },
-      { act: "rail", ic: "train", cls: "teal", n: "tile_rail", d: "tile_rail_d" }
+      { act: "tripGo", pill: "rail", ic: "train", cls: "teal", n: "tile_rail", d: "tile_rail_d" },
+      { act: "goHelp", ic: "alert", cls: "coral", n: "tile_sos", d: "tile_sos_d" }
     ];
 
     const spots = D.spots.map(function (s) {
@@ -82,7 +86,7 @@
       /* quick tiles */
       '<section class="section"><div class="section-head"><div><h2>' + esc(t("quick_title")) + "</h2><p>" + esc(t("quick_sub")) + "</p></div></div>" +
         '<div class="tiles">' + tiles.map(function (x) {
-          return '<button class="tile" type="button" data-act="' + x.act + '">' +
+          return '<button class="tile" type="button" data-act="' + x.act + '"' + (x.pill ? ' data-pill="' + x.pill + '"' : "") + ">" +
             '<span class="tile-ic ' + x.cls + '">' + ic(x.ic, 17) + "</span>" +
             '<span class="tile-name">' + esc(t(x.n)) + "</span>" +
             '<span class="tile-d">' + esc(t(x.d)) + "</span></button>";
@@ -208,6 +212,7 @@
 
   window.renderView = function (tab) {
     if (tab === "home") return homeView();
+    if (tab === "trip" && window.tripView) return window.tripView();
     if (tab === "move") return moveView();
     if (tab === "eat" && window.eatView) return window.eatView();
     if (tab === "wallet" && window.walletView) return window.walletView();

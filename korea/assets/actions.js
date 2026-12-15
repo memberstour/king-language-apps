@@ -144,7 +144,9 @@
     goBook: function () { K.setTab("eat"); closeSheet(); },
     goWallet: function () { K.setTab("wallet"); closeSheet(); },
     goHelp: function () { K.setTab("help"); closeSheet(); },
+    backHome: function () { K.setTab("home"); },
     goMove: function () { K.setTab("move"); closeSheet(); },
+    tripGo: function (el) { K.setTripPill(el.dataset.pill || "flights"); closeSheet(); },
 
     filter: function (el) { K.setFilter(el.dataset.f); K.render(); },
 
@@ -287,6 +289,9 @@
 
     closeSheet: function () { closeSheet(); sheetKind = null; sheetArg = null; }
   };
+
+  /* Trip & Stay actions live in views-trip.js and are merged in here. */
+  Object.assign(ACTIONS, window.TRIP_ACTS || {});
 
   document.addEventListener("click", function (e) {
     const el = e.target.closest("[data-act]");

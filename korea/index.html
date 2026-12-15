@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3B">
-<meta name="description" content="Korea Pass — an all-in-one travel app prototype for Korea: transit, food delivery, bookings, tax refunds and 24/7 help without a Korean phone number.">
+<meta name="description" content="Korea Pass — an all-in-one travel app prototype for Korea: flights, short & long stays, cars, rail, guides, visa and entry, transit, food delivery, bookings, tax refunds and 24/7 help without a Korean phone number.">
 <title>Korea Pass — All-in-one Korea travel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1B3B'/%3E%3Cpath d='M11 8v16M11 16l8-8M13 18l7 6' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23FF5A57'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/trip.css">
 </head>
 <body>
   <div class="stage">
@@ -26,6 +27,13 @@
               <i>by MembersTour</i>
             </span>
           </div>
+          <div class="top-actions">
+          <button class="help-btn" id="helpBtn" type="button" data-act="goHelp" aria-label="Help & SOS">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6v.4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="helpLabel">SOS</span>
+          </button>
           <button class="lang-btn" id="langBtn" type="button" data-act="langBtn" aria-haspopup="dialog" aria-label="Change language">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="8.5"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5S14.4 18.2 12 20.5C9.6 18.2 8.4 15.3 8.4 12S9.6 5.8 12 3.5z"/>
@@ -33,6 +41,7 @@
             <span id="langLabel">EN</span>
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
           </button>
+          </div>
         </header>
 
         <main class="main" id="main" tabindex="-1"></main>
@@ -81,10 +90,13 @@
   </div>
 
   <script src="assets/i18n.js"></script>
+  <script src="assets/i18n-trip.js"></script>
   <script src="assets/data.js"></script>
+  <script src="assets/data-trip.js"></script>
   <script src="assets/core.js"></script>
   <script src="assets/views.js"></script>
   <script src="assets/views2.js"></script>
+  <script src="assets/views-trip.js"></script>
   <script src="assets/sheets.js"></script>
   <script src="assets/ai.js"></script>
   <script src="assets/actions.js"></script>

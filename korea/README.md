@@ -10,29 +10,43 @@ appears inside a 412 px device frame.
 
 | Area | What you can try |
 | --- | --- |
-| Home | Trip header, live KRW ↔ USD/EUR/JPY/CNY/GBP/AUD converter, 8 quick-launch tiles, 7 curated destinations, next-stop card |
+| Home | Trip header, live KRW ↔ USD/EUR/JPY/CNY/GBP/AUD converter, 12 quick-launch tiles (flights, stays, cars, guides, eSIM, T-money, delivery, booking, lens, tax refund, rail, SOS), 7 curated destinations, next-stop card |
+| Trip & Stay · Flights | Origin/destination search (8 origins → ICN/GMP/PUS/CJU), round trip or one-way, date and traveller pickers, sort by best price / direct / fastest, add-ons (23 kg bag, lounge, fast-track), live fare list, booking sheet → boarding pass QR in Wallet + arrival added to the plan, Korea entry checklist |
+| Trip & Stay · Stays | Short-term (hotel, hanok, boutique guesthouse, beach hotel) and long-term (serviced residence, no-deposit studio, workation studio, share house) with deposit, utilities, foreigner contract and visa/ARC notes; booking sheet with dates, nights/months and guests → stay voucher QR |
+| Trip & Stay · Cars | Rental cars at Seoul/Jeju/Busan by class (compact, SUV, EV, van) with day count and full-coverage insurance toggle, IDP + English GPS checklist, and a car & driver tab (airport VIP pickup, private day tours, licensed drivers) → car voucher QR |
+| Trip & Stay · Rail | KTX and SRT tickets Seoul ↔ Busan / Gangneung / Gyeongju / Jeonju with departure times, standard or first class → rail QR with car and seat |
+| Trip & Stay · Guides | Language-matched licensed guides (EN/JA/ZH/ES/FR) by specialty (food & night market, palaces & history, K-pop & Seongsu, medical & beauty) with half-day or full-day and group size → meet-up QR pass |
+| Trip & Stay · Visa | Visa finder by nationality region and purpose (K-ETA, C-3, F-1-D, D-4, E-7, F-4) with allowed stay, K-ETA status, required documents and extension rules; arrival/departure steps (e-Arrival Card, K-ETA, Q-CODE, customs, SES, tax refund, Smart Pass, ARC return); 90+ day admin (ARC, HiKorea booking, address change) and a Stay D-Day pass in Wallet |
 | Move | Digital T-money (top up with a foreign card, tap-to-ride QR), Climate Card passes, Incheon → Seoul fares with ticket purchase, taxi card with Korean address + audio, 5 routes with step-by-step directions |
 | Eat & Book | Food delivery without a Korean phone number (5 restaurants, cart, foreign-card checkout, live order tracking), instant reservations (dining, K-pop class, hanbok, DMZ, clinic, tower), dish decoder and staff phrases with Korean text-to-speech |
-| Wallet | Passes and tickets with QR codes, VAT refund calculator and receipt tracker, editable 3-day Seoul plan |
-| Help | 1330 / 112 / 119 one-tap calling, Korean location card, pharmacy and hospital finder, etiquette guide |
-| AI Genie | Concierge chat (3-day plan, routes, pharmacies, BBQ ordering, hanbok booking, tax refunds) and the AI Menu & Sign Lens with 4 sample photos, translation, allergy/diet warnings and Korean staff phrases |
+| Wallet | Passes and tickets with QR codes (T-money, AREX, Climate Card, booking, boarding pass, stay voucher, car, rail, guide, Stay D-Day, tax-free), VAT refund calculator and receipt tracker, editable 3-day Seoul plan |
+| Help | 1330 / 112 / 119 one-tap calling, Korean location card, pharmacy and hospital finder, etiquette guide — reachable from the SOS button in the header on every screen |
+| AI Genie | Concierge chat with intents for flights, long-term stays, cars & chauffeur, rail, guides, visa/K-ETA, plus plans, routes, pharmacies, BBQ ordering, hanbok booking and tax refunds; AI Menu & Sign Lens with 6 sample photos, translation, allergy/diet warnings and Korean staff phrases |
 
 ## Languages
 
 English, 한국어, 日本語, 中文, Español, Français — switch from the header pill.
 The UI language is auto-detected from the browser on first visit and remembered after that.
 Currency auto-detects to a sensible default per language.
+Every new screen (flights, stays, cars, rail, guides, visa) is translated in all six languages;
+`i18n.js` holds the original strings and `i18n-trip.js` the Trip & Stay and visa strings.
+
+## Layout
+
+Five bottom tabs — Home · Trip · Move · Eat & Book · Wallet — with six sub-pills inside
+Trip (Flights, Stays, Cars, Rail, Guides, Visa) on a 3 × 2 grid so nothing is clipped in any
+language. Help/SOS sits in the header instead of the tab bar.
 
 ## Files
 
 - `index.html` — app shell (top bar, tab bar, sheets, AI panel)
-- `assets/i18n.js` — string table, six languages in aligned arrays
-- `assets/data.js` — sample content (places, restaurants, bookings, routes, lens samples)
+- `assets/i18n.js`, `assets/i18n-trip.js` — string tables, six languages in aligned arrays
+- `assets/data.js`, `assets/data-trip.js` — sample content (places, restaurants, bookings, routes, flights, stays, cars, rail, guides, visa, lens samples)
 - `assets/core.js` — state, storage, icons, illustrations, router
-- `assets/views.js`, `assets/views2.js` — the five screens
-- `assets/sheets.js` — bottom sheets for every flow
+- `assets/views.js`, `assets/views2.js`, `assets/views-trip.js` — the screens
+- `assets/sheets.js` — bottom sheets for the food, booking and payment flows
 - `assets/ai.js` — AI concierge and lens
 - `assets/actions.js` — interaction wiring
-- `assets/styles.css` — design system
+- `assets/styles.css`, `assets/trip.css` — design system
 
 No build step, no external assets, no tracking.

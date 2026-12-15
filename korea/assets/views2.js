@@ -151,6 +151,10 @@
     state.bookings.forEach(function (b) {
       html += passCard({ tone: "coral", icon: "ticket", title: L(b.name), sub: b.date + " · " + b.time + " · " + t("guests", { n: b.party }), code: b.code, act: "qr", kind: "booking", actLabel: t("show_qr") });
     });
+    if (window.TRIP && window.TRIP.passesHTML) {
+      const tripHtml = window.TRIP.passesHTML();
+      if (tripHtml) html += '<div class="pass-group">' + esc(t("wal_trip")) + "</div>" + tripHtml;
+    }
     html += passCard({ tone: "white", icon: "receipt", title: t("pass_taxfree"), sub: t("tax_qr_hint"), act: "qr", kind: "tax" });
     html += "</section>";
     return html;
@@ -241,7 +245,9 @@
   function helpView() {
     const d = D.taxiDests.filter(function (x) { return x.id === state.taxiDest; })[0] || D.taxiDests[0];
     return '<div class="view">' +
-      '<div class="page-head"><h1>' + esc(t("help_title")) + "</h1><p>" + esc(t("help_sub")) + "</p></div>" +
+      '<div class="page-head" style="flex-direction:row;align-items:center;justify-content:space-between">' +
+        '<div><h1>' + esc(t("help_title")) + "</h1><p>" + esc(t("help_sub")) + "</p></div>" +
+        '<button class="btn btn-sm btn-ghost" type="button" data-act="backHome">' + ic("home", 14) + esc(t("tab_home")) + "</button></div>" +
 
       '<section class="section"><div class="section-head"><div><h2>' + esc(t("sos_title")) + "</h2></div></div>" +
         '<div class="rows">' +

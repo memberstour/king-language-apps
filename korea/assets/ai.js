@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const K = window.KP;
-  const state = K.state, t = K.t, L = K.L, won = K.won, esc = K.esc, ic = K.ic,
+  const state = K.state, t = K.t, L = K.L, won = K.won, nf = K.nf, esc = K.esc, ic = K.ic,
     sceneSVG = K.sceneSVG, D = K.D;
 
   let aiTab = "chat";
@@ -20,12 +20,16 @@
     if (!layer) return;
     aiTab = tab || "chat";
     layer.classList.remove("hidden");
+    const fb = document.getElementById("fab");
+    if (fb) fb.classList.add("hidden");
     renderAI();
     if (aiTab === "chat") setTimeout(function () { if (input) input.focus(); }, 120);
   }
   function closeAI() {
     if (!layer) return;
     layer.classList.add("hidden");
+    const fb = document.getElementById("fab");
+    if (fb) fb.classList.remove("hidden");
     if (timer) { clearTimeout(timer); timer = null; }
     typing = false;
   }
@@ -170,6 +174,91 @@
     };
   }
 
+  function flightReply() {
+    const list = (window.TRIP ? window.TRIP.options() : []).slice(0, 2);
+    const intro = card({
+      title: t("pill_flights"),
+      tag: "LAX → ICN",
+      lines: list.map(function (f) {
+        return "<b>" + esc(L(f.airline.name)) + "</b> · " + esc(window.TRIP.hhmm(f.dep)) + "–" + esc(window.TRIP.hhmm(f.arr)) +
+          " · " + esc(f.stops ? t("fl_stop1") : t("fl_direct")) + ' <b style="color:#0B6B3A">' + won(f.price) + "</b>";
+      }),
+      actions: [{ label: t("ai_open_trip"), act: "tripGo", data: { pill: "flights" }, primary: true }]
+    });
+    return { text: t("ai_flight_intro"), cards: intro };
+  }
+
+  function stayReply() {
+    const list = D.stays.filter(function (s) { return s.type === "long"; }).slice(0, 3);
+    return {
+      text: t("ai_stay_intro"),
+      cards: list.map(function (s) {
+        return card({
+          title: L(s.name),
+          tag: s.deposit ? won(s.deposit) : t("stb_nodeposit"),
+          lines: [esc(L(s.area)) + " · " + won(s.price) + " / " + esc(t("st_month")), esc(L(s.feats[0]))],
+          actions: [{ label: t("gd_book"), act: "tripGo", data: { pill: "stays" } }]
+        });
+      }).join("") + card({
+        title: t("vs_pass_title"),
+        lines: ['<b>' + esc(t("vs_arc_title")) + "</b> — " + esc(t("vs_arc_sub"))],
+        actions: [{ label: t("ai_open_visa"), act: "tripGo", data: { pill: "visa" }, primary: true }]
+      })
+    };
+  }
+
+  function carReply() {
+    const c = D.carClasses[1], v = D.chauffeurs[3] || D.chauffeurs[0];
+    return {
+      text: t("ai_car_intro"),
+      cards: card({
+        title: L(c.name),
+        tag: won(c.per) + " " + t("cr_per_day"),
+        lines: [esc(t("cr_pax", { n: c.pax })) + " · " + esc(t("cr_bags", { n: c.bags })), '<b>' + esc(t("cr_idp_title")) + "</b>", esc(t("cr_idp_1"))],
+        actions: [{ label: t("ai_open_trip"), act: "tripGo", data: { pill: "cars" }, primary: true }]
+      }) + card({
+        title: L(v.name),
+        tag: won(v.price),
+        lines: [esc(L(v.vehicle)) + " · " + esc(v.dur), esc(t("cr_driver_note"))],
+        actions: [{ label: t("gd_book"), act: "tripGo", data: { pill: "cars" } }]
+      })
+    };
+  }
+
+  function guideReply() {
+    const code = ["EN", "KO", "JA", "ZH", "ES", "FR"][K.getLangIndex()] || "EN";
+    let list = D.guides.filter(function (g) { return g.langs.indexOf(code) >= 0; });
+    if (!list.length) list = D.guides;
+    return {
+      text: t("ai_guide_intro"),
+      cards: list.slice(0, 2).map(function (g) {
+        const spec = D.guideSpecs.filter(function (s) { return s.id === g.spec; })[0];
+        return card({
+          title: L(g.name),
+          tag: "★ " + g.rating,
+          lines: [esc(spec ? L(spec.label) : "") + " · " + esc(g.langs.join(" / ")), won(g.half) + " / " + esc(t("gd_half_short")) + " · " + won(g.full) + " / " + esc(t("gd_full_short"))],
+          actions: [{ label: t("gd_book"), act: "tripGo", data: { pill: "guides" }, primary: true }]
+        });
+      }).join("")
+    };
+  }
+
+  function visaReply() {
+    const tr = state.trip || {};
+    const v = D.visaTypes.filter(function (x) { return x.id === (tr.vsPurpose || "keta"); })[0] || D.visaTypes[0];
+    const r = D.visaRegions.filter(function (x) { return x.id === (tr.vsRegion || "us"); })[0] || D.visaRegions[0];
+    return {
+      text: t("ai_visa_intro"),
+      cards: card({
+        title: L(v.name),
+        tag: v.code,
+        lines: ['<b>' + nf(v.days) + " " + esc(t("vs_days")) + "</b> · " + esc(r.keta && v.ketaOk ? t("vs_keta_ok") : t("vs_keta_no")),
+          esc(L(r.note)), esc(L(v.extend))],
+        actions: [{ label: t("ai_open_visa"), act: "tripGo", data: { pill: "visa" }, primary: true }, { label: t("vs_dday_add"), act: "vsDday" }]
+      })
+    };
+  }
+
   function lensReply() {
     return {
       text: t("lens_hint"),
@@ -188,7 +277,13 @@
 
   function replyFor(q) {
     const s = q.toLowerCase();
-    if (/3[- ]?day|three|3일|3日|3天|plan|itinerary|일정|プラン|行程|plan|programa/.test(s)) return planReply();
+    if (/visa|k-?eta|keta|immigration|arc\b|hikorea|비자|체류|입국|출국|入国|ビザ|ビザ|签证|入境|visado|entrada|séjour|sejour/.test(s)) return visaReply();
+    if (/flight|airfare|fly\b|airline|항공|비행기|飛行機|航班|飞机|vuelo|vol\b/.test(s)) return flightReply();
+    if (/rental|rent a car|rent car|chauffeur|driver|렌터카|차량|기사|レンタカー|運転手|チャーター|租车|司机|alquiler|coche|voiture|chauffeur/.test(s)) return carReply();
+    if (/long.?term|monthly|month|3 months|숙소|호텔|장기|월세|셰어|宿泊|ホテル|長期|長期滞在|住宿|长期|alojamiento|logement|hébergement|colocation/.test(s)) return stayReply();
+    if (/guide|tour\b|가이드|투어|ガイド|ツアー|导游|游|guía|guia|visite/.test(s)) return guideReply();
+    if (/ktx|srt|train|rail|기차|열차|列車|高铁|tren|train/.test(s)) return { text: t("rl_sub"), cards: card({ title: t("pill_rail"), tag: "KTX · SRT", lines: [esc(t("rl_sub")), esc(t("rl_tip"))], actions: [{ label: t("ai_open_trip"), act: "tripGo", data: { pill: "rail" }, primary: true }] }) };
+    if (/3[- ]?day|three|3일|3日|3天|plan|itinerary|일정|プラン|行程|programa/.test(s)) return planReply();
     if (/route|how do i get|get to|가는|가는법|行き方|怎么走|どうやって|cómo voy|comment aller|t2|t1|airport|공항|空港|机场|aéroport|aeropuerto/.test(s)) return routeReply(q);
     if (/pharmacy|약국|薬局|药店|farmacia|pharmacie|hospital|병원|病院|医院|clinic/.test(s)) return pharmacyReply();
     if (/bbq|barbecue|고기|삼겹|焼肉|烤肉|asado|order|주문|注文|点餐|commander/.test(s)) return foodReply();
@@ -205,10 +300,12 @@
     msgs.push({ who: "ai", html: textHtml + cardsHtml + promptsHtml });
   }
 
+  const PROMPTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const PROMPT_ICON = { 1: "book", 2: "train", 3: "pin", 4: "eat", 5: "ticket", 6: "plane", 7: "bed", 8: "car", 9: "guide", 10: "passport" };
   function promptList() {
-    return '<div class="ai-prompts">' + [1, 2, 3, 4, 5].map(function (i) {
+    return '<div class="ai-prompts">' + PROMPTS.map(function (i) {
       return '<button class="prompt" type="button" data-act="aiPrompt" data-i="' + i + '">' +
-        '<span class="p-ic">' + ic(i === 1 ? "book" : i === 2 ? "train" : i === 3 ? "pin" : i === 4 ? "eat" : "ticket", 14) + "</span>" +
+        '<span class="p-ic">' + ic(PROMPT_ICON[i], 14) + "</span>" +
         "<span>" + esc(t("ai_p" + i)) + "</span>" +
         '<span class="chev">' + ic("chevron", 14) + "</span></button>";
     }).join("") + "</div>";

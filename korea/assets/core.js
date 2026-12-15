@@ -5,7 +5,7 @@
   const LANGS = window.LANGS;
   const LANG_META = window.LANG_META;
   const D = window.DATA;
-  const KEY = "koreapass.v3";
+  const KEY = "koreapass.v4";
 
   const defaults = {
     lang: -1,
@@ -22,7 +22,20 @@
     fxCur: null,
     fxKrw: 100000,
     taxiDest: "t1",
-    loc: null
+    loc: null,
+    passes: [],
+    entryDone: {},
+    trip: null
+  };
+  const tripDefaults = {
+    pill: "flights",
+    fFrom: "lax", fTo: "icn", fTrip: "round", fSort: "best", fPax: 1, fDate: 3, fRet: 10, fAddons: {},
+    stayMode: "short", stayId: null, stayIn: 3, stayNights: 3, stayMonths: 1, stayGuests: 2,
+    carMode: "rental", carPick: "seoul", carDays: 3, carIns: false,
+    chDate: 3, chTime: "09:00", chPax: 2,
+    railDate: 3, railClass: "std", railPax: 1, railTime: null,
+    gLang: "all", gSpec: "all", gDate: 3, gDur: "half", gGroup: 2,
+    vsRegion: "us", vsPurpose: "keta", vsEntry: 0, vsSteps: "in"
   };
 
   let saved = {};
@@ -31,6 +44,10 @@
   if (!Array.isArray(state.bookings)) state.bookings = [];
   if (!Array.isArray(state.receipts)) state.receipts = [];
   if (!state.done) state.done = {};
+  if (!Array.isArray(state.passes)) state.passes = [];
+  if (!state.entryDone) state.entryDone = {};
+  state.trip = Object.assign({}, tripDefaults, state.trip || {});
+  if (!state.trip.fAddons) state.trip.fAddons = {};
   if (!state.plan) state.plan = D.defaults.map(function (p) { return Object.assign({}, p); });
 
   function persist() {
@@ -39,7 +56,8 @@
         lang: state.lang, tab: state.tab, balance: state.balance, cart: state.cart,
         order: state.order, bookings: state.bookings, receipts: state.receipts,
         done: state.done, plan: state.plan, climate: state.climate, arex: state.arex,
-        fxCur: state.fxCur, fxKrw: state.fxKrw, taxiDest: state.taxiDest, loc: state.loc
+        fxCur: state.fxCur, fxKrw: state.fxKrw, taxiDest: state.taxiDest, loc: state.loc,
+        passes: state.passes, entryDone: state.entryDone, trip: state.trip
       };
       localStorage.setItem(KEY, JSON.stringify(slim));
     } catch (e) { /* storage can be full or blocked — the app still works */ }
@@ -128,7 +146,18 @@
     info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/>',
     book: '<path d="M5 5.2h5.4A2.6 2.6 0 0 1 13 7.8v11.4a2 2 0 0 0-2-2H5z"/><path d="M19 5.2h-1.4A2.6 2.6 0 0 0 15 7.8v11.4a2 2 0 0 1 2-2h2z"/>',
     bag: '<path d="M5.6 8h12.8l-1 12H6.6z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/>',
-    trash: '<path d="M5 7h14M9.6 7V4.8h4.8V7M7.2 7l.9 13h7.8l.9-13"/>'
+    trash: '<path d="M5 7h14M9.6 7V4.8h4.8V7M7.2 7l.9 13h7.8l.9-13"/>',
+    plane: '<path d="M12 3.4 13.9 9.2l6.4 3v2.2l-6.4-.6-1.9 4.4 2.1 1.9v1.4L12 20.1l-2.1 1.4v-1.4l2.1-1.9-1.9-4.4-6.4.6v-2.2l6.4-3z"/>',
+    bed: '<path d="M3.6 18.4v-7.6h16.8v7.6"/><path d="M3.6 14.4h16.8M6.6 10.8V8a1.3 1.3 0 0 1 1.3-1.3h2.2a1.3 1.3 0 0 1 1.3 1.3v2.8"/>',
+    car: '<path d="M4.4 16.4h15.2M5.4 16.4v2.1M18.6 16.4v2.1"/><path d="M4.6 16.4 5.9 11l1.6-3.3h9L18.1 11l1.3 5.4z"/><circle cx="8.3" cy="13.6" r=".9" fill="currentColor" stroke="none"/><circle cx="15.7" cy="13.6" r=".9" fill="currentColor" stroke="none"/>',
+    guide: '<circle cx="12" cy="8.2" r="3.3"/><path d="M5.6 20c.7-3.5 3.3-5.3 6.4-5.3s5.7 1.8 6.4 5.3"/>',
+    passport: '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><circle cx="12" cy="10.4" r="3"/><path d="M12 7.4v6M9.3 10.4h5.4M8.6 17.4h6.8"/>',
+    search: '<circle cx="11" cy="11" r="6.3"/><path d="M15.6 15.6 20.4 20.4"/>',
+    calendar: '<rect x="4" y="5.6" width="16" height="14.8" rx="2.2"/><path d="M4 10.2h16M8.4 3.6v4M15.6 3.6v4"/>',
+    users: '<circle cx="9.4" cy="8.6" r="2.9"/><path d="M3.8 19c.6-3 2.9-4.6 5.6-4.6s5 1.6 5.6 4.6"/><path d="M15.5 6.2a2.9 2.9 0 0 1 0 5.6M17.6 14.6c1.5.5 2.5 1.7 2.9 4.4"/>',
+    shield: '<path d="M12 3.4 19 6v6c0 4.2-3 7-7 8.6C8 19 5 16.2 5 12V6z"/><path d="M9 12.2 11.2 14.4 15.2 10"/>',
+    doc: '<path d="M6.5 3.5h7.2L18 7.8v12.7H6.5z"/><path d="M13.6 3.5v4.4H18M9 12h6M9 15.2h6"/>',
+    swap: '<path d="M6.5 8.5h11l-3-3M17.5 15.5h-11l3 3"/>'
   };
   function ic(name, size, stroke) {
     const s = size || 22;
@@ -313,10 +342,10 @@
   /* ---------- tabs ---------- */
   const TABS = [
     { id: "home", icon: "home", label: "tab_home" },
+    { id: "trip", icon: "plane", label: "tab_trip" },
     { id: "move", icon: "train", label: "tab_move" },
     { id: "eat", icon: "eat", label: "tab_eat" },
-    { id: "wallet", icon: "wallet", label: "tab_wallet" },
-    { id: "help", icon: "help", label: "tab_help" }
+    { id: "wallet", icon: "wallet", label: "tab_wallet" }
   ];
 
   function renderTabbar() {
@@ -371,6 +400,13 @@
     setLang: setLang, toast: toast, openSheet: openSheet, closeSheet: closeSheet,
     sheetIsOpen: sheetIsOpen, persist: persist, autoCurrency: autoCurrency,
     curByCode: curByCode, getLangIndex: function () { return LI; }, applyChrome: applyChrome,
+    setTripPill: function (pill) {
+      if (!pill) return;
+      state.trip.pill = pill;
+      state.tab = "trip";
+      render();
+      if (main) main.scrollTop = 0;
+    },
     D: D, LANGS: LANGS, LANG_META: LANG_META
   };
 })();
