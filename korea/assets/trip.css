@@ -21,6 +21,7 @@
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- flights ---------- */
+.fx-field select.inp-sel{font-size:11.6px;text-overflow:ellipsis;padding-right:14px}
 .fl-arrow{
   align-self:center;display:grid;place-items:center;flex:0 0 auto;
   width:28px;height:28px;border-radius:50%;background:#EEF2FB;color:var(--navy-3);
