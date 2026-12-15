@@ -25,6 +25,7 @@
     loc: null,
     passes: [],
     entryDone: {},
+    walletTab: "overview",
     trip: null
   };
   const tripDefaults = {
@@ -35,7 +36,9 @@
     chDate: 3, chTime: "09:00", chPax: 2,
     railDate: 3, railClass: "std", railPax: 1, railTime: null,
     gLang: "all", gSpec: "all", gDate: 3, gDur: "half", gGroup: 2,
-    vsRegion: "us", vsPurpose: "keta", vsEntry: 0, vsSteps: "in"
+    vsRegion: "us", vsPurpose: "keta", vsEntry: 0, vsSteps: "in",
+    toursMarket: "auto", toursDur: "all", toursTheme: "all", tourDate: 3, tourPax: 2, tourGLang: null, tourNotes: {},
+    builder: { market: "auto", dur: "any", purpose: "any", pax: 2, needs: {} }
   };
 
   let saved = {};
@@ -48,6 +51,10 @@
   if (!state.entryDone) state.entryDone = {};
   state.trip = Object.assign({}, tripDefaults, state.trip || {});
   if (!state.trip.fAddons) state.trip.fAddons = {};
+  if (!state.trip.tourNotes) state.trip.tourNotes = {};
+  state.trip.builder = Object.assign({ market: "auto", dur: "any", purpose: "any", pax: 2, needs: {} }, state.trip.builder || {});
+  if (!state.trip.builder.needs) state.trip.builder.needs = {};
+  if (["tour", "tourDone", "builder"].indexOf(state.trip.pill) >= 0) state.trip.pill = "tours";
   if (!state.plan) state.plan = D.defaults.map(function (p) { return Object.assign({}, p); });
 
   function persist() {
@@ -57,7 +64,7 @@
         order: state.order, bookings: state.bookings, receipts: state.receipts,
         done: state.done, plan: state.plan, climate: state.climate, arex: state.arex,
         fxCur: state.fxCur, fxKrw: state.fxKrw, taxiDest: state.taxiDest, loc: state.loc,
-        passes: state.passes, entryDone: state.entryDone, trip: state.trip
+        passes: state.passes, entryDone: state.entryDone, trip: state.trip, walletTab: state.walletTab
       };
       localStorage.setItem(KEY, JSON.stringify(slim));
     } catch (e) { /* storage can be full or blocked — the app still works */ }
@@ -157,7 +164,9 @@
     users: '<circle cx="9.4" cy="8.6" r="2.9"/><path d="M3.8 19c.6-3 2.9-4.6 5.6-4.6s5 1.6 5.6 4.6"/><path d="M15.5 6.2a2.9 2.9 0 0 1 0 5.6M17.6 14.6c1.5.5 2.5 1.7 2.9 4.4"/>',
     shield: '<path d="M12 3.4 19 6v6c0 4.2-3 7-7 8.6C8 19 5 16.2 5 12V6z"/><path d="M9 12.2 11.2 14.4 15.2 10"/>',
     doc: '<path d="M6.5 3.5h7.2L18 7.8v12.7H6.5z"/><path d="M13.6 3.5v4.4H18M9 12h6M9 15.2h6"/>',
-    swap: '<path d="M6.5 8.5h11l-3-3M17.5 15.5h-11l3 3"/>'
+    swap: '<path d="M6.5 8.5h11l-3-3M17.5 15.5h-11l3 3"/>',
+    tour: '<path d="M6 3.8v16.4"/><path d="M6 4.8h10.6l-2 3.3 2 3.3H6z"/>',
+    golf: '<path d="M9 3.8v16.4M9 4.4l8.4 3.4L9 11.2"/><circle cx="6.4" cy="20" r="1.5"/><circle cx="11.6" cy="20" r="1.5"/>'
   };
   function ic(name, size, stroke) {
     const s = size || 22;

@@ -271,12 +271,57 @@
     };
   }
 
+  /* ---------- tours & AI trip builder ---------- */
+  function tourReply(theme, dur) {
+    const mk = window.TOURS ? window.TOURS.activeMarket() : "all";
+    let list = window.TOURS ? window.TOURS.list(mk, dur || "all", theme || "all") : [];
+    if (!list.length && window.TOURS) list = window.TOURS.list("all", dur || "all", theme || "all");
+    if (!list.length && window.TOURS) list = window.TOURS.list("all", "all", "all");
+    const introKey = {
+      medical: "ai_med_intro", beauty: "ai_med_intro", golf: "ai_golf_intro", trek: "ai_trek_intro",
+      mice: "ai_mice_intro", inst: "ai_mice_intro", school: "ai_mice_intro"
+    }[theme] || (dur === "jeju" ? "ai_jeju_intro" : dur === "nation" ? "ai_nation_intro" : "ai_tours_intro");
+    const per = function (x) { return x.theme === "school" ? t("tour_per_student") : t("tour_per_person"); };
+    const cards = list.slice(0, 3).map(function (x) {
+      return card({
+        title: L(x.name),
+        tag: t("tour_days_n", { n: x.days }),
+        lines: [esc(L(x.tag)), "<b>" + esc(t("from")) + " " + won(x.price) + " " + esc(per(x)) + "</b> · " + esc(x.glangs.slice(0, 3).join(" / "))],
+        actions: [{ label: t("tour_book"), act: "tourOpen", data: { id: x.id }, primary: true }]
+      });
+    }).join("");
+    const bridge = card({
+      title: t("builder_title"),
+      tag: "AI",
+      lines: [esc(t("builder_home_sub"))],
+      actions: [
+        { label: t("ai_build"), act: "builderOpen", data: { preset: "tour", theme: theme || "any", dur: dur || "any" }, primary: true },
+        { label: t("ai_open_tours"), act: "toursGo", data: { theme: theme || "all", dur: dur || "all" } }
+      ]
+    });
+    return { text: t(introKey), cards: cards + bridge };
+  }
+
   function fallbackReply() {
     return { text: t("ai_fallback_intro"), cards: "", prompts: true };
   }
 
   function replyFor(q) {
     const s = q.toLowerCase();
+    if (/medical|clinic|check.?up|health screen|dermat|plastic|surgery|beauty|skin|의료|검진|성형|피부|뷰티|メディカル|健診|美容|医療|医疗|体检|整形|美容|médic|clínica|belleza|médical|clinique|beauté/.test(s)) {
+      const beauty = /beauty|skin|뷰티|피부|美容|beauty|belleza|beauté/.test(s);
+      return tourReply(beauty ? "beauty" : "medical", "all");
+    }
+    if (/golf|골프|ゴルフ|高尔夫|golf/.test(s)) return tourReply("golf", "all");
+    if (/trek|hiking|hike|mountain|등산|트레킹|산행|ハイキング|登山|トレッキング|徒步|登山|senderismo|trek|randonnée/.test(s)) return tourReply("trek", "all");
+    if (/mice|conference|seminar|congress|incentive|학회|세미나|인센티브|기관방문|학단|수학여행|단체|学会|セミナー|会議|会议|研讨|奖励|机构|考察|congreso|seminario|séminaire|incentive|school group|student group|grupo escolar|groupe scolaire/.test(s)) {
+      const school = /school|student|학단|수학여행|学生团|學校|学校団体|grupo escolar|groupe scolaire/.test(s);
+      const inst = /institution|기관방문|visit|視察|考察|institutionnel|institucional/.test(s) && !school;
+      return tourReply(school ? "school" : inst ? "inst" : "mice", "all");
+    }
+    if (/jeju|제주|済州|济州/.test(s)) return tourReply("all", "jeju");
+    if (/nationwide|all.?korea|전국|全国|6.?day|6일|six days|circuit|paquete|circuito/.test(s)) return tourReply("all", "nation");
+    if (/tour|package|투어|상품|パッケージ|ツアー|旅游|paquete|forfait|circuit/.test(s)) return tourReply("all", "all");
     if (/visa|k-?eta|keta|immigration|arc\b|hikorea|비자|체류|입국|출국|入国|ビザ|ビザ|签证|入境|visado|entrada|séjour|sejour/.test(s)) return visaReply();
     if (/flight|airfare|fly\b|airline|항공|비행기|飛行機|航班|飞机|vuelo|vol\b/.test(s)) return flightReply();
     if (/rental|rent a car|rent car|chauffeur|driver|렌터카|차량|기사|レンタカー|運転手|チャーター|租车|司机|alquiler|coche|voiture|chauffeur/.test(s)) return carReply();
@@ -300,8 +345,8 @@
     msgs.push({ who: "ai", html: textHtml + cardsHtml + promptsHtml });
   }
 
-  const PROMPTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const PROMPT_ICON = { 1: "book", 2: "train", 3: "pin", 4: "eat", 5: "ticket", 6: "plane", 7: "bed", 8: "car", 9: "guide", 10: "passport" };
+  const PROMPTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+  const PROMPT_ICON = { 1: "book", 2: "train", 3: "pin", 4: "eat", 5: "ticket", 6: "plane", 7: "bed", 8: "car", 9: "guide", 10: "passport", 11: "plus", 12: "golf", 13: "globe", 14: "mountain", 15: "users" };
   function promptList() {
     return '<div class="ai-prompts">' + PROMPTS.map(function (i) {
       return '<button class="prompt" type="button" data-act="aiPrompt" data-i="' + i + '">' +
@@ -397,7 +442,8 @@
         '<div class="ai-tabs">' +
         '<button class="ai-tab' + (aiTab === "chat" ? " on" : "") + '" type="button" data-act="aiTab" data-tab="chat">' + ic("sparkle", 14) + esc(t("ai_tab_chat")) + "</button>" +
         '<button class="ai-tab' + (aiTab === "lens" ? " on" : "") + '" type="button" data-act="aiTab" data-tab="lens">' + ic("camera", 14) + esc(t("ai_tab_lens")) + "</button>" +
-        "</div>";
+        "</div>" +
+        '<button class="ai-build-cta" type="button" data-act="aiBuilder">' + ic("sparkle", 14) + esc(t("builder_cta")) + ic("chevron", 14) + "</button>";
     }
     if (!msgs.length) {
       msgs.push({
@@ -426,6 +472,7 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === "openAI") { openAI("chat"); }
+    else if (act === "aiBuilder") { closeAI(); if (window.BUILDER) window.BUILDER.preset({}); }
     else if (act === "lensTile") { openAI("lens"); }
     else if (act === "closeAI") { closeAI(); }
     else if (act === "aiTab") { aiTab = el.dataset.tab; lensId = null; renderAI(); }

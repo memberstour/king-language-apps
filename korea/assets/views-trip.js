@@ -172,6 +172,7 @@
     const long = P().stayMode === "long";
     const list = D.stays.filter(function (s) { return s.type === (long ? "long" : "short"); });
     return segRow([["short", "st_short"], ["long", "st_long"]], P().stayMode, "stayMode", "v") +
+      '<button class="ai-inline" type="button" data-act="builderOpen" data-preset="stay">' + ic("sparkle", 14) + esc(t("tour_ask_ai")) + "</button>" +
       '<div class="warn ' + (long ? "green" : "amber") + '">' + ic(long ? "shield" : "bed", 16) +
         "<span><b>" + esc(long ? t("st_long_badge") : t("st_short_badge")) + " · </b>" + esc(long ? t("st_long_sub") : t("st_short_sub")) + "</span></div>" +
       '<div class="rows" style="gap:12px">' + list.map(stayCard).join("") + "</div>" +
@@ -270,7 +271,8 @@
     const ketaOk = r.keta && v.ketaOk;
     const pass = (state.passes || []).filter(function (p) { return p.kind === "visa"; })[0];
 
-    const result = '<div class="card visa-result">' +
+    const result = '<button class="ai-inline" type="button" data-act="builderOpen" data-preset="visa">' + ic("sparkle", 14) + esc(t("tour_ask_ai")) + "</button>" +
+      '<div class="card visa-result">' +
         '<div class="visa-top"><span class="visa-code">' + esc(v.code) + "</span>" +
           '<span class="badge-ok">' + esc(ketaOk ? t("vs_free") : t("vs_need")) + "</span></div>" +
         '<div class="visa-name">' + esc(L(v.name)) + "</div>" +
@@ -324,16 +326,19 @@
 
   /* ================= VIEW ================= */
   const PILLS = ["flights", "stays", "cars", "rail", "guides", "visa"];
-  const PILL_ICON = { flights: "plane", stays: "bed", cars: "car", rail: "train", guides: "guide", visa: "passport" };
+  const PILL_ICON = { flights: "plane", stays: "bed", cars: "car", rail: "train", guides: "guide", tours: "tour", visa: "passport" };
   function pillBar() {
     return '<div class="trip-pills">' + PILLS.map(function (p) {
       return '<button class="chip trip-chip' + (P().pill === p ? " on" : "") + '" type="button" data-act="tripPill" data-p="' + p + '">' +
         ic(PILL_ICON[p], 13, 2) + "<span>" + esc(t("pill_" + p)) + "</span></button>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" +
+      '<button class="trip-tours' + (P().pill === "tours" ? " on" : "") + '" type="button" data-act="tripPill" data-p="tours">' +
+        ic("tour", 15, 2) + "<span>" + esc(t("tours_title")) + "</span>" + ic("chevron", 15, 2) + "</button>";
   }
   function tripView() {
     const body = P().pill === "stays" ? staysPill() : P().pill === "cars" ? carsPill() :
       P().pill === "rail" ? railPill() : P().pill === "guides" ? guidesPill() :
+      P().pill === "tours" && window.toursPill ? window.toursPill() :
       P().pill === "visa" ? visaPill() : flightsPill();
     return '<div class="view">' +
       '<div class="page-head"><h1>' + esc(t("trip_title")) + "</h1><p>" + esc(t("trip_sub")) + "</p></div>" +
@@ -349,20 +354,28 @@
     if (p.kind === "rail") { const r = byId(D.railRoutes, p.routeId); return (p.cls === "srt" ? "SRT" : "KTX") + " · Seoul → " + (r ? L(r.to) : ""); }
     if (p.kind === "guide") { const g = byId(D.guides, p.guideId); return g ? L(g.name) : ""; }
     if (p.kind === "visa") { const v = byId(D.visaTypes, p.visaId); return (v ? v.code : "VISA") + " · " + t("vs_pass_title"); }
+    if (p.kind === "tour" || p.kind === "mice") {
+      const x = (window.TOUR_DATA || { tours: [] }).tours.filter(function (z) { return z.id === p.tourId; })[0];
+      return x ? L(x.name) : t("tour_voucher");
+    }
     return "";
   }
   function passSub(p) {
     if (p.kind === "flight") return fmtDate(p.dateOff) + " · " + hhmm(p.dep) + "–" + hhmm(p.arr) + (p.dayPlus ? " +1" : "") + " · " + t("fl_seat") + " " + p.seat;
-    if (p.kind === "stay") return fmtDate(p.inOff) + " → " + fmtDate(p.inOff + p.qty * (p.mode === "long" ? 30 : 1)) + " · " + (p.mode === "long" ? p.qty + " " + t("st_month") : p.qty + " " + t("st_night")) + " · " + t("guests", { n: p.guests });
+    if (p.kind === "stay") return fmtDate(p.inOff) + " → " + fmtDate(p.inOff + p.qty * (p.mode === "long" ? 30 : 1)) + " · " + (p.mode === "long" ? p.qty + " " + t("st_month") : p.qty + " " + (p.qty === 1 ? t("st_night") : t("st_nights"))) + " · " + t("guests", { n: p.guests });
     if (p.kind === "car") return fmtDate(p.dateOff) + " · " + p.days + " " + t("cr_days_l") + " · " + (p.ins ? t("cr_ins_short") : t("cr_ins_none"));
     if (p.kind === "chauffeur") return fmtDate(p.dateOff) + " · " + p.time + " · " + t("guests", { n: p.pax });
     if (p.kind === "rail") return fmtDate(p.dateOff) + " · " + p.time + " · " + t("rl_car") + " " + p.carNo + " · " + t("rl_seat") + " " + p.seatNo;
     if (p.kind === "guide") return fmtDate(p.dateOff) + " · " + (p.dur === "full" ? t("gd_full") : t("gd_half")) + " · " + t("guests", { n: p.group });
     if (p.kind === "visa") return "D-" + visaDaysLeft(p) + " · " + p.days + " " + t("vs_days");
+    if (p.kind === "tour" || p.kind === "mice") {
+      return fmtDate(p.dateOff) + " · " + t("tour_group_of", { n: p.pax }) +
+        (p.days > 1 ? " · " + t("tour_days_n", { n: p.days }) : "") + " · " + p.glang + (p.invoice ? " · " + p.invoice : "");
+    }
     return "";
   }
   function passTone(p) {
-    return { flight: ["navy", "plane"], stay: ["teal", "bed"], car: ["white", "car"], chauffeur: ["white", "car"], rail: ["navy", "train"], guide: ["coral", "guide"], visa: ["teal", "passport"] }[p.kind] || ["white", "ticket"];
+    return { flight: ["navy", "plane"], stay: ["teal", "bed"], car: ["white", "car"], chauffeur: ["white", "car"], rail: ["navy", "train"], guide: ["coral", "guide"], visa: ["teal", "passport"], tour: ["coral", "tour"], mice: ["navy", "users"] }[p.kind] || ["white", "ticket"];
   }
   function passRow(o) {
     const dark = o.tone !== "white";
@@ -393,6 +406,8 @@
     if (kind === "chauf") return t("cr_book_title");
     if (kind === "rail") return t("rl_book_title");
     if (kind === "guide") { const g = byId(D.guides, arg); return g ? L(g.name) : t("gd_book"); }
+    if (kind === "tour") return t("tour_sheet_title");
+    if (kind === "tourDone") return t("tour_booked");
     if (kind === "pass") return t("show_qr");
     return "";
   }
@@ -412,6 +427,8 @@
     if (kind === "chauf") return chaufSheet(arg);
     if (kind === "rail") return railSheet(arg);
     if (kind === "guide") return guideSheet(arg);
+    if (kind === "tour") return window.TOURS ? window.TOURS.sheet(arg) : "";
+    if (kind === "tourDone") return window.TOURS ? window.TOURS.done(arg) : "";
     if (kind === "pass") return passSheet(arg);
     return "";
   }
@@ -626,7 +643,8 @@
       const pass = {
         kind: "flight", code: rnd("BP"), fromId: o.id, toId: d.id, air: chosen.airline.code, no: chosen.no,
         dateOff: P().fDate, dep: chosen.dep, arr: chosen.arr, dayPlus: chosen.dayPlus,
-        seat: seatFor(seed), gate: String(10 + (seed % 40)), bag: !!(P().fAddons || {}).bag, pax: P().fPax
+        seat: seatFor(seed), gate: String(10 + (seed % 40)), bag: !!(P().fAddons || {}).bag, pax: P().fPax,
+        total: flightTotal(chosen)
       };
       state.passes.unshift(pass);
       addPlan(1, hhmm(chosen.arr), o.city.map(function (v, i) { return v + " → " + d.city[i]; }), noteOf("plan_note_flight"));
@@ -749,7 +767,8 @@
   window.TRIP_ACTS = TRIP_ACTS;
   window.TRIP = {
     view: tripView, options: flightOptions, passesHTML: passesHTML,
-    passTitle: passTitle, passSub: passSub, fmtDate: fmtDate, hhmm: hhmm,
+    passTitle: passTitle, passSub: passSub, fmtDate: fmtDate, hhmm: hhmm, addPlan: addPlan,
+    visaDays: function (p) { return visaDaysLeft(p); },
     isDraft: function () { return !!sheet; }
   };
 })();

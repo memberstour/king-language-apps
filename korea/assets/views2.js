@@ -306,6 +306,7 @@
   window.walletView = walletView;
   window.helpView = helpView;
   window.renderCartbar = renderCartbar;
+  window.WALLET_PARTS = { passesBlock: passesBlock, taxBlock: taxBlock, planBlock: planBlock };
   window.KP.taxRefund = taxRefund;
   window.KP.setFilter = function (f) { filter = f; };
   window.KP.getFilter = function () { return filter; };

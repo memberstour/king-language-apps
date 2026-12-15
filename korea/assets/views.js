@@ -27,6 +27,8 @@
       { act: "tripGo", pill: "stays", ic: "bed", cls: "amber", n: "tile_stays", d: "tile_stays_d" },
       { act: "tripGo", pill: "cars", ic: "car", cls: "teal", n: "tile_cars", d: "tile_cars_d" },
       { act: "tripGo", pill: "guides", ic: "guide", cls: "violet", n: "tile_guides", d: "tile_guides_d" },
+      { act: "tripGo", pill: "tours", ic: "tour", cls: "coral", n: "tile_tours", d: "tile_tours_d" },
+      { act: "builderOpen", preset: "tours", theme: "medical", ic: "plus", cls: "navy", n: "tile_themepack", d: "tile_themepack_d" },
       { act: "esim", ic: "sim", cls: "coral", n: "tile_esim", d: "tile_esim_d" },
       { act: "goTopup", ic: "train", cls: "", n: "tile_tmoney", d: "tile_tmoney_d" },
       { act: "goEat", ic: "scooter", cls: "teal", n: "tile_delivery", d: "tile_delivery_d" },
@@ -60,6 +62,9 @@
         "</div>" +
       "</div>" +
 
+      /* AI trip builder — the same engine as the Tours tab */
+      (window.aiBanner ? window.aiBanner() : "") +
+
       /* converter */
       '<div class="fx">' +
         '<div class="fx-head"><h3>' + esc(t("fx_title")) + '</h3>' +
@@ -86,7 +91,8 @@
       /* quick tiles */
       '<section class="section"><div class="section-head"><div><h2>' + esc(t("quick_title")) + "</h2><p>" + esc(t("quick_sub")) + "</p></div></div>" +
         '<div class="tiles">' + tiles.map(function (x) {
-          return '<button class="tile" type="button" data-act="' + x.act + '"' + (x.pill ? ' data-pill="' + x.pill + '"' : "") + ">" +
+          return '<button class="tile" type="button" data-act="' + x.act + '"' + (x.pill ? ' data-pill="' + x.pill + '"' : "") +
+            (x.preset ? ' data-preset="' + x.preset + '"' : "") + (x.theme ? ' data-theme="' + x.theme + '"' : "") + ">" +
             '<span class="tile-ic ' + x.cls + '">' + ic(x.ic, 17) + "</span>" +
             '<span class="tile-name">' + esc(t(x.n)) + "</span>" +
             '<span class="tile-d">' + esc(t(x.d)) + "</span></button>";
