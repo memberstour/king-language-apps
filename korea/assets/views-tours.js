@@ -157,7 +157,7 @@
           return '<button class="row" type="button" data-act="tourNote" data-id="' + idn + '" style="padding:9px 10px;' + (on ? "border-color:#0B1B3B;background:#F7F9FD" : "") + '">' +
             '<span class="chk' + (on ? " on" : "") + '">' + (on ? ic("check", 12, 3.4) : "") + "</span>" +
             '<span class="row-body"><span class="row-t" style="font-size:12px">' + esc(t(n.label)) + "</span></span>" +
-            '<span class="row-end">' + (n.price ? "+" + won(n.price) + (n.per === "pax" ? "<small>/" + esc(t("tour_per_person")) + "</small>" : "") : '<small>' + esc(t("tour_n_included")) + "</small>") + "</span></button>";
+            '<span class="row-end">' + (n.price ? "+" + won(n.price) + (n.per === "pax" ? ' <span style="font-size:9.6px;color:#8A93A8;font-weight:600">/ ' + esc(t("tour_per_person")) + "</span>" : "") : '<span style="font-size:10px;color:#8A93A8">' + esc(t("tour_n_included")) + "</span>") + "</span></button>";
         }).join("") + "</div></div>" : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + won(x.price) + " × " + pax + " " + esc(per) + "</span><b>" + won(x.price * pax) + "</b></div>" +
