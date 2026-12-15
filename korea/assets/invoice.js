@@ -89,7 +89,7 @@
       '<table class="inv-table"><thead><tr><th>' + esc(t("inv_item")) + "</th><th>" + esc(t("inv_qty")) + "</th><th>" + esc(t("inv_unit")) + "</th><th>" + esc(t("inv_amount")) + "</th></tr></thead>" +
         "<tbody>" + rows + "</tbody></table>" +
       '<div class="inv-totals">' +
-        '<div class="inv-cur"><span>' + esc(t("inv_currency")) + "</span><div class=\"cur-chips\">" + INV_CUR.map(function (c) {
+        '<div class="inv-cur"><span>' + esc(t("inv_currency")) + '</span><b class="cur-now">' + esc(curCode) + "</b><div class=\"cur-chips\">" + INV_CUR.map(function (c) {
           return '<button class="cur-chip' + (c === curCode ? " on" : "") + '" type="button" data-act="invCur" data-v="' + c + '">' + c + "</button>";
         }).join("") + "</div></div>" +
         '<div class="inv-sum"><div><span>' + esc(t("inv_subtotal")) + "</span><b>" + esc(moneyIn(supply, curCode)) + "</b></div>" +
