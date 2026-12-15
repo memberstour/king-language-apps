@@ -381,5 +381,1166 @@ window.TOUR_DATA = (function () {
     }
   ];
 
+  /* ---------- detailed day-by-day itineraries: timing · activity · restaurant · hotel · transport ---------- */
+  const ITIN = {
+
+  /* ---------- 1. Seoul Royal Palace & DMZ Day ---------- */
+  royal_dmz: {
+    inc: ["van", "guide", "pickup", "adm", "lunch", "water"],
+    exc: ["dinner", "tips", "personal"],
+    days: [{
+      c: ["Seoul · Gyeongbokgung → Bukchon → DMZ", "서울 · 경복궁 → 북촌 → DMZ", "ソウル・景福宮 → 北村 → DMZ", "首尔 · 景福宫 → 北村 → DMZ", "Seúl · Gyeongbokgung → Bukchon → DMZ", "Séoul · Gyeongbokgung → Bukchon → DMZ"],
+      tr: "van",
+      rows: [
+        ["08:30", "pu", "Central Seoul hotel lobby (Myeongdong · City Hall)"],
+        ["09:10", "gd", "Gyeongbokgung Palace 경복궁 · Gwanghwamun 광화문", 40],
+        ["10:00", "sg", "Royal Guard Changing Ceremony 수문장 교대식", 30],
+        ["10:40", "lk", "Bukchon Hanok Village 북촌한옥마을", 60],
+        ["11:50", "cf", "Café Onion Anguk 어니언 안국 (hanok café)", 30],
+        ["12:30", "lu", "Tosokchon Samgyetang 토속촌 삼계탕 (ginseng chicken · halal table on request)", 50],
+        ["13:40", "mv", "Imjingak 임진각 (Jayu-ro)", 70],
+        ["14:50", "sg", "Imjingak Peace Park 임진각 평화누리 · Freedom Bridge", 40],
+        ["15:40", "gd", "3rd Tunnel 제3땅굴 · Dora Observatory 도라전망대", 90],
+        ["17:10", "shop", "DMZ souvenir shop · Tongilchon 통일촌", 20],
+        ["17:40", "dr", "Hotel (Myeongdong)", 70]
+      ]
+    }]
+  },
+
+  /* ---------- 2. Seongsu K-Beauty & Duty-Free Day ---------- */
+  kbeauty_seongsu: {
+    inc: ["van", "guide", "pickup", "booking", "lunch", "water"],
+    exc: ["clinic", "tips", "personal"],
+    days: [{
+      c: ["Seoul · Seongsu → Cheongdam → Duty-free", "서울 · 성수 → 청담 → 시내면세점", "ソウル・聖水 → 清潭 → 市内免税店", "首尔 · 圣水 → 清潭 → 市内免税店", "Seúl · Seongsu → Cheongdam → duty-free", "Séoul · Seongsu → Cheongdam → détaxe"],
+      tr: "van",
+      rows: [
+        ["09:30", "pu", "Hotel lobby (Gangnam · Myeongdong)"],
+        ["10:00", "lk", "Seongsu-dong 성수동 (café & concept-store street)", 60],
+        ["11:10", "ex", "Personal colour studio 퍼스널컬러 1:1 (Cheongdam 청담)", 60],
+        ["12:20", "lu", "Café Onion Seongsu 어니언 성수 (brunch) · halal bakery box", 60],
+        ["13:40", "med", "Oracle Dermatology 오라클피부과 청담 (3D skin scan + consult)", 60],
+        ["15:00", "ex", "Jenny House 제니하우스 청담 (hair & make-up)", 80],
+        ["16:40", "shop", "Lotte Duty Free 롯데면세점 명동", 80],
+        ["18:10", "dr", "Hotel · airport duty-free counter 공항 인도장"]
+      ]
+    }]
+  },
+
+  /* ---------- 3. Halal Seoul & Hanok Private Day ---------- */
+  halal_day: {
+    inc: ["van", "guide", "pickup", "adm", "lunch", "halal", "water"],
+    exc: ["dinner", "tips", "personal"],
+    days: [{
+      c: ["Seoul · Bukchon → Itaewon → Namsan", "서울 · 북촌 → 이태원 → 남산", "ソウル・北村 → 梨泰院 → 南山", "首尔 · 北村 → 梨泰院 → 南山", "Seúl · Bukchon → Itaewon → Namsan", "Séoul · Bukchon → Itaewon → Namsan"],
+      tr: "van",
+      rows: [
+        ["09:00", "pu", "Hotel lobby (Myeongdong · Itaewon) — Arabic-speaking coordinator"],
+        ["09:40", "lk", "Bukchon Hanok Village 북촌한옥마을", 60],
+        ["10:50", "cf", "Hanok tea house 찻집 (female guide · no alcohol)", 40],
+        ["12:00", "lu", "Makan Halal Korean Restaurant 마칸 (Itaewon · halal certified)", 70],
+        ["13:20", "sg", "Seoul Central Mosque 이슬람중앙성원 (prayer room · wudu)", 40],
+        ["14:20", "sg", "N Seoul Tower 남산서울타워 (observatory)", 60],
+        ["15:40", "lk", "Namsan Dullegil 남산 둘레길 walk", 40],
+        ["16:40", "cf", "Han River café 한강 (Banpo 반포)", 30],
+        ["17:30", "dr", "Hotel (Myeongdong · Itaewon)"]
+      ]
+    }]
+  },
+
+  /* ---------- 4. Personal Colour · Hair · Skin Clinic Day ---------- */
+  beauty_clinic: {
+    inc: ["van", "guide", "pickup", "booking", "photo", "lunch", "water"],
+    exc: ["clinic", "tips", "personal"],
+    days: [{
+      c: ["Seoul · Cheongdam → Apgujeong → Garosu-gil", "서울 · 청담 → 압구정 → 가로수길", "ソウル・清潭 → 狎鴎亭 → カロスキル", "首尔 · 清潭 → 狎鸥亭 → 林荫道", "Seúl · Cheongdam → Apgujeong → Garosu-gil", "Séoul · Cheongdam → Apgujeong → Garosu-gil"],
+      tr: "van",
+      rows: [
+        ["09:30", "pu", "Hotel lobby (Gangnam · Myeongdong)"],
+        ["10:00", "med", "Oracle Dermatology 오라클피부과 청담 (board-certified dermatologist)", 80],
+        ["11:40", "ex", "Cheongdam beauty studio 청담 뷰티 스튜디오 (before/after shoot)", 100],
+        ["13:20", "lu", "Jungsik 정식당 (Cheongdam · Korean course, reservation)", 70],
+        ["14:50", "ex", "Apgujeong hair & styling 압구정 헤어 (Jenny House)", 80],
+        ["16:20", "cf", "Garosu-gil 가로수길 café street", 40],
+        ["17:20", "shop", "Garosu-gil · Sinsa-dong 신사동 shopping", 60],
+        ["18:30", "dr", "Hotel (Gangnam)"]
+      ]
+    }]
+  },
+
+  /* ---------- 5. Bukhansan Ridge Trekking Day ---------- */
+  bukhansan_day: {
+    inc: ["van", "guide", "pickup", "gear", "lunch", "water"],
+    exc: ["dinner", "tips", "personal", "insurance"],
+    days: [{
+      c: ["Seoul · Bukhansan National Park", "서울 · 북한산국립공원", "ソウル・北漢山国立公園", "首尔 · 北汉山国立公园", "Seúl · Parque Nacional de Bukhansan", "Séoul · Parc national de Bukhansan"],
+      tr: "van",
+      rows: [
+        ["07:30", "pu", "Hotel lobby (Myeongdong) — gear check"],
+        ["08:20", "ar", "Bukhansan National Park 북한산국립공원 · Bukhansanseong 북한산성 탐방지원센터"],
+        ["08:40", "tk", "Bukhansanseong trail 북한산성 코스 (guide briefing · poles)", 1.5],
+        ["10:10", "tk", "Baegundae peak 백운대 (836 m) — optional for strong hikers", 2],
+        ["12:30", "lu", "Daeseongmun 대성문 shelter (Korean dosirak 도시락 · hot tea)", 40],
+        ["13:30", "tk", "Descent via Daedongmun 대동문", 1.5],
+        ["15:30", "cf", "Bukhansan café (sanchae tea · herbal)", 30],
+        ["16:20", "dr", "Hotel (Myeongdong)"]
+      ]
+    }]
+  },
+
+  /* ---------- 6. Seoul City & DMZ Day with Russian Guide ---------- */
+  dmz_ru: {
+    inc: ["van", "guide", "pickup", "adm", "lunch", "water"],
+    exc: ["dinner", "tips", "personal"],
+    days: [{
+      c: ["Seoul · City Hall → Gwanghwamun → DMZ", "서울 · 시청 → 광화문 → DMZ", "ソウル・市庁 → 光化門 → DMZ", "首尔 · 市厅 → 光化门 → DMZ", "Seúl · City Hall → Gwanghwamun → DMZ", "Séoul · City Hall → Gwanghwamun → DMZ"],
+      tr: "van",
+      rows: [
+        ["08:30", "pu", "Hotel lobby (Myeongdong · City Hall)"],
+        ["09:00", "gd", "Gwanghwamun Square 광화문광장 · Gyeongbokgung 경복궁", 60],
+        ["10:10", "gd", "Gwangjang Market 광장시장 (history of the market)", 40],
+        ["11:00", "lu", "Gwangjang Market 광장시장 (bindaetteok 빈대떡 · mayak gimbap)", 50],
+        ["12:00", "mv", "Imjingak 임진각 (Jayu-ro)", 70],
+        ["13:10", "gd", "3rd Tunnel 제3땅굴 · Dora Observatory 도라전망대", 90],
+        ["14:50", "sg", "N Seoul Tower 남산서울타워 (observatory)", 60],
+        ["16:10", "cf", "Myeongdong 명동 café", 25],
+        ["17:00", "dr", "Hotel (Myeongdong)"]
+      ]
+    }]
+  },
+
+  /* ---------- 7. K-Pop & Duty-Free Shopping Day ---------- */
+  kpop_day: {
+    inc: ["van", "guide", "pickup", "lunch", "water"],
+    exc: ["dinner", "tips", "personal"],
+    days: [{
+      c: ["Seoul · Yongsan → Gangnam → Myeongdong", "서울 · 용산 → 강남 → 명동", "ソウル・龍山 → 江南 → 明洞", "首尔 · 龙山 → 江南 → 明洞", "Seúl · Yongsan → Gangnam → Myeongdong", "Séoul · Yongsan → Gangnam → Myeongdong"],
+      tr: "van",
+      rows: [
+        ["09:30", "pu", "Hotel lobby (Myeongdong · Hongdae)"],
+        ["10:00", "lk", "HYBE HQ 하이브 사옥 (Yongsan 용산)", 40],
+        ["10:50", "shop", "HYBE Insight · pop-up stores 팝업스토어", 60],
+        ["12:00", "lu", "Saemaeul Sikdang 새마을식당 (Gangnam · halal/veg box on request)", 70],
+        ["13:30", "ex", "1MILLION Dance Studio 원밀리언 (Gangnam · K-pop class)", 60],
+        ["15:00", "sg", "Starfield Library 별마당도서관 · COEX 코엑스", 50],
+        ["16:10", "shop", "Myeongdong 명동 (cosmetics · duty-free)", 80],
+        ["17:40", "cf", "Myeongdong Kyoja 명동교자 (kalguksu 칼국수 · snack)", 30],
+        ["18:40", "dr", "Hotel (Myeongdong)"]
+      ]
+    }]
+  },
+
+
+  /* ---------- 8. Gyeongju & Busan KTX Culture 1N2D ---------- */
+  gyeongju_ktx: {
+    inc: ["van", "guide", "pickup", "adm", "lunch", "dinner", "hotel", "ktx", "water"],
+    exc: ["tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul → Gyeongju → Busan", "서울 → 경주 → 부산", "ソウル → 慶州 → 釜山", "首尔 → 庆州 → 釜山", "Seúl → Gyeongju → Busan", "Séoul → Gyeongju → Busan"],
+        tr: "van_ktx", h: "Shilla Stay Haeundae (4★) · Busan", rm: "twin",
+        rows: [
+          ["07:20", "pu", "Hotel lobby (Myeongdong) → Seoul Station 서울역"],
+          ["07:50", "tn", "KTX 101 Seoul Station 서울역 → Singyeongju 신경주 (2 h 10)"],
+          ["10:10", "mv", "Bulguksa 불국사", 40],
+          ["10:50", "sg", "Bulguksa Temple 불국사 (UNESCO)", 80],
+          ["12:20", "sg", "Seokguram Grotto 석굴암", 50],
+          ["13:20", "lu", "Todam Ssambap 토담쌈밥 (Gyeongju ssambap table)", 60],
+          ["14:30", "sg", "Daereungwon 대릉원 · Cheomseongdae 첨성대", 80],
+          ["16:00", "cf", "Hwangnam Bread 황남빵 (since 1939) & café", 30],
+          ["16:40", "tn", "KTX 205 Singyeongju 신경주 → Busan 부산 (35 min)"],
+          ["18:00", "ck", "Shilla Stay Haeundae 신라스테이 해운대"],
+          ["19:10", "dn", "Haeundae Market 해운대시장 (charcoal eel · seafood)", 80],
+          ["20:40", "lk", "Gwangalli Beach 광안리 (Gwangan Bridge night view)", 50]
+        ]
+      },
+      {
+        c: ["Busan → Seoul", "부산 → 서울", "釜山 → ソウル", "釜山 → 首尔", "Busan → Seúl", "Busan → Séoul"],
+        tr: "van_ktx",
+        rows: [
+          ["08:00", "bf", "Shilla Stay Haeundae — breakfast buffet", 45],
+          ["09:00", "sg", "Gamcheon Culture Village 감천문화마을", 80],
+          ["10:40", "lk", "Songdo Skywalk 송도구름산책로", 40],
+          ["11:40", "lu", "Jagalchi Market 자갈치시장 (raw fish · seafood stew)", 70],
+          ["13:00", "shop", "BIFF Square · Gukje Market 국제시장", 40],
+          ["14:00", "tn", "KTX 128 Busan 부산역 → Seoul 서울역 (2 h 40)"],
+          ["16:50", "dr", "Seoul Station → hotel (Myeongdong)"],
+          ["17:10", "end", "Hotel (Myeongdong)"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 9. Seoraksan Guided Trekking 1N2D ---------- */
+  seorak_trek: {
+    inc: ["van", "guide", "pickup", "gear", "lunch", "hotel", "water"],
+    exc: ["dinner", "tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul → Sokcho → Seoraksan", "서울 → 속초 → 설악산", "ソウル → 束草 → 雪嶽山", "首尔 → 束草 → 雪岳山", "Seúl → Sokcho → Seoraksan", "Séoul → Sokcho → Seoraksan"],
+        tr: "van", h: "Kensington Hotel Seorak (4★) · Sokcho", rm: "twin",
+        rows: [
+          ["07:00", "pu", "Hotel lobby (Myeongdong) — gear check & poles"],
+          ["09:30", "ar", "Seoraksan National Park 설악산국립공원 · Sogongwon 소공원"],
+          ["10:00", "tk", "Ulsanbawi 코스 (울산바위 873 m · 808 steps)", 3],
+          ["13:00", "lu", "Sogongwon 산채비빔밥 (wild-vegetable bibimbap)", 50],
+          ["14:20", "tk", "Biseondae 비선대 valley walk", 1.5],
+          ["16:20", "ck", "Kensington Hotel Seorak 켄싱턴호텔 설악"],
+          ["17:10", "lk", "Sokcho Beach 속초해변", 40],
+          ["18:30", "dn", "Sokcho Tourist Fish Market 속초관광수산시장 (dakgangjeong · hongeo)", 80]
+        ]
+      },
+      {
+        c: ["Seoraksan → Seoul", "설악산 → 서울", "雪嶽山 → ソウル", "雪岳山 → 首尔", "Seoraksan → Seúl", "Seoraksan → Séoul"],
+        tr: "van",
+        rows: [
+          ["07:30", "bf", "Kensington Hotel Seorak — buffet", 45],
+          ["08:40", "ar", "Gwongeumseong 권금성 (cable car 케이블카)"],
+          ["09:10", "sg", "Gwongeumseong Fortress 권금성 (1,000 m ridge view)", 90],
+          ["11:10", "lu", "Sokcho Cheongho Sundubu 청호순두부 (soft-tofu stew)", 60],
+          ["12:30", "mv", "Seoul 서울", 180],
+          ["15:40", "dr", "Hotel (Myeongdong)"],
+          ["16:00", "end", "Hotel (Myeongdong)"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 10. Halal Family Seoul & Everland 1N2D ---------- */
+  halal_family: {
+    inc: ["van", "guide", "pickup", "adm", "lunch", "dinner", "bf", "hotel", "halal", "water"],
+    exc: ["tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul · Gyeongbokgung → Bukchon → Han River", "서울 · 경복궁 → 북촌 → 한강", "ソウル・景福宮 → 北村 → 漢江", "首尔 · 景福宫 → 北村 → 汉江", "Seúl · Gyeongbokgung → Bukchon → Han", "Séoul · Gyeongbokgung → Bukchon → Han"],
+        tr: "van", h: "Lotte Hotel Seoul (5★) · family twin", rm: "family",
+        rows: [
+          ["09:00", "pu", "Hotel lobby (Myeongdong · Itaewon) — child seats in the van"],
+          ["09:50", "gd", "Gyeongbokgung Palace 경복궁 (10:00 guard ceremony)", 90],
+          ["11:30", "ex", "Bukchon 북촌 family hanbok 한복 photo walk", 60],
+          ["12:50", "lu", "Makan Halal Korean Restaurant 마칸 (Itaewon · halal certified)", 70],
+          ["14:10", "sg", "Seoul Central Mosque 이슬람중앙성원 (prayer room)", 30],
+          ["15:00", "lk", "Han River Park 한강공원 (family rest point · stroller route)", 60],
+          ["16:30", "ck", "Lotte Hotel Seoul 롯데호텔 서울"],
+          ["18:00", "dn", "Lotte Hotel Seoul — La Seine 라세느 buffet (halal menu on request)", 90]
+        ]
+      },
+      {
+        c: ["Seoul → Yongin Everland → Seoul", "서울 → 용인 에버랜드 → 서울", "ソウル → 龍仁エバーランド → ソウル", "首尔 → 龙仁爱宝乐园 → 首尔", "Seúl → Everland (Yongin) → Seúl", "Séoul → Everland (Yongin) → Séoul"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "Lotte Hotel Seoul — La Seine buffet", 50],
+          ["09:00", "mv", "Everland 에버랜드 (Yongin)", 60],
+          ["10:00", "ex", "Everland 에버랜드 (theme park · 5 h)", 5],
+          ["12:30", "lu", "Everland — halal-certified lunch box (기도실 nearby)", 50],
+          ["17:10", "mv", "Seoul 서울", 60],
+          ["18:20", "dn", "Kampungku 캄풍쿠 (Itaewon · halal Malaysian-Korean)", 70],
+          ["19:40", "dr", "Hotel · Incheon airport"],
+          ["20:00", "end", "Hotel (Myeongdong · Itaewon)"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 11. Jeju UNESCO & Hallasan 2N3D ---------- */
+  jeju_unesco: {
+    inc: ["van", "guide", "flight", "adm", "lunch", "hotel", "water"],
+    exc: ["dinner", "tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul → Jeju · Seongsan", "서울 → 제주 · 성산", "ソウル → 済州・城山", "首尔 → 济州 · 城山", "Seúl → Jeju · Seongsan", "Séoul → Jeju · Seongsan"],
+        tr: "van_flight", h: "Maison Glad Jeju (5★) · Jeju City", rm: "twin",
+        rows: [
+          ["08:00", "pu", "Hotel lobby (Seoul) → Gimpo Airport 김포공항"],
+          ["09:20", "fl", "KE1201 GMP 김포 → CJU 제주"],
+          ["10:40", "ar", "Jeju International Airport 제주국제공항 (private van meet)"],
+          ["11:30", "lu", "Jamae Guksu 자매국수 (gogi-guksu 고기국수 · since 1992)", 50],
+          ["12:40", "sg", "Seongsan Ilchulbong 성산일출봉 (UNESCO)", 100],
+          ["14:30", "ex", "Haenyeo diver show 해녀 공연 (Seongsan)", 40],
+          ["15:20", "lk", "Seopjikoji 섭지코지 (drama spot)", 50],
+          ["16:40", "ck", "Maison Glad Jeju 메종글래드 제주"],
+          ["18:30", "dn", "Heukdwaeji Street 흑돼지거리 (black pork BBQ)", 90]
+        ]
+      },
+      {
+        c: ["Jeju · Manjanggul → Hallasan → Seogwipo", "제주 · 만장굴 → 한라산 → 서귀포", "済州・万丈窟 → 漢拏山 → 西帰浦", "济州 · 万丈窟 → 汉拿山 → 西归浦", "Jeju · Manjanggul → Hallasan → Seogwipo", "Jeju · Manjanggul → Hallasan → Seogwipo"],
+        tr: "van", h: "Maison Glad Jeju (5★) · Jeju City", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Maison Glad Jeju — buffet", 45],
+          ["09:00", "sg", "Manjanggul Lava Tube 만장굴 (UNESCO)", 70],
+          ["10:40", "sg", "Bijarim Forest 비자림 (800-year nutmeg trees)", 60],
+          ["12:00", "lu", "Dongmun Market 동문시장 (seafood · tangerine juice)", 60],
+          ["13:30", "tk", "Hallasan 한라산 — Eorimok 어리목 or Yeongsil 영실", 2.5],
+          ["16:30", "cf", "Tangerine farm café 감귤 카페", 30],
+          ["17:30", "sg", "Cheonjiyeon Waterfall 천지연폭포", 50],
+          ["19:00", "dn", "Haenyeo's House 해녀의집 (Seogwipo seafood table)", 80]
+        ]
+      },
+      {
+        c: ["Jeju · Seogwipo → Seoul", "제주 · 서귀포 → 서울", "済州・西帰浦 → ソウル", "济州 · 西归浦 → 首尔", "Jeju · Seogwipo → Seúl", "Jeju · Seogwipo → Séoul"],
+        tr: "van_flight",
+        rows: [
+          ["07:30", "bf", "Maison Glad Jeju — buffet", 45],
+          ["08:30", "co", "Maison Glad Jeju"],
+          ["09:00", "sg", "Yongmeori Coast 용머리해안 (volcanic tuff)", 60],
+          ["10:20", "sg", "O'sulloc Tea Museum 오설록 티뮤지엄", 60],
+          ["11:40", "lu", "Dongmun Market 동문시장 (street food · tangerine)", 60],
+          ["13:00", "fl", "CJU 제주 → GMP 김포"],
+          ["14:30", "dr", "Seoul hotel · Incheon airport"],
+          ["14:50", "end", "Seoul"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 12. Jeju Luxury Golf & Resort 2N3D ---------- */
+  jeju_golf: {
+    inc: ["van", "guide", "flight", "golf", "hotel", "bf", "water"],
+    exc: ["lunch", "dinner", "tips", "personal", "single"],
+    days: [
+      {
+        c: ["Seoul → Jeju · Ora CC", "서울 → 제주 · 오라CC", "ソウル → 済州・オラCC", "首尔 → 济州 · 吾罗CC", "Seúl → Jeju · Ora CC", "Séoul → Jeju · Ora CC"],
+        tr: "van_flight", h: "Grand Hyatt Jeju (5★) · ocean view", rm: "twin",
+        rows: [
+          ["07:40", "pu", "Hotel lobby (Seoul) → Gimpo Airport 김포공항 (club shipping)"],
+          ["09:00", "fl", "KE1201 GMP 김포 → CJU 제주"],
+          ["10:20", "ar", "Ora Country Club 오라CC (Jeju City)"],
+          ["10:50", "golf", "Ora Country Club 오라CC (18 holes · caddie & cart)", 4.5],
+          ["15:40", "lu", "Ora CC clubhouse 오라CC 클럽하우스", 60],
+          ["17:00", "ck", "Grand Hyatt Jeju 그랜드하얏트 제주"],
+          ["18:40", "dn", "Heukdwaeji Street 흑돼지거리 (black pork BBQ)", 90]
+        ]
+      },
+      {
+        c: ["Jeju · Blackstone GC → Jungmun", "제주 · 블랙스톤GC → 중문", "済州・ブラックストーンGC → 中文", "济州 · 黑石GC → 中文", "Jeju · Blackstone GC → Jungmun", "Jeju · Blackstone GC → Jungmun"],
+        tr: "van", h: "Grand Hyatt Jeju (5★) · ocean view", rm: "twin",
+        rows: [
+          ["06:30", "bf", "Grand Hyatt Jeju — buffet", 45],
+          ["08:00", "golf", "Blackstone Golf Club 블랙스톤 제주 (18 holes)", 5],
+          ["13:20", "lu", "Blackstone clubhouse 블랙스톤 클럽하우스", 60],
+          ["15:00", "spa", "Grand Hyatt Jeju — spa & infinity pool", 100],
+          ["17:30", "lk", "Jungmun beach 중문해변", 40],
+          ["19:00", "dn", "Jungmun: Haenyeo's House 해녀의집 (seafood table)", 80]
+        ]
+      },
+      {
+        c: ["Jeju · Jungmun → Seoul", "제주 · 중문 → 서울", "済州・中文 → ソウル", "济州 · 中文 → 首尔", "Jeju · Jungmun → Seúl", "Jeju · Jungmun → Séoul"],
+        tr: "van_flight",
+        rows: [
+          ["07:30", "bf", "Grand Hyatt Jeju — buffet", 45],
+          ["08:40", "sg", "Jusangjeolli Cliff 대포주상절리", 50],
+          ["10:00", "shop", "Jeju duty-free 제주공항 면세점", 50],
+          ["11:30", "lu", "Jamae Guksu 자매국수 (gogi-guksu)", 50],
+          ["13:00", "fl", "CJU 제주 → GMP 김포"],
+          ["14:30", "dr", "Seoul hotel · Incheon airport"],
+          ["14:50", "end", "Seoul"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 13. Jeju Wellness & Medical Retreat 2N3D ---------- */
+  jeju_medical: {
+    inc: ["van", "guide", "flight", "interp", "booking", "hotel", "bf", "halal", "water"],
+    exc: ["clinic", "dinner", "tips", "personal"],
+    days: [
+      {
+        c: ["Seoul → Jeju · Halla Hospital", "서울 → 제주 · 한라병원", "ソウル → 済州・ハラ病院", "首尔 → 济州 · 汉拿医院", "Seúl → Jeju · Halla Hospital", "Séoul → Jeju · Halla Hospital"],
+        tr: "van_flight", h: "Parnas Jeju (5★) · ocean view", rm: "twin",
+        rows: [
+          ["08:00", "pu", "Hotel lobby (Seoul) → Gimpo Airport 김포공항"],
+          ["09:20", "fl", "KE1201 GMP 김포 → CJU 제주"],
+          ["10:40", "ar", "Jeju Halla General Hospital 제주한라병원 (health screening centre)"],
+          ["11:20", "med", "Halla Hospital 제주한라병원 — registration & pre-consult", 120],
+          ["13:30", "lu", "Jeju Halal Kitchen (halal certified · Seogwipo)", 60],
+          ["15:00", "ck", "Parnas Jeju 파르나스 제주"],
+          ["16:00", "sg", "Daepo Jusangjeolli Cliff 대포주상절리", 60],
+          ["18:00", "dn", "Parnas Jeju — halal set menu", 80]
+        ]
+      },
+      {
+        c: ["Jeju · checkup → spa", "제주 · 건강검진 → 스파", "済州・健診 → スパ", "济州 · 体检 → 水疗", "Jeju · chequeo → spa", "Jeju · bilan → spa"],
+        tr: "van", h: "Parnas Jeju (5★) · ocean view", rm: "twin",
+        rows: [
+          ["06:50", "bf", "Fasting for the blood test (water only)", 20],
+          ["08:00", "med", "Halla Hospital 제주한라병원 — MRI · endoscopy · blood panel", 240],
+          ["12:30", "lu", "Hospital recovery meal — halal box", 60],
+          ["14:00", "spa", "Parnas Jeju — thalasso spa", 120],
+          ["16:40", "lk", "Oedolgae 외돌개 coastal walk", 50],
+          ["19:00", "dn", "Jeju Halal Kitchen (halal certified)", 80]
+        ]
+      },
+      {
+        c: ["Jeju · results → Seoul", "제주 · 결과 상담 → 서울", "済州・結果説明 → ソウル", "济州 · 结果说明 → 首尔", "Jeju · resultados → Seúl", "Jeju · résultats → Séoul"],
+        tr: "van_flight",
+        rows: [
+          ["07:30", "bf", "Parnas Jeju — buffet", 45],
+          ["09:00", "med", "Halla Hospital 제주한라병원 — result consult with medical interpreter", 90],
+          ["10:40", "sg", "Cheonjiyeon Waterfall 천지연폭포", 50],
+          ["12:00", "lu", "Dongmun Market 동문시장 (halal counters)", 60],
+          ["13:40", "fl", "CJU 제주 → GMP 김포"],
+          ["15:10", "dr", "Seoul hotel · Incheon airport"],
+          ["15:30", "end", "Seoul"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 14. Winter Snow & K-Drama: Jeju + Nami 2N3D ---------- */
+  jeju_snow: {
+    inc: ["van", "guide", "flight", "adm", "lunch", "hotel", "bf", "water"],
+    exc: ["dinner", "tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul → Jeju · snow day", "서울 → 제주 · 눈놀이", "ソウル → 済州・雪遊び", "首尔 → 济州 · 玩雪", "Seúl → Jeju · día de nieve", "Séoul → Jeju · journée neige"],
+        tr: "van_flight", h: "Shilla Jeju (5★) · Seogwipo", rm: "twin",
+        rows: [
+          ["08:20", "pu", "Hotel lobby (Seoul) → Gimpo Airport 김포공항"],
+          ["09:40", "fl", "KE1201 GMP 김포 → CJU 제주"],
+          ["11:00", "ar", "Jeju International Airport 제주국제공항"],
+          ["11:40", "lu", "Jamae Guksu 자매국수 (gogi-guksu)", 50],
+          ["12:50", "tk", "Eoseungsaengak 어승생악 snow trail (Hallasan foothill)", 1.5],
+          ["14:20", "ex", "Sledding 눈썰매 (1100 Highland 습지원)", 60],
+          ["15:40", "lk", "Saryeoni Forest 사려니숲길", 60],
+          ["17:10", "ck", "Shilla Jeju 신라호텔 제주"],
+          ["19:00", "dn", "Seogwipo Heukdwaeji 흑돼지 BBQ", 90]
+        ]
+      },
+      {
+        c: ["Jeju → Seoul · Nami Island", "제주 → 서울 · 남이섬", "済州 → ソウル・南怡島", "济州 → 首尔 · 南怡岛", "Jeju → Seúl · Nami", "Jeju → Séoul · Nami"],
+        tr: "van_flight", h: "Nine Tree Premier Hotel Myeongdong II (4★)", rm: "twin",
+        rows: [
+          ["07:00", "bf", "Shilla Jeju — buffet", 45],
+          ["08:30", "fl", "CJU 제주 → GMP 김포"],
+          ["10:00", "mv", "Gapyeong 남이섬", 70],
+          ["11:10", "sg", "Nami Island 남이섬 (Metasequoia lane 메타세쿼이아길)", 120],
+          ["13:10", "lu", "Nami Island — dakgalbi 닭갈비 & buckwheat noodles", 60],
+          ["14:30", "sg", "Petite France 쁘띠프랑스 (drama set)", 80],
+          ["16:00", "cf", "Gapyeong riverside café 북한강 카페", 40],
+          ["17:40", "ck", "Nine Tree Premier Hotel Myeongdong II 나인트리 프리미어 명동Ⅱ"],
+          ["19:00", "dn", "Myeongdong Kyoja 명동교자 · street food", 80]
+        ]
+      },
+      {
+        c: ["Seoul · palaces → departure", "서울 · 궁궐 → 출국", "ソウル・宮殿 → 出国", "首尔 · 宫殿 → 出境", "Seúl · palacios → salida", "Séoul · palais → départ"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "Nine Tree Premier Myeongdong II — buffet", 45],
+          ["09:00", "gd", "Gyeongbokgung 경복궁 · Bukchon 북촌", 150],
+          ["11:40", "lu", "Tosokchon Samgyetang 토속촌 (halal table on request)", 60],
+          ["13:00", "shop", "Myeongdong 명동 shopping · duty-free", 90],
+          ["14:40", "dr", "Incheon airport 인천공항"],
+          ["15:10", "end", "Incheon airport"]
+        ]
+      }
+    ]
+  },
+
+
+  /* ---------- 15. Yongin Prestige CC Golf 2N3D ---------- */
+  yongin_golf: {
+    inc: ["van", "guide", "golf", "hotel", "bf", "water"],
+    exc: ["lunch", "dinner", "tips", "personal", "single"],
+    days: [
+      {
+        c: ["Incheon → Yongin", "인천 → 용인", "仁川 → 龍仁", "仁川 → 龙仁", "Incheon → Yongin", "Incheon → Yongin"],
+        tr: "van", h: "Ramada Yongin Hotel (4★)", rm: "twin",
+        rows: [
+          ["10:00", "pu", "Incheon Airport 인천공항 arrivals hall (name sign)"],
+          ["11:10", "mv", "Yongin 용인", 70],
+          ["12:20", "lu", "Bongpiyang 봉피양 (Bundang-style bulgogi · halal table on request)", 60],
+          ["13:40", "ex", "88 CC 용인88CC driving range (practice · club fitting)", 90],
+          ["15:40", "ck", "Ramada Yongin Hotel 라마다 용인호텔"],
+          ["18:00", "dn", "Yongin Hanwoo 마을 (Korean beef BBQ)", 90]
+        ]
+      },
+      {
+        c: ["Yongin · 88 CC round", "용인 · 88CC 라운드", "龍仁・88CCラウンド", "龙仁 · 88CC球局", "Yongin · ronda en 88 CC", "Yongin · parcours 88 CC"],
+        tr: "van", h: "Ramada Yongin Hotel (4★)", rm: "twin",
+        rows: [
+          ["06:30", "bf", "Ramada Yongin — buffet", 45],
+          ["08:00", "golf", "88 Country Club 용인88CC (18 holes · caddie & cart)", 5],
+          ["13:30", "lu", "88 CC clubhouse 클럽하우스", 60],
+          ["15:30", "spa", "Ramada Yongin — massage & sauna", 80],
+          ["18:30", "dn", "Gwanggyo Lake Park 광교호수공원 dining", 90]
+        ]
+      },
+      {
+        c: ["Yongin · Prestige CC → Incheon", "용인 · 프레스티지CC → 인천", "龍仁・プレステージCC → 仁川", "龙仁 · Prestige CC → 仁川", "Yongin · Prestige CC → Incheon", "Yongin · Prestige CC → Incheon"],
+        tr: "van",
+        rows: [
+          ["06:40", "bf", "Ramada Yongin — buffet", 45],
+          ["08:00", "golf", "Prestige Country Club 프레스티지CC (18 holes)", 4.5],
+          ["13:00", "lu", "Prestige CC clubhouse 클럽하우스", 50],
+          ["14:20", "mv", "Incheon Airport 인천공항", 90],
+          ["16:00", "fl", "ICN 인천 출국"],
+          ["16:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 16. Gangnam Executive Checkup & Dermatology VIP 2N3D ---------- */
+  medical_vip: {
+    inc: ["van", "guide", "interp", "booking", "hotel", "bf", "halal", "water"],
+    exc: ["clinic", "lunch", "dinner", "tips", "personal"],
+    days: [
+      {
+        c: ["Incheon → Gangnam · pre-consult", "인천 → 강남 · 사전 상담", "仁川 → 江南・事前カウンセリング", "仁川 → 江南 · 预诊", "Incheon → Gangnam · preconsulta", "Incheon → Gangnam · pré-consultation"],
+        tr: "van", h: "InterContinental Seoul COEX (5★) · club room", rm: "suite",
+        rows: [
+          ["13:00", "pu", "Incheon Airport 인천공항 (VIP van · fast-track escort)"],
+          ["14:20", "ck", "InterContinental Seoul COEX 인터컨티넨탈 서울 코엑스"],
+          ["15:30", "med", "Gangnam Severance Hospital 강남세브란스병원 — pre-consult", 90],
+          ["17:20", "cf", "Gangnam 강남 café", 30],
+          ["19:00", "dn", "Jungsik 정식당 (Korean fine dining · reservation)", 100]
+        ]
+      },
+      {
+        c: ["Gangnam · full checkup → Cheongdam", "강남 · 종합검진 → 청담", "江南・総合健診 → 清潭", "江南 · 综合体检 → 清潭", "Gangnam · chequeo → Cheongdam", "Gangnam · bilan → Cheongdam"],
+        tr: "van", h: "InterContinental Seoul COEX (5★) · club room", rm: "suite",
+        rows: [
+          ["06:30", "bf", "Fasting for the checkup (water only)", 20],
+          ["08:00", "med", "Samsung Medical Center 삼성서울병원 — MRI · endoscopy · blood panel", 300],
+          ["13:10", "lu", "Samsung Medical Center — halal-friendly recovery meal", 60],
+          ["14:40", "med", "Oracle Dermatology 오라클피부과 청담 — dermatology consult", 90],
+          ["16:40", "spa", "Sulwhasoo Spa 설화수 스파 (Cheongdam)", 90],
+          ["19:00", "dn", "Mingles 밍글스 (Korean course · reservation)", 110]
+        ]
+      },
+      {
+        c: ["Gangnam · results → Incheon", "강남 · 결과 → 인천", "江南・結果 → 仁川", "江南 · 结果 → 仁川", "Gangnam · resultados → Incheon", "Gangnam · résultats → Incheon"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "InterContinental Seoul COEX — buffet", 45],
+          ["09:30", "med", "Samsung Medical Center 삼성서울병원 — result briefing with interpreter", 90],
+          ["11:30", "shop", "COEX Mall 코엑스몰 · Starfield Library 별마당도서관", 60],
+          ["13:00", "lu", "COEX B1 food hall (Korean · halal counters)", 60],
+          ["14:30", "mv", "Incheon Airport 인천공항", 70],
+          ["16:00", "fl", "ICN 인천 출국"],
+          ["16:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 17. Seoul Medical & Beauty 2N3D for Russia/CIS ---------- */
+  ru_medical: {
+    inc: ["van", "guide", "interp", "booking", "hotel", "bf", "water"],
+    exc: ["clinic", "lunch", "dinner", "tips", "personal"],
+    days: [
+      {
+        c: ["Incheon → Gangnam", "인천 → 강남", "仁川 → 江南", "仁川 → 江南", "Incheon → Gangnam", "Incheon → Gangnam"],
+        tr: "van", h: "Novotel Ambassador Seoul Gangnam (5★)", rm: "twin",
+        rows: [
+          ["12:30", "pu", "Incheon Airport 인천공항 (VIP van · Russian medical interpreter)"],
+          ["13:50", "ck", "Novotel Ambassador Seoul Gangnam 노보텔 앰배서더 강남"],
+          ["15:00", "med", "Gangnam clinic shortlist 상담 (Clinic A · real price list)", 90],
+          ["16:50", "cf", "Gangnam 강남 café", 30],
+          ["18:30", "dn", "Bongpiyang 봉피양 (Korean table · no pork options)", 80]
+        ]
+      },
+      {
+        c: ["Gangnam · checkup → Apgujeong", "강남 · 검진 → 압구정", "江南・健診 → 狎鴎亭", "江南 · 体检 → 狎鸥亭", "Gangnam · chequeo → Apgujeong", "Gangnam · bilan → Apgujeong"],
+        tr: "van", h: "Novotel Ambassador Seoul Gangnam (5★)", rm: "twin",
+        rows: [
+          ["06:40", "bf", "Fasting for the checkup (water only)", 20],
+          ["08:00", "med", "Gangnam Severance Hospital 강남세브란스병원 — full checkup", 240],
+          ["12:40", "lu", "Hospital recovery meal (halal box)", 60],
+          ["14:00", "med", "JK Plastic Surgery JK성형외과 — consultation (Apgujeong)", 100],
+          ["16:00", "spa", "Apgujeong 압구정 — hair & skincare", 80],
+          ["18:30", "dn", "Saemaeul Sikdang 새마을식당 (Gangnam · Korean grill · no-pork set)", 80]
+        ]
+      },
+      {
+        c: ["Gangnam · results → Incheon", "강남 · 결과 → 인천", "江南・結果 → 仁川", "江南 · 结果 → 仁川", "Gangnam · resultados → Incheon", "Gangnam · résultats → Incheon"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "Novotel Gangnam — buffet", 45],
+          ["09:30", "med", "Gangnam Severance — results with Russian interpreter", 90],
+          ["11:20", "shop", "Myeongdong 명동 duty-free · cosmetics", 70],
+          ["12:40", "lu", "Myeongdong Kyoja 명동교자 (kalguksu)", 50],
+          ["14:00", "mv", "Incheon Airport 인천공항", 70],
+          ["15:30", "fl", "ICN 인천 출국"],
+          ["15:50", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 18. Temple Stay & Slow Food 2N3D ---------- */
+  temple_slow: {
+    inc: ["van", "guide", "temple", "hotel", "lunch", "dinner", "bf", "water"],
+    exc: ["tips", "personal", "alcohol", "insurance"],
+    days: [
+      {
+        c: ["Seoul → Odaesan · Woljeongsa", "서울 → 오대산 · 월정사", "ソウル → 五台山・月精寺", "首尔 → 五台山 · 月精寺", "Seúl → Odaesan · Woljeongsa", "Séoul → Odaesan · Woljeongsa"],
+        tr: "van", h: "Woljeongsa Templestay 월정사 템플스테이", rm: "temple",
+        rows: [
+          ["09:00", "pu", "Hotel lobby (Seoul)"],
+          ["11:00", "ar", "Odaesan National Park 오대산국립공원 · Woljeongsa 월정사"],
+          ["11:30", "gd", "Woljeongsa 월정사 (fir forest path 전나무숲길)", 80],
+          ["13:00", "lu", "Woljeongsa temple lunch 사찰 비빔밥 (vegan)", 50],
+          ["14:30", "ck", "Woljeongsa Templestay 월정사 템플스테이 (ondol room)"],
+          ["16:00", "ex", "108 bows 108배 & tea with a monk 차담", 90],
+          ["18:00", "dn", "Temple dinner 발우공양 (vegan · garden vegetables)", 50],
+          ["19:30", "ex", "Evening chanting 저녁 예불", 60]
+        ]
+      },
+      {
+        c: ["Woljeongsa → Jecheon", "월정사 → 제천", "月精寺 → 堤川", "月精寺 → 堤川", "Woljeongsa → Jecheon", "Woljeongsa → Jecheon"],
+        tr: "van", h: "Cheongpung Resort (4★) · Jecheon", rm: "twin",
+        rows: [
+          ["04:30", "ex", "Dawn chanting 새벽예불 & 108 bows", 60],
+          ["06:30", "bf", "Temple breakfast 죽 (porridge)", 40],
+          ["08:00", "lk", "Seonjae-gil 선재길 fir-forest walk", 90],
+          ["10:00", "mv", "Jecheon 제천", 90],
+          ["11:40", "lu", "Jecheon Jungang Market 중앙시장 (yakchae bibimbap 약채비빔밥)", 60],
+          ["13:00", "sg", "Cheongpung Lake 청풍호 cruise", 90],
+          ["15:00", "ck", "Cheongpung Resort 청풍리조트"],
+          ["16:30", "ex", "Slow-food cooking class 슬로푸드 클래스 (local beans & herbs)", 90],
+          ["18:30", "dn", "Slow-food dinner 슬로푸드 만찬", 90]
+        ]
+      },
+      {
+        c: ["Jecheon → Seoul", "제천 → 서울", "堤川 → ソウル", "堤川 → 首尔", "Jecheon → Seúl", "Jecheon → Séoul"],
+        tr: "van",
+        rows: [
+          ["07:30", "bf", "Cheongpung Resort — buffet", 45],
+          ["09:00", "sg", "Uirimji 의림지 (2,000-year reservoir)", 60],
+          ["10:30", "mv", "Seoul 서울", 120],
+          ["12:40", "lu", "Balwoo Gongyang 발우공양 (temple food · Seoul)", 80],
+          ["14:00", "dr", "Hotel (Seoul)"],
+          ["14:20", "end", "Hotel (Seoul)"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 19. COEX · KINTEX Conference & Seminar Ground 2N3D ---------- */
+  mice_coex: {
+    inc: ["van", "coach", "guide", "meeting", "hotel", "bf", "lunch", "water"],
+    exc: ["dinner", "tips", "personal", "visa"],
+    days: [
+      {
+        c: ["Incheon → Samseong COEX", "인천 → 삼성 COEX", "仁川 → 三成COEX", "仁川 → 三成COEX", "Incheon → Samseong COEX", "Incheon → Samseong COEX"],
+        tr: "van_coach", h: "InterContinental Seoul COEX (5★)", rm: "twin",
+        rows: [
+          ["10:00", "pu", "Incheon Airport 인천공항 (delegation coaches 단체 버스)"],
+          ["11:20", "ck", "InterContinental Seoul COEX 인터컨티넨탈 서울 코엑스"],
+          ["13:00", "semi", "COEX 코엑스 — badge desk & AV setup", 3],
+          ["16:00", "cf", "Starfield Library 별마당도서관 (COEX)", 40],
+          ["18:30", "dn", "Parnas 연회장 — delegation welcome dinner", 120]
+        ]
+      },
+      {
+        c: ["COEX · conference day", "COEX · 학회 1일차", "COEX・学会1日目", "COEX · 会议第一天", "COEX · día de congreso", "COEX · journée de congrès"],
+        tr: "coach", h: "InterContinental Seoul COEX (5★)", rm: "twin",
+        rows: [
+          ["07:00", "bf", "InterContinental COEX — buffet", 45],
+          ["08:30", "semi", "COEX 코엑스 — conference day (AV · simultaneous interpretation)", 8],
+          ["12:30", "lu", "COEX — halal & vegetarian lunch boxes", 60],
+          ["17:30", "mv", "Gwanghwamun 광화문", 40],
+          ["18:10", "dn", "Korea House 한국의집 (traditional dinner & performance)", 120]
+        ]
+      },
+      {
+        c: ["COEX → KINTEX → Incheon", "COEX → 킨텍스 → 인천", "COEX → KINTEX → 仁川", "COEX → KINTEX → 仁川", "COEX → KINTEX → Incheon", "COEX → KINTEX → Incheon"],
+        tr: "coach",
+        rows: [
+          ["07:00", "bf", "InterContinental COEX — buffet", 45],
+          ["08:30", "mv", "KINTEX 킨텍스 (Ilsan 일산)", 50],
+          ["09:30", "semi", "KINTEX 킨텍스 — seminar & exhibition hall", 5],
+          ["14:00", "lu", "KINTEX banquet hall 연회장", 60],
+          ["15:30", "mv", "Incheon Airport 인천공항", 60],
+          ["17:00", "fl", "ICN 인천 출국"],
+          ["17:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 20. Government · Smart City · Hospital Visit 2N3D ---------- */
+  inst_visit: {
+    inc: ["van", "guide", "interp", "meeting", "hotel", "bf", "lunch", "water"],
+    exc: ["dinner", "tips", "personal", "visa"],
+    days: [
+      {
+        c: ["Incheon → Gwanghwamun", "인천 → 광화문", "仁川 → 光化門", "仁川 → 光化门", "Incheon → Gwanghwamun", "Incheon → Gwanghwamun"],
+        tr: "van", h: "Four Seasons Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["11:00", "pu", "Incheon Airport 인천공항 (VIP van · protocol escort)"],
+          ["12:20", "lu", "Tosokchon Samgyetang 토속촌 (halal table on request)", 60],
+          ["13:40", "ck", "Four Seasons Hotel Seoul 포시즌스 호텔 서울"],
+          ["15:00", "semi", "Government Complex Gwanghwamun 정부서울청사 — briefing", 2],
+          ["17:20", "sg", "Gwanghwamun Square 광화문광장 · Cheonggyecheon 청계천", 60],
+          ["19:00", "dn", "Korea House 한국의집 (traditional dinner)", 110]
+        ]
+      },
+      {
+        c: ["Songdo · smart city", "송도 · 스마트시티", "松島・スマートシティ", "松岛 · 智慧城市", "Songdo · smart city", "Songdo · smart city"],
+        tr: "van", h: "Four Seasons Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Four Seasons Seoul — buffet", 45],
+          ["09:00", "mv", "Songdo 송도 (Incheon)", 60],
+          ["10:00", "semi", "Songdo Convensia 송도컨벤시아 · IFEZ Smart City Center", 3],
+          ["13:00", "lu", "Songdo Canal Walk — Korean & halal set", 60],
+          ["15:00", "semi", "Incheon Free Economic Zone Authority 인천경제자유구역청 — MOU room", 1.5],
+          ["17:00", "lk", "Songdo Central Park 센트럴파크", 40],
+          ["18:30", "dn", "Mingles 밍글스 (Korean course)", 110]
+        ]
+      },
+      {
+        c: ["Asan Medical Center → Incheon", "서울아산병원 → 인천", "ソウル峨山病院 → 仁川", "首尔峨山医院 → 仁川", "Hospital Asan → Incheon", "Hôpital Asan → Incheon"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "Four Seasons Seoul — buffet", 45],
+          ["09:30", "semi", "Asan Medical Center 서울아산병원 — hospital briefing & tour", 2],
+          ["12:00", "lu", "Asan Medical Center — halal set", 60],
+          ["13:30", "mv", "Incheon Airport 인천공항", 60],
+          ["15:00", "fl", "ICN 인천 출국"],
+          ["15:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 21. Youth & University K-Culture Camp 3N4D ---------- */
+  school_camp: {
+    inc: ["coach", "guide", "hanbok", "adm", "lunch", "dinner", "bf", "hotel", "staff24", "insurance", "water"],
+    exc: ["lunch_free", "tips", "personal"],
+    days: [
+      {
+        c: ["Incheon → Seoul · orientation", "인천 → 서울 · 오리엔테이션", "仁川 → ソウル・オリエンテーション", "仁川 → 首尔 · 开营", "Incheon → Seúl · orientación", "Incheon → Séoul · orientation"],
+        tr: "coach", h: "Nine Tree Premier Hotel Myeongdong II (4★) · chaperone rooms", rm: "family",
+        rows: [
+          ["10:00", "pu", "Incheon Airport 인천공항 (group meeting point · staff 24h)"],
+          ["11:30", "lu", "Myeongdong Kyoja 명동교자 (kalguksu · veg option)", 60],
+          ["13:00", "ck", "Nine Tree Premier Hotel Myeongdong II 나인트리 프리미어 명동Ⅱ"],
+          ["14:30", "ex", "1MILLION Dance Studio 원밀리언 (K-pop dance class)", 90],
+          ["16:30", "gd", "Gyeongbokgung 경복궁 · National Folk Museum 국립민속박물관", 90],
+          ["18:30", "dn", "Gwangjang Market 광장시장 (bindaetteok · mayak gimbap)", 80]
+        ]
+      },
+      {
+        c: ["Seoul → Gyeongju", "서울 → 경주", "ソウル → 慶州", "首尔 → 庆州", "Seúl → Gyeongju", "Séoul → Gyeongju"],
+        tr: "coach", h: "Lahan Select Gyeongju (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Nine Tree Premier Myeongdong II — buffet", 45],
+          ["09:00", "mv", "Gyeongju 경주 (KTX group seats)", 150],
+          ["11:40", "lu", "Todam Ssambap 토담쌈밥 (Gyeongju ssambap)", 60],
+          ["13:00", "ex", "Gyochon Hanok Village 교촌한옥마을 — hanbok & palace class", 120],
+          ["15:30", "sg", "Bulguksa 불국사 (UNESCO)", 90],
+          ["17:30", "ck", "Lahan Select Gyeongju 라한셀렉트 경주"],
+          ["18:40", "dn", "Gyeongju Hanwoo 경주 한우 BBQ", 90]
+        ]
+      },
+      {
+        c: ["Gyeongju → Seoul · campus", "경주 → 서울 · 캠퍼스", "慶州 → ソウル・キャンパス", "庆州 → 首尔 · 校园", "Gyeongju → Seúl · campus", "Gyeongju → Séoul · campus"],
+        tr: "coach", h: "Nine Tree Premier Hotel Myeongdong II (4★) · chaperone rooms", rm: "family",
+        rows: [
+          ["07:30", "bf", "Lahan Select Gyeongju — buffet", 45],
+          ["09:00", "sg", "Daereungwon 대릉원 · Cheomseongdae 첨성대", 90],
+          ["10:40", "ex", "Hwangnam Bread 황남빵 baking class", 60],
+          ["12:00", "lu", "Gyeongju Ssambap Alley 경주 쌈밥거리", 60],
+          ["13:30", "mv", "Seoul 서울 (KTX group seats)", 150],
+          ["16:30", "sg", "Yonsei University 연세대학교 — campus tour & buddy meet-up", 90],
+          ["18:30", "dn", "Sinchon 신촌 Korean BBQ", 90]
+        ]
+      },
+      {
+        c: ["Seoul · Lotte World → Incheon", "서울 · 롯데월드 → 인천", "ソウル・ロッテワールド → 仁川", "首尔 · 乐天世界 → 仁川", "Seúl · Lotte World → Incheon", "Séoul · Lotte World → Incheon"],
+        tr: "coach",
+        rows: [
+          ["07:30", "bf", "Nine Tree Premier Myeongdong II — buffet", 45],
+          ["09:30", "ex", "Lotte World 롯데월드 (theme park)", 180],
+          ["12:30", "lu", "Lotte World food hall (halal & veg counters)", 60],
+          ["14:30", "mv", "Incheon Airport 인천공항", 70],
+          ["16:00", "fl", "ICN 인천 출국"],
+          ["16:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 22. India Family & Corporate Incentive 2N3D ---------- */
+  india_incentive: {
+    inc: ["van", "guide", "adm", "lunch", "dinner", "bf", "hotel", "water"],
+    exc: ["tips", "personal", "visa"],
+    days: [
+      {
+        c: ["Incheon → Seoul · Nami Island", "인천 → 서울 · 남이섬", "仁川 → ソウル・南怡島", "仁川 → 首尔 · 南怡岛", "Incheon → Seúl · Nami", "Incheon → Séoul · Nami"],
+        tr: "van", h: "Lotte Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["10:30", "pu", "Incheon Airport 인천공항 (Hindi/English coordinator)"],
+          ["12:00", "lu", "Osegyehyang 오세계향 (Insadong vegan Korean · no meat)", 70],
+          ["13:40", "mv", "Gapyeong 남이섬", 70],
+          ["14:50", "sg", "Nami Island 남이섬 (group photo · Metasequoia lane)", 120],
+          ["17:00", "cf", "Gapyeong riverside café 북한강 카페", 40],
+          ["18:20", "ck", "Lotte Hotel Seoul 롯데호텔 서울"],
+          ["19:30", "dn", "Chakraa 차크라 (Itaewon · pure-veg / Jain thali)", 90]
+        ]
+      },
+      {
+        c: ["Seoul · palace → Suwon", "서울 · 궁궐 → 수원", "ソウル・宮殿 → 水原", "首尔 · 宫殿 → 水原", "Seúl · palacio → Suwon", "Séoul · palais → Suwon"],
+        tr: "van", h: "Lotte Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Lotte Hotel Seoul — veg buffet", 50],
+          ["09:00", "gd", "Gyeongbokgung 경복궁 · Bukchon 북촌", 120],
+          ["11:20", "shop", "Itaewon Little India 이태원 (Indian grocery & spices)", 40],
+          ["12:20", "lu", "Chakraa 차크라 (pure-veg thali · Jain on request)", 60],
+          ["14:00", "semi", "Samsung Innovation Museum 삼성 이노베이션 뮤지엄 (Suwon)", 2],
+          ["16:30", "sg", "Suwon Hwaseong Fortress 수원화성", 80],
+          ["18:40", "dn", "Saffron 사프란 (Seoul · pure-veg Indian)", 90]
+        ]
+      },
+      {
+        c: ["Seoul · workshop → Incheon", "서울 · 워크숍 → 인천", "ソウル・ワークショップ → 仁川", "首尔 · 研讨会 → 仁川", "Seúl · taller → Incheon", "Séoul · atelier → Incheon"],
+        tr: "van",
+        rows: [
+          ["07:30", "bf", "Lotte Hotel Seoul — veg buffet", 50],
+          ["09:00", "semi", "Lotte Hotel Seoul — incentive workshop (meeting room)", 2],
+          ["11:20", "lu", "Taj Indian Restaurant 타지 (Jain menu)", 60],
+          ["12:50", "shop", "Lotte Duty Free 롯데면세점 명동", 70],
+          ["14:20", "mv", "Incheon Airport 인천공항", 70],
+          ["15:50", "fl", "ICN 인천 출국"],
+          ["16:10", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 23. Samsung · Hyundai Tech & Smart City Visit 2N3D ---------- */
+  india_tech: {
+    inc: ["van", "guide", "meeting", "lunch", "dinner", "bf", "hotel", "water"],
+    exc: ["tips", "personal", "visa"],
+    days: [
+      {
+        c: ["Incheon → Suwon", "인천 → 수원", "仁川 → 水原", "仁川 → 水原", "Incheon → Suwon", "Incheon → Suwon"],
+        tr: "van", h: "Ramada Plaza Suwon (5★)", rm: "twin",
+        rows: [
+          ["10:00", "pu", "Incheon Airport 인천공항 (Hindi/English coordinator)"],
+          ["11:30", "ck", "Ramada Plaza Suwon 라마다프라자 수원"],
+          ["13:00", "lu", "Bonsuwon Galbi 본수원갈비 (Suwon wanggalbi · veg set)", 70],
+          ["15:00", "semi", "Samsung Digital City 삼성디지털시티 (Suwon) — R&D briefing", 2],
+          ["17:10", "sg", "Suwon Hwaseong Fortress 수원화성", 80],
+          ["19:00", "dn", "Yeonpo Galbi 연포갈비 (Suwon)", 80]
+        ]
+      },
+      {
+        c: ["Suwon → Songdo smart city", "수원 → 송도 스마트시티", "水原 → 松島スマートシティ", "水原 → 松岛智慧城市", "Suwon → Songdo smart city", "Suwon → Songdo smart city"],
+        tr: "van", h: "Ramada Plaza Suwon (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Ramada Plaza Suwon — buffet", 45],
+          ["09:00", "semi", "Samsung Innovation Museum 삼성 이노베이션 뮤지엄", 1.5],
+          ["10:40", "mv", "Songdo 송도", 90],
+          ["12:10", "lu", "Songdo Indian Kitchen 송도 (veg thali)", 60],
+          ["13:40", "semi", "Songdo Convensia 송도컨벤시아 · IFEZ 홍보관 — smart city briefing", 2.5],
+          ["16:30", "lk", "Songdo Central Park 센트럴파크", 40],
+          ["18:00", "mv", "Seoul 서울", 60],
+          ["19:10", "dn", "Chakraa 차크라 (pure-veg)", 90]
+        ]
+      },
+      {
+        c: ["Seoul · Hyundai → Incheon", "서울 · 현대 → 인천", "ソウル・ヒョンデ → 仁川", "首尔 · 现代 → 仁川", "Seúl · Hyundai → Incheon", "Séoul · Hyundai → Incheon"],
+        tr: "van",
+        rows: [
+          ["07:30", "bf", "Ramada Plaza Suwon — buffet", 45],
+          ["09:00", "semi", "Hyundai Motorstudio 현대모터스튜디오 서울 · MOU room", 2.5],
+          ["11:40", "lu", "Osegyehyang 오세계향 (vegan Korean)", 60],
+          ["13:10", "mv", "Incheon Airport 인천공항", 70],
+          ["14:40", "fl", "ICN 인천 출국"],
+          ["15:00", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+
+  /* ---------- 24. Korea Grand 6-Day ---------- */
+  grand6: {
+    inc: ["van", "guide", "flight", "hotel", "bf", "adm", "ktx", "water"],
+    exc: ["lunch", "dinner", "tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul · arrival & palaces", "서울 · 도착과 궁궐", "ソウル・到着と宮殿", "首尔 · 抵达与宫殿", "Seúl · llegada y palacios", "Séoul · arrivée et palais"],
+        tr: "van", h: "Lotte Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["10:20", "ar", "Incheon Airport 인천공항 (AREX · name sign)"],
+          ["12:00", "lu", "Myeongdong Kyoja 명동교자 (kalguksu)", 60],
+          ["13:20", "ck", "Lotte Hotel Seoul 롯데호텔 서울"],
+          ["14:40", "gd", "Gyeongbokgung 경복궁 · Bukchon 북촌", 150],
+          ["17:20", "sg", "N Seoul Tower 남산서울타워", 60],
+          ["19:00", "dn", "Gwangjang Market 광장시장 (bindaetteok · mayak gimbap)", 90],
+          ["20:40", "lk", "Dongdaemun DDP 동대문디자인플라자 night view", 40]
+        ]
+      },
+      {
+        c: ["Seoul → Gyeongju", "서울 → 경주", "ソウル → 慶州", "首尔 → 庆州", "Seúl → Gyeongju", "Séoul → Gyeongju"],
+        tr: "van_ktx", h: "Lahan Select Gyeongju (5★)", rm: "twin",
+        rows: [
+          ["07:00", "bf", "Lotte Hotel Seoul — buffet", 45],
+          ["08:20", "tn", "KTX 101 Seoul Station 서울역 → Singyeongju 신경주"],
+          ["10:30", "sg", "Bulguksa 불국사 · Seokguram 석굴암", 150],
+          ["13:00", "lu", "Todam Ssambap 토담쌈밥 (Gyeongju ssambap)", 60],
+          ["14:20", "sg", "Daereungwon 대릉원 · Cheomseongdae 첨성대", 80],
+          ["15:50", "cf", "Hwangnam Bread 황남빵 & café", 30],
+          ["17:00", "ck", "Lahan Select Gyeongju 라한셀렉트 경주"],
+          ["18:30", "dn", "Gyeongju Hanwoo 경주 한우 BBQ", 90]
+        ]
+      },
+      {
+        c: ["Gyeongju → Busan", "경주 → 부산", "慶州 → 釜山", "庆州 → 釜山", "Gyeongju → Busan", "Gyeongju → Busan"],
+        tr: "van", h: "Park Hyatt Busan (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Lahan Select Gyeongju — buffet", 45],
+          ["09:00", "mv", "Busan 부산", 90],
+          ["10:40", "sg", "Gamcheon Culture Village 감천문화마을", 90],
+          ["12:20", "lu", "Jagalchi Market 자갈치시장 (raw fish · seafood stew)", 70],
+          ["14:00", "lk", "Haeundae Beach 해운대 · Dongbaek Island 동백섬", 90],
+          ["16:00", "ck", "Park Hyatt Busan 파크하얏트 부산"],
+          ["17:30", "sg", "Gwangalli Beach 광안리 (Gwangan Bridge)", 60],
+          ["19:00", "dn", "Haeundae Market 해운대시장 (charcoal eel)", 80]
+        ]
+      },
+      {
+        c: ["Busan → Jeju", "부산 → 제주", "釜山 → 済州", "釜山 → 济州", "Busan → Jeju", "Busan → Jeju"],
+        tr: "van_flight", h: "Maison Glad Jeju (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Park Hyatt Busan — buffet", 45],
+          ["09:00", "fl", "KE1902 PUS 김해 → CJU 제주"],
+          ["10:40", "ar", "Jeju International Airport 제주국제공항"],
+          ["11:40", "lu", "Jamae Guksu 자매국수 (gogi-guksu)", 50],
+          ["13:00", "sg", "Seongsan Ilchulbong 성산일출봉 (UNESCO)", 100],
+          ["14:50", "lk", "Seopjikoji 섭지코지", 50],
+          ["16:20", "ck", "Maison Glad Jeju 메종글래드 제주"],
+          ["18:30", "dn", "Heukdwaeji Street 흑돼지거리 (black pork BBQ)", 90]
+        ]
+      },
+      {
+        c: ["Jeju · UNESCO day", "제주 · 유네스코 하루", "済州・ユネスコの1日", "济州 · UNESCO一天", "Jeju · día UNESCO", "Jeju · journée UNESCO"],
+        tr: "van", h: "Maison Glad Jeju (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Maison Glad Jeju — buffet", 45],
+          ["09:00", "sg", "Manjanggul 만장굴 (UNESCO lava tube)", 70],
+          ["10:40", "tk", "Hallasan 한라산 — Yeongsil 영실 trail", 2.5],
+          ["13:40", "lu", "Dongmun Market 동문시장 (seafood · tangerine)", 60],
+          ["15:00", "sg", "Cheonjiyeon 천지연폭포 · Jusangjeolli 주상절리", 100],
+          ["17:20", "cf", "Tangerine farm café 감귤 카페", 30],
+          ["19:00", "dn", "Haenyeo's House 해녀의집 (farewell seafood dinner)", 90]
+        ]
+      },
+      {
+        c: ["Jeju → Seoul · departure", "제주 → 서울 · 출국", "済州 → ソウル・出国", "济州 → 首尔 · 出境", "Jeju → Seúl · salida", "Jeju → Séoul · départ"],
+        tr: "van_flight",
+        rows: [
+          ["07:00", "bf", "Maison Glad Jeju — buffet", 45],
+          ["08:30", "fl", "KE1202 CJU 제주 → GMP 김포"],
+          ["10:00", "shop", "Myeongdong 명동 duty-free & cosmetics", 90],
+          ["11:40", "lu", "Tosokchon Samgyetang 토속촌 (halal table on request)", 60],
+          ["13:00", "dr", "Incheon Airport 인천공항"],
+          ["13:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 25. Boutique Heritage & Seoraksan Trek 6-Day ---------- */
+  heritage_seorak: {
+    inc: ["van", "guide", "hotel", "bf", "lunch", "gear", "adm", "water"],
+    exc: ["dinner", "tips", "personal", "insurance"],
+    days: [
+      {
+        c: ["Seoul · hanok night", "서울 · 한옥 1박", "ソウル・韓屋泊", "首尔 · 韩屋一晚", "Seúl · noche en hanok", "Séoul · nuit en hanok"],
+        tr: "van", h: "Rakkojae Seoul (hanok · Bukchon)", rm: "ondol",
+        rows: [
+          ["11:00", "ar", "Incheon Airport 인천공항"],
+          ["12:30", "lu", "Osegyehyang 오세계향 (Insadong vegan)", 60],
+          ["13:40", "ck", "Rakkojae Seoul 락고재 (Bukchon hanok)"],
+          ["15:00", "gd", "Changdeokgung 창덕궁 · Huwon 후원 (UNESCO)", 120],
+          ["17:10", "lk", "Bukchon 북촌 · Samcheong-dong 삼청동", 60],
+          ["19:00", "dn", "Sanchon 산촌 (temple cuisine · Insadong)", 90]
+        ]
+      },
+      {
+        c: ["Seoul → Andong · Hahoe", "서울 → 안동 · 하회", "ソウル → 安東・河回", "首尔 → 安东 · 河回", "Seúl → Andong · Hahoe", "Séoul → Andong · Hahoe"],
+        tr: "van", h: "Hahoe Hanok Stay (하회마을 고택)", rm: "ondol",
+        rows: [
+          ["07:30", "bf", "Rakkojae Seoul — hanok breakfast", 45],
+          ["08:40", "mv", "Andong 안동", 180],
+          ["11:50", "lu", "Andong Jjimdak 봉평안동찜닭 (braised chicken · veg option)", 60],
+          ["13:20", "sg", "Hahoe Folk Village 하회마을 (UNESCO · mask dance)", 120],
+          ["15:40", "ex", "Andong Soju Museum 안동소주박물관 (tasting)", 60],
+          ["17:00", "ck", "Hahoe Hanok Stay 하회마을 고택"],
+          ["18:30", "dn", "Hahoe slow-food table 하회 슬로푸드 (local fish & herbs)", 90]
+        ]
+      },
+      {
+        c: ["Andong → Gangneung → Sokcho", "안동 → 강릉 → 속초", "安東 → 江陵 → 束草", "安东 → 江陵 → 束草", "Andong → Gangneung → Sokcho", "Andong → Gangneung → Sokcho"],
+        tr: "van", h: "Kensington Hotel Seorak (4★) · Sokcho", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Hahoe hanok breakfast", 45],
+          ["09:00", "mv", "Gangneung 강릉 (cross-country)", 180],
+          ["12:10", "lu", "Gangneung: Chodang Sundubu 초당순두부 (soft-tofu)", 60],
+          ["13:30", "sg", "Ojukheon 오죽헌 · Gyeongpo Beach 경포해변", 90],
+          ["15:10", "cf", "Gangneung Coffee Street 강릉 커피거리 (Anmok 안목)", 50],
+          ["16:30", "mv", "Sokcho 속초", 70],
+          ["17:50", "ck", "Kensington Hotel Seorak 켄싱턴호텔 설악"],
+          ["19:00", "dn", "Sokcho Tourist Fish Market 속초관광수산시장", 80]
+        ]
+      },
+      {
+        c: ["Seoraksan · Ulsanbawi", "설악산 · 울산바위", "雪嶽山・蔚山岩", "雪岳山 · 蔚山岩", "Seoraksan · Ulsanbawi", "Seoraksan · Ulsanbawi"],
+        tr: "van", h: "Kensington Hotel Seorak (4★) · Sokcho", rm: "twin",
+        rows: [
+          ["07:00", "bf", "Kensington Hotel Seorak — buffet", 45],
+          ["08:10", "tk", "Ulsanbawi 울산바위 (873 m · 808 steps)", 3],
+          ["11:40", "lu", "Sogongwon 산채비빔밥 (wild-vegetable bibimbap)", 50],
+          ["13:00", "tk", "Biseondae 비선대 valley walk", 1.5],
+          ["15:20", "ex", "Sinheungsa 신흥사 temple & Buddha statue", 60],
+          ["17:00", "free", "Sokcho 속초 (hot spring or beach)", 90],
+          ["19:00", "dn", "Sokcho Abai Village 아바이마을 (Abai sundae)", 80]
+        ]
+      },
+      {
+        c: ["Sokcho → Seoul", "속초 → 서울", "束草 → ソウル", "束草 → 首尔", "Sokcho → Seúl", "Sokcho → Séoul"],
+        tr: "van", h: "Four Seasons Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Kensington Hotel Seorak — buffet", 45],
+          ["08:50", "mv", "Seoul 서울", 180],
+          ["12:00", "lu", "Balwoo Gongyang 발우공양 (temple food)", 80],
+          ["13:40", "ck", "Four Seasons Hotel Seoul 포시즌스 호텔 서울"],
+          ["15:00", "gd", "Gyeongbokgung 경복궁 · National Museum 국립중앙박물관", 120],
+          ["17:20", "shop", "Insadong 인사동 (craft & tea)", 60],
+          ["19:00", "dn", "Mingles 밍글스 (farewell Korean course)", 110]
+        ]
+      },
+      {
+        c: ["Seoul · departure", "서울 · 출국", "ソウル・出国", "首尔 · 出境", "Seúl · salida", "Séoul · départ"],
+        tr: "van",
+        rows: [
+          ["08:00", "bf", "Four Seasons Seoul — buffet", 45],
+          ["09:30", "lk", "Cheonggyecheon 청계천 · Gwanghwamun 광화문", 60],
+          ["10:40", "dr", "Incheon Airport 인천공항"],
+          ["12:00", "fl", "ICN 인천 출국"],
+          ["12:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 26. Korea Golf Trail 4 Days ---------- */
+  golf_trail: {
+    inc: ["van", "guide", "flight", "golf", "hotel", "bf", "water"],
+    exc: ["lunch", "dinner", "tips", "personal", "single"],
+    days: [
+      {
+        c: ["Incheon → Seoul", "인천 → 서울", "仁川 → ソウル", "仁川 → 首尔", "Incheon → Seúl", "Incheon → Séoul"],
+        tr: "van", h: "Lotte Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["11:00", "pu", "Incheon Airport 인천공항 (club shipping to Yongin)"],
+          ["12:20", "lu", "Myeongdong Kyoja 명동교자 (kalguksu)", 60],
+          ["13:40", "ck", "Lotte Hotel Seoul 롯데호텔 서울"],
+          ["15:00", "gd", "Gyeongbokgung 경복궁 · Bukchon 북촌", 120],
+          ["18:00", "dn", "Jungsik 정식당 (Korean course)", 100]
+        ]
+      },
+      {
+        c: ["Yongin · 88 CC", "용인 · 88CC", "龍仁・88CC", "龙仁 · 88CC", "Yongin · 88 CC", "Yongin · 88 CC"],
+        tr: "van", h: "Lotte Hotel Seoul (5★)", rm: "twin",
+        rows: [
+          ["06:30", "bf", "Lotte Hotel Seoul — buffet", 45],
+          ["08:00", "golf", "88 Country Club 용인88CC (18 holes)", 5],
+          ["13:30", "lu", "88 CC clubhouse 클럽하우스", 60],
+          ["15:30", "spa", "Lotte Hotel Seoul — spa & sauna", 90],
+          ["18:30", "dn", "Gwangjang Market 광장시장 (Korean street food)", 90]
+        ]
+      },
+      {
+        c: ["Seoul → Jeju · Blackstone", "서울 → 제주 · 블랙스톤", "ソウル → 済州・ブラックストーン", "首尔 → 济州 · 黑石", "Seúl → Jeju · Blackstone", "Séoul → Jeju · Blackstone"],
+        tr: "van_flight", h: "Maison Glad Jeju (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Lotte Hotel Seoul — buffet", 45],
+          ["09:00", "fl", "KE1201 GMP 김포 → CJU 제주"],
+          ["10:30", "golf", "Blackstone Golf Club 블랙스톤 제주 (18 holes)", 4.5],
+          ["15:40", "lu", "Blackstone clubhouse 클럽하우스", 60],
+          ["17:10", "ck", "Maison Glad Jeju 메종글래드 제주"],
+          ["18:50", "dn", "Heukdwaeji Street 흑돼지거리 (black pork)", 90]
+        ]
+      },
+      {
+        c: ["Jeju · Pinx → Seoul", "제주 · 핑크스 → 서울", "済州・ピンクス → ソウル", "济州 · Pinx → 首尔", "Jeju · Pinx → Seúl", "Jeju · Pinx → Séoul"],
+        tr: "van_flight",
+        rows: [
+          ["07:00", "bf", "Maison Glad Jeju — buffet", 45],
+          ["08:20", "golf", "Pinx Golf Club 핑크스 골프클럽 (18 holes)", 4],
+          ["13:00", "lu", "Pinx clubhouse 클럽하우스", 50],
+          ["14:40", "fl", "CJU 제주 → GMP 김포"],
+          ["16:10", "dr", "Seoul hotel · Incheon airport"],
+          ["16:30", "end", "Seoul"]
+        ]
+      }
+    ]
+  },
+
+  /* ---------- 27. Nationwide Incentive & Seminar 3N4D ---------- */
+  mice_incentive: {
+    inc: ["coach", "guide", "meeting", "flight", "ktx", "hotel", "bf", "lunch", "water"],
+    exc: ["dinner", "tips", "personal", "visa"],
+    days: [
+      {
+        c: ["Incheon → Seoul · seminar", "인천 → 서울 · 세미나", "仁川 → ソウル・セミナー", "仁川 → 首尔 · 研讨会", "Incheon → Seúl · seminario", "Incheon → Séoul · séminaire"],
+        tr: "coach", h: "InterContinental Seoul COEX (5★)", rm: "twin",
+        rows: [
+          ["10:00", "pu", "Incheon Airport 인천공항 (group coaches · per-guest manifest)"],
+          ["11:20", "ck", "InterContinental Seoul COEX 인터컨티넨탈 서울 코엑스"],
+          ["12:30", "lu", "COEX — halal & veg lunch boxes", 60],
+          ["14:00", "semi", "COEX 코엑스 — seminar & exhibition (AV · badge desk)", 4],
+          ["18:30", "dn", "Korea House 한국의집 (welcome dinner & performance)", 120]
+        ]
+      },
+      {
+        c: ["Seoul → Busan · gala", "서울 → 부산 · 갈라", "ソウル → 釜山・ガラ", "首尔 → 釜山 · 晚宴", "Seúl → Busan · gala", "Séoul → Busan · gala"],
+        tr: "coach", h: "Park Hyatt Busan (5★)", rm: "twin",
+        rows: [
+          ["07:00", "bf", "InterContinental COEX — buffet", 45],
+          ["08:20", "tn", "KTX 107 Seoul 서울역 → Busan 부산역 (group car)"],
+          ["11:00", "sg", "Gamcheon Culture Village 감천문화마을", 80],
+          ["12:40", "lu", "Jagalchi Market 자갈치시장 (seafood table)", 60],
+          ["14:20", "ck", "Park Hyatt Busan 파크하얏트 부산"],
+          ["15:30", "ex", "Team building: hanbok 한복 or K-pop class ( hotel ballroom)", 90],
+          ["18:30", "dn", "Gala dinner 갈라 디너 (Park Hyatt ballroom · halal menu)", 150]
+        ]
+      },
+      {
+        c: ["Busan → Jeju · reward day", "부산 → 제주 · 리워드", "釜山 → 済州・リワード", "釜山 → 济州 · 奖励日", "Busan → Jeju · día premio", "Busan → Jeju · journée récompense"],
+        tr: "van_flight", h: "Maison Glad Jeju (5★)", rm: "twin",
+        rows: [
+          ["07:30", "bf", "Park Hyatt Busan — buffet", 45],
+          ["09:00", "fl", "KE1902 PUS 김해 → CJU 제주"],
+          ["10:40", "ar", "Jeju International Airport 제주국제공항"],
+          ["11:40", "lu", "Jamae Guksu 자매국수 (gogi-guksu)", 50],
+          ["13:00", "ex", "Jeju reward programme: Seongsan 성산 + haenyeo 해녀 show", 120],
+          ["15:30", "ck", "Maison Glad Jeju 메종글래드 제주"],
+          ["17:00", "free", "Jungmun 중문 (spa · beach)", 90],
+          ["19:00", "dn", "Heukdwaeji Street 흑돼지거리 (farewell BBQ)", 100]
+        ]
+      },
+      {
+        c: ["Jeju → Seoul → departure", "제주 → 서울 → 출국", "済州 → ソウル → 出国", "济州 → 首尔 → 出境", "Jeju → Seúl → salida", "Jeju → Séoul → départ"],
+        tr: "van_flight",
+        rows: [
+          ["07:00", "bf", "Maison Glad Jeju — buffet", 45],
+          ["08:30", "fl", "KE1202 CJU 제주 → GMP 김포"],
+          ["10:00", "mv", "Incheon Airport 인천공항", 70],
+          ["11:30", "lu", "Airport lounge — group lunch", 60],
+          ["13:00", "fl", "ICN 인천 출국"],
+          ["13:20", "end", "Incheon Airport"]
+        ]
+      }
+    ]
+  }};
+  tours.forEach(function (x) { const it = ITIN[x.id]; if (it) x.itin = it; });
+
   return { markets: markets, durs: durs, themes: themes, notes: notes, tours: tours };
 })();

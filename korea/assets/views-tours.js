@@ -58,7 +58,9 @@
   function tourCard(x) {
     const th = themeById(x.theme);
     const per = x.theme === "school" ? t("tour_per_student") : t("tour_per_person");
-    return '<button class="tour-card" type="button" data-act="tourOpen" data-id="' + x.id + '">' +
+    const days = x.itin && x.itin.days ? x.itin.days.length : x.days;
+    return '<div class="tour-card">' +
+      '<button class="tour-open" type="button" data-act="tourOpen" data-id="' + x.id + '">' +
       '<span class="tour-hero">' + sceneSVG(x.palette, x.motif) +
         '<span class="tour-flag">' + esc(t(th ? th.label : "tours_th_all")) + "</span>" +
         '<span class="tour-days">' + esc(daysLbl(x.days)) + (x.nights ? " · " + esc(nightsLbl(x.nights)) : "") + "</span></span>" +
@@ -67,9 +69,14 @@
         '<span class="tour-tag">' + esc(L(x.tag)) + "</span>" +
         '<span class="tour-route">' + ic("pin", 11, 2) + esc(L(x.route)) + "</span>" +
         durBadges(x) +
-        '<span class="tour-foot"><span class="tour-price">' + esc(t("from")) + " " + won(x.price) + "<small>" + esc(per) + "</small></span>" +
-        '<span class="btn btn-sm btn-primary">' + esc(t("tour_book")) + "</span></span>" +
-      "</span></button>";
+      "</span></button>" +
+      '<div class="tour-acts">' +
+        '<span class="tour-price">' + esc(t("from")) + " " + won(x.price) + "<small>" + esc(per) + "</small></span>" +
+        '<span class="tour-btns">' +
+          (days ? '<button class="btn btn-sm btn-ghost tour-itin" type="button" data-act="tourItin" data-id="' + x.id + '">' + ic("calendar", 13) + esc(t("it_btn")) + "</button>" : "") +
+          '<button class="btn btn-sm btn-primary" type="button" data-act="tourOpen" data-id="' + x.id + '">' + esc(t("tour_book")) + "</button>" +
+        "</span></div>" +
+      "</div>";
   }
 
   /* ---------- AI banner ---------- */
@@ -106,6 +113,97 @@
         '<button class="btn btn-ghost btn-block" type="button" data-act="toursReset" style="margin-top:9px">' + esc(t("tours_reset")) + "</button></div>");
   }
 
+  /* ---------- detailed itinerary (day-by-day) ---------- */
+  const KIND_IC = {
+    pu: "car", mv: "arrow", ar: "pin", sg: "pin", gd: "guide", ex: "star", lk: "pin", tk: "pin",
+    bf: "eat", lu: "eat", dn: "eat", cf: "eat", ck: "bed", co: "bed", dr: "car", med: "plus",
+    golf: "golf", semi: "users", shop: "bag", fl: "plane", tn: "train", spa: "sparkle",
+    free: "clock", end: "check", dept: "plane"
+  };
+  const MEAL_OF = { bf: "it_b", lu: "it_l", dn: "it_d" };
+  function itinRow(raw) { return Array.isArray(raw) ? { tm: raw[0], k: raw[1], p: raw[2], n: raw[3] } : (raw || {}); }
+  function itinLine(raw) {
+    const r = itinRow(raw);
+    const key = "it_" + r.k;
+    if (!window.STR[key]) return esc(r.p || "");
+    const hasN = !(r.n === undefined || r.n === null || r.n === "");
+    let s = t(key, { p: "<b>" + esc(r.p || "") + "</b>", n: hasN ? r.n : "" });
+    if (!hasN) s = s.replace(/\s*[(（]\s*[)）]/g, "");
+    return s;
+  }
+  function itinDayHTML(d, n) {
+    const rows0 = (d.rows || []).map(itinRow);
+    const meals = { b: false, l: false, d: false };
+    rows0.forEach(function (r) {
+      if (r.k === "bf") meals.b = true;
+      else if (r.k === "lu") meals.l = true;
+      else if (r.k === "dn") meals.d = true;
+    });
+    const rows = rows0.map(function (r) {
+      const cls = "it-row" + (MEAL_OF[r.k] ? " meal" : "") + (r.k === "ck" || r.k === "co" ? " stay" : "");
+      return '<div class="' + cls + '"><span class="it-tm">' + esc(r.tm) + "</span>" +
+        '<span class="it-dot">' + ic(KIND_IC[r.k] || "pin", 11, 2.2) + "</span>" +
+        '<span class="it-txt">' + itinLine(r) + "</span></div>";
+    }).join("");
+    const chip = function (on, key) { return '<span class="it-chip' + (on ? " on" : "") + '">' + esc(t(key)) + (on ? " ✓" : " —") + "</span>"; };
+    const hotel = d.h
+      ? '<div class="it-foot-row">' + ic("bed", 12, 2) + '<span class="it-k">' + esc(t("it_hotel")) + '</span><span class="it-v">' + esc(d.h) + (d.rm ? " · " + esc(t("it_rm_" + d.rm)) : "") + "</span></div>"
+      : '<div class="it-foot-row none">' + ic("bed", 12, 2) + '<span class="it-k">' + esc(t("it_hotel")) + '</span><span class="it-v">' + esc(t("it_hotel_none")) + "</span></div>";
+    const tr = d.tr ? '<div class="it-foot-row">' + ic("car", 12, 2) + '<span class="it-k">' + esc(t("it_transport")) + '</span><span class="it-v">' + esc(t("it_tr_" + d.tr)) + "</span></div>" : "";
+    return '<div class="it-day">' +
+      '<div class="it-head"><span class="it-n">' + esc(t("it_day", { n: n })) + "</span>" +
+        '<span class="it-c">' + esc(L(d.c)) + '</span><span class="it-cnt">' + esc(t("it_stops", { n: (d.rows || []).length })) + "</span></div>" +
+      '<div class="it-meals">' + chip(meals.b, "it_b") + chip(meals.l, "it_l") + chip(meals.d, "it_d") + "</div>" +
+      '<div class="it-rows">' + rows + "</div>" +
+      '<div class="it-foot">' + hotel + tr + "</div></div>";
+  }
+  function itinIEHTML(it, onlyInc) {
+    const items = function (keys, icon) {
+      return (keys || []).map(function (k) {
+        const key = "inc_" + k;
+        return "<li>" + ic(icon, 11, 2.4) + "<span>" + esc(window.STR[key] ? t(key) : key) + "</span></li>";
+      }).join("");
+    };
+    const excKeys = (it.exc || []).map(function (k) { return k; });
+    const incKeys = (it.inc || []).map(function (k) { return k; });
+    const excHtml = onlyInc ? "" : '<div class="it-ie-col exc"><h5>' + ic("x", 12, 2.4) + esc(t("it_exc")) + "</h5><ul>" +
+      excKeys.map(function (k) { const key = "exc_" + k; return "<li>" + ic("x", 11, 2.4) + "<span>" + esc(window.STR[key] ? t(key) : key) + "</span></li>"; }).join("") + "</ul></div>";
+    return '<div class="it-ie">' +
+      '<div class="it-ie-col"><h5>' + ic("check", 12, 2.6) + esc(t("it_inc")) + "</h5><ul>" +
+        incKeys.map(function (k) { const key = "inc_" + k; return "<li>" + ic("check", 11, 2.6) + "<span>" + esc(window.STR[key] ? t(key) : key) + "</span></li>"; }).join("") + "</ul></div>" + excHtml + "</div>";
+  }
+  function itinHTML(x, opts) {
+    opts = opts || {};
+    const it = x && x.itin;
+    if (!it || !it.days || !it.days.length) return "";
+    const body = it.days.map(function (d, i) { return itinDayHTML(d, i + 1); }).join("");
+    return '<div class="it-wrap' + (opts.compact ? " compact" : "") + '">' +
+      (opts.head === false ? "" : '<div class="it-wrap-head">' + ic("calendar", 13, 2.2) + "<b>" + esc(t("it_title")) + "</b><span>" + esc(daysLbl(it.days.length)) + "</span></div>") +
+      body + itinIEHTML(it, !!opts.noExc) +
+      (opts.noEquiv ? "" : '<p class="tiny it-equiv">' + esc(t("it_equiv")) + "</p>") +
+      "</div>";
+  }
+
+  function tourItinSheet(id) {
+    const x = tourById(id);
+    if (!x) return '<p class="tiny">—</p>';
+    const th = themeById(x.theme);
+    const per = x.theme === "school" ? t("tour_per_student") : t("tour_per_person");
+    return '<div class="sheet-hero" style="height:92px">' + sceneSVG(x.palette, x.motif) +
+        '<span class="tour-flag">' + esc(t(th ? th.label : "tours_th_all")) + "</span></div>" +
+      '<div><div class="card-title" style="font-size:15px">' + esc(L(x.name)) + "</div>" +
+        '<div class="tiny" style="margin-top:3px;line-height:1.5">' + esc(L(x.tag)) + "</div></div>" +
+      '<div class="badge-row">' + x.dur.map(function (d) { return '<span class="btag">' + esc(t("tours_dur_" + d)) + "</span>"; }).join("") +
+        '<span class="btag green">' + esc(daysLbl(x.days)) + (x.nights ? " · " + esc(nightsLbl(x.nights)) : "") + "</span>" +
+        '<span class="btag">' + esc(t("tour_glangs")) + ": " + esc(x.glangs.slice(0, 4).join(" · ")) + "</span></div>" +
+      '<div class="card tight it-sum">' +
+        '<span class="it-sum-route">' + ic("pin", 11, 2) + " " + esc(L(x.route)) + "</span>" +
+        '<span class="tour-price" style="font-size:13.5px">' + esc(t("from")) + " " + won(x.price) + "<small>" + esc(per) + "</small></span></div>" +
+      itinHTML(x, { head: false }) +
+      '<button class="btn btn-coral btn-block" type="button" data-act="tourOpen" data-id="' + x.id + '">' + ic("ticket", 15) + esc(t("it_book_cta")) + "</button>" +
+      '<button class="btn btn-ghost btn-block" type="button" data-act="builderOpen" data-preset="tour" data-id="' + x.id + '">' + esc(t("tour_ask_ai")) + "</button>";
+  }
+
   /* ---------- quote sheet ---------- */
   function tourGLangDefault(x) {
     const want = ["EN", "KO", "ZH", "JA", "AR", "RU", "HI", "VI", "TH", "ID", "ES", "FR", "DE"][LI()] || "EN";
@@ -137,7 +235,9 @@
       '<div class="badge-row">' + x.dur.map(function (d) { return '<span class="btag">' + esc(t("tours_dur_" + d)) + "</span>"; }).join("") +
         '<span class="btag green">' + esc(daysLbl(x.days)) + (x.nights ? " · " + esc(nightsLbl(x.nights)) : "") + "</span>" +
         x.markets.map(function (m) { return '<span class="btag">' + esc(t("tours_mk_" + m)) + "</span>"; }).join("") + "</div>" +
-      '<div class="card tight" style="background:#F7F9FD;border-color:#EDF1F8"><div class="tiny h" style="margin-bottom:3px">' + esc(t("tour_included")) + "</div>" +
+      '<details class="it-fold"><summary>' + ic("calendar", 13, 2.2) + "<b>" + esc(t("it_fold", { n: x.days })) + "</b>" + ic("chevron", 13, 2.4) + "</summary>" +
+        itinHTML(x, { head: false, noEquiv: true }) + "</details>" +
+      '<div class="card tight" style="background:#F7F9FD;border-color:#EDF1F8"><div class="tiny h" style="margin-bottom:3px">' + esc(t("tour_highlights")) + "</div>" +
         '<ul class="checklist tight">' + x.hl.map(function (h) { return "<li>" + ic("check", 12, 3) + "<span>" + esc(L(h)) + "</span></li>"; }).join("") + "</ul>" +
         '<div class="tiny" style="margin-top:6px">' + ic("pin", 11, 2) + " " + esc(L(x.route)) + "</div></div>" +
       '<div><div class="tiny h">' + esc(t("tour_date")) + "</div>" +
@@ -207,8 +307,17 @@
     const pass = makePass(x);
     state.passes.unshift(pass);
     if (window.TRIP && window.TRIP.addPlan) {
-      window.TRIP.addPlan(1, "09:00", x.name.slice(), [t(x.theme === "mice" ? "plan_note_mice" : "plan_note_tour")]);
-      if (x.nights > 0) window.TRIP.addPlan(2, "09:00", x.name.slice(), [t("plan_note_tour")]);
+      const it = x.itin;
+      if (it && it.days && it.days.length) {
+        it.days.slice(0, 3).forEach(function (d, i) {
+          const r0 = (d.rows && d.rows[0]) || [];
+          const noteL = t("it_day", { n: i + 1 }) + " · " + (d.h ? d.h : t("it_hotel_none"));
+          window.TRIP.addPlan(i + 1, r0[0] || "09:00", d.c.slice(), [noteL]);
+        });
+      } else {
+        window.TRIP.addPlan(1, "09:00", x.name.slice(), [t(x.theme === "mice" ? "plan_note_mice" : "plan_note_tour")]);
+        if (x.nights > 0) window.TRIP.addPlan(2, "09:00", x.name.slice(), [t("plan_note_tour")]);
+      }
     }
     K.persist(); K.render();
     if (!quiet) {
@@ -258,6 +367,12 @@
       if (m) m.scrollTop = 0;
     },
     tourOpen: function (el) { cur = { kind: "tour", id: el.dataset.id }; openTour(el.dataset.id); },
+    tourItin: function (el) {
+      const x = tourById(el.dataset.id);
+      if (!x) return;
+      cur = null;
+      K.openSheet(t("it_title"), tourItinSheet(x.id));
+    },
     tourDate: function (el) { P().tourDate = Number(el.dataset.v); K.persist(); refreshTourSheet(); },
     tourPax: function (el) { P().tourPax = Math.max(1, Math.min(120, (P().tourPax || 1) + Number(el.dataset.v))); K.persist(); refreshTourSheet(); },
     tourGLang: function (el) { P().tourGLang = el.dataset.v; K.persist(); refreshTourSheet(); },
@@ -281,7 +396,8 @@
     view: toursPill, list: tourList, sheet: tourSheet, done: tourDone,
     activeMarket: activeMarket, marketForLang: function () { return MARKET_FOR_LANG[LI()] || "all"; },
     open: openTour, book: bookTour, byId: tourById, themeById: themeById, noteById: noteById,
-    total: tourTotal, fmtDate: fmtDate
+    total: tourTotal, fmtDate: fmtDate,
+    itinHTML: itinHTML, itinSheet: tourItinSheet, itinDays: function (x) { return (x && x.itin && x.itin.days) || []; }
   };
   window.TOUR_ACTS = ACTS;
   if (window.TRIP_ACTS) Object.assign(window.TRIP_ACTS, ACTS);

@@ -205,6 +205,21 @@
       </div></section>`;
   }
 
+  function tourPlanBlocks() {
+    if (!window.TOURS || !window.TOURS.byId || !window.TOURS.itinHTML) return "";
+    const list = (state.passes || []).filter(function (p) {
+      return (p.kind === "tour" || p.kind === "mice") && window.TOURS.byId(p.tourId);
+    });
+    if (!list.length) return "";
+    return list.map(function (p) {
+      const x = window.TOURS.byId(p.tourId);
+      const itin = window.TOURS.itinHTML(x, { compact: true, noEquiv: true });
+      if (!itin) return "";
+      return '<div class="card it-booked"><div class="it-booked-head">' + ic("tour", 13) +
+        '<b>' + esc(L(x.name)) + "</b><span>" + esc(t("it_in_bookings")) + "</span></div>" + itin + "</div>";
+    }).join("");
+  }
+
   function planBlock() {
     const days = [1, 2, 3];
     const blocks = days.map(function (d) {
@@ -222,7 +237,7 @@
         <b class="card-title" style="font-size:12.5px">${esc(t("day_l", { n: d }))}</b><span class="tiny">${items.length}</span></div>${rows}</div>`;
     }).join("");
     return `<section class="section"><div class="section-head"><div><h2>${esc(t("plan_title"))}</h2><p>${esc(t("plan_sub"))}</p></div>
-      <button class="link-btn" type="button" data-act="addStop">+ ${esc(t("add_stop"))}</button></div>${blocks}</section>`;
+      <button class="link-btn" type="button" data-act="addStop">+ ${esc(t("add_stop"))}</button></div>${tourPlanBlocks()}${blocks}</section>`;
   }
 
   function walletView() {
