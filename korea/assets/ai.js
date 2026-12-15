@@ -236,15 +236,31 @@
   }
 
   /* ---------- lens ---------- */
+  function photoOf(s, big) {
+    const lines = s.detected.split("\n");
+    const shown = big ? lines : lines.slice(0, 3);
+    return '<span class="photo' + (big ? " big" : "") + '" style="--p1:' + s.palette[0] + ';--p2:' + s.palette[1] + '">' +
+      '<span class="photo-board">' + shown.map(function (l) {
+        return '<span class="photo-line">' + esc(l) + "</span>";
+      }).join("") + "</span>" +
+      '<span class="lens-scan"></span>' +
+      "</span>";
+  }
+
   function lensGrid() {
     return '<div class="warn amber" style="padding:9px 11px">' + ic("camera", 16) +
       "<span>" + esc(t("lens_hint2")) + "</span></div>" +
       '<div class="lens-grid">' + D.lens.map(function (s) {
         return '<button class="lens" type="button" data-act="lensOpen" data-id="' + s.id + '">' +
-          '<span class="lens-art">' + sceneSVG(s.palette, s.motif) + '<span class="lens-scan"></span></span>' +
+          '<span class="lens-art">' + photoOf(s, false) + "</span>" +
           '<span class="lens-body"><span class="lens-t">' + esc(L(s.title)) + "</span>" +
           '<span class="lens-s">' + esc(L(s.place)) + "</span></span></button>";
       }).join("") + "</div>" +
+      '<div class="card tight" style="display:flex;gap:10px;align-items:center">' +
+      '<span class="row-ic coral">' + ic("speaker", 17) + "</span>" +
+      '<span class="row-body"><span class="row-t">' + esc(t("allergy_card")) + "</span>" +
+      '<span class="row-s">' + esc(t("allergy_body")) + "</span></span>" +
+      '<button class="btn btn-sm btn-ghost" type="button" data-act="allergy">' + esc(t("loc_show")) + "</button></div>" +
       '<p class="tiny" style="text-align:center">' + esc(t("lens_realtime")) + "</p>";
   }
 
@@ -253,8 +269,7 @@
     if (!s) return lensGrid();
     return '<button class="btn btn-sm btn-ghost" type="button" data-act="lensBack" style="align-self:flex-start">' +
       '<span style="transform:rotate(180deg);display:inline-flex">' + ic("chevron", 14) + "</span> " + esc(t("lens_scan_again")) + "</button>" +
-      '<div class="lens-art" style="height:118px;border-radius:14px;overflow:hidden;position:relative">' + sceneSVG(s.palette, s.motif) +
-      '<span class="lens-scan"></span></div>' +
+      photoOf(s, true) +
       '<div class="detect"><span class="k">' + esc(t("lens_detected")) + "</span>" +
       '<span class="v" style="white-space:pre-line">' + esc(s.detected) + "</span>" +
       '<span class="r">' + esc(s.roman) + "</span></div>" +

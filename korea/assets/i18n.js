@@ -332,7 +332,7 @@ window.STR = Object.assign(window.STR || {}, {
   lens_scan_again: ["Scan another", "다른 것 스캔", "別のものをスキャン", "扫描其他", "Escanear otro", "Scanner un autre"],
   lens_reading: ["Reading the sign…", "표지판을 읽는 중…", "看板を読み取り中…", "正在识别…", "Leyendo el letrero…", "Lecture du panneau…"],
   lens_done: ["Done — here's what it says", "다 읽었어요", "読み取り完了", "识别完成", "Listo, esto dice", "Terminé, voici"],
-  lens_realtime: ["On-device camera demo · 4 sample photos", "카메라 데모 · 샘플 4장", "カメラデモ · サンプル4枚", "相机演示 · 4张示例", "Demo de cámara · 4 ejemplos", "Démo caméra · 4 exemples"],
+  lens_realtime: ["On-device camera demo · 6 sample photos", "카메라 데모 · 샘플 6장", "カメラデモ · サンプル6枚", "相机演示 · 6张示例", "Demo de cámara · 6 ejemplos", "Démo caméra · 6 exemples"],
   lens_hint2: ["Works offline in this demo. In the real app, point your camera at any Korean menu.", "이 데모는 오프라인으로 동작합니다. 실제 앱에서는 아무 메뉴에나 카메라를 대세요.", "このデモはオフライン動作。実アプリではカメラをかざすだけ。", "本演示可离线运行。实际应用中直接对准菜单拍照。", "Funciona sin conexión. En la app real, apunta la cámara.", "Fonctionne hors ligne. Dans l'app réelle, pointez la caméra."],
   lens_no_result: ["Nothing readable — try another sample", "읽을 수 없어요. 다른 샘플을 눌러 보세요", "読み取れません。別のサンプルを", "无法识别，换一张试试", "No se puede leer. Prueba otro.", "Illisible. Essayez un autre."],
   ai_short: ["AI", "AI", "AI", "AI", "IA", "IA"],

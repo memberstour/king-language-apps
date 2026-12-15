@@ -18,9 +18,15 @@
   }
   function refreshSheet() {
     if (!K.sheetIsOpen()) return;
-    if (sheetKind === "restaurant") show("restaurant", t("del_title"), S.restaurantSheet(sheetArg), sheetArg);
+    if (sheetKind === "restaurant") {
+      const rr = K.cart.rest(sheetArg);
+      show("restaurant", rr ? L(rr.name) : t("del_title"), S.restaurantSheet(sheetArg), sheetArg);
+    }
     else if (sheetKind === "cart") show("cart", t("cart_title"), S.cartSheet());
-    else if (sheetKind === "booking") show("booking", t("res_title"), S.bookingSheet(sheetArg), sheetArg);
+    else if (sheetKind === "booking") {
+      const bb = D.bookings.filter(function (x) { return x.id === sheetArg; })[0];
+      show("booking", bb ? L(bb.name) : t("res_title"), S.bookingSheet(sheetArg), sheetArg);
+    }
     else if (sheetKind === "topup") show("topup", t("topup_title"), S.topupSheet());
     else if (sheetKind === "pay") show("pay", t("pay_title"), S.paySheet());
     else if (sheetKind === "taxi") show("taxi", t("taxi_title"), S.taxiSheet());

@@ -531,6 +531,52 @@ window.DATA = (function () {
       palette: ["#7A2340", "#D4577A", "#FFE3EC"],
       motif: "fabric",
       kind: "shop"
+    },
+    {
+      id: "subway-machine",
+      title: ["Subway ticket machine", "지하철 발매기", "地下鉄券売機", "地铁售票机", "Máquina de billetes", "Distributeur de tickets"],
+      place: ["Myeongdong Station, line 4", "명동역 4호선", "明洞駅4号線", "明洞站4号线", "Estación Myeongdong, L4", "Station Myeongdong, L4"],
+      detected: "교통카드 충전\n충전 금액 선택\n1,000원 단위",
+      roman: "gyotong-kadeu chungjeon / chungjeon geumaek seontaek / 1,000-won danwi",
+      translation: [
+        ["Transit card top-up\nChoose an amount\n1,000-won units\nEnglish menu: top right",
+         "교통카드 충전\n충전 금액 선택\n1,000원 단위\n영어 메뉴는 오른쪽 위",
+         "交通カードのチャージ\n金額を選択\n1,000ウォン単位\n英語メニューは右上",
+         "交通卡充值\n选择金额\n1,000韩元为单位\n英文菜单在右上角",
+         "Recarga de tarjeta de transporte\nElige importe\nUnidades de ₩1,000\nMenú en inglés arriba",
+         "Recharge de carte de transport\nChoisissez un montant\nUnités de ₩1,000\nMenu anglais en haut"]
+      ],
+      warn: { kind: "green", text: [["Cash machines take ₩1,000 notes only; card readers take foreign cards. Your T-money balance is shown first.", "현금은 1,000원권만, 카드 리더는 해외카드도 됩니다. 맨 위에 티머니 잔액이 보여요.", "現金は1,000ウォン札のみ。カードは海外カードも可。", "现金只收1,000韩元纸币，读卡器可用境外卡。", "Solo billetes de ₩1,000; las tarjetas extranjeras funcionan.", "Billets de ₩1,000 uniquement ; cartes étrangères acceptées."]] },
+      ingredients: [],
+      spice: 0,
+      price: "",
+      staff: { ko: "교통카드 만 원 충전해 주세요", en: ["Please top up ₩10,000 on my transit card", "교통카드 만 원 충전해 주세요", "交通カードに1万ウォン入金してください", "请给我的交通卡充值一万韩元", "Recargue ₩10,000 en mi tarjeta", "Rechargez ₩10,000 sur ma carte"] },
+      palette: ["#1B4E6B", "#3E8FAF", "#D8EEF6"],
+      motif: "sign",
+      kind: "machine"
+    },
+    {
+      id: "cafe-menu",
+      title: ["Café menu", "카페 메뉴", "カフェのメニュー", "咖啡店菜单", "Carta de café", "Menu de café"],
+      place: ["Seongsu-dong roastery", "성수동 로스터리", "聖水のロースタリー", "圣水洞烘焙店", "Tostador de Seongsu", "Torréfacteur de Seongsu"],
+      detected: "아메리카노 4,500원\n카페라떼 5,000원\n텀블러 300원 할인\n디카페인 가능",
+      roman: "amerikano / kape-latte / teombeulleo 300-won harin / dikapein ganeung",
+      translation: [
+        ["Americano — ₩4,500\nCafé latte — ₩5,000\n₩300 off with a tumbler\nDecaf available",
+         "아메리카노 — 4,500원\n카페라떼 — 5,000원\n텀블러 300원 할인\n디카페인 가능",
+         "アメリカーノ — ₩4,500\nカフェラテ — ₩5,000\nタンブラー300ウォン引き\nデカフェ可",
+         "美式咖啡 — ₩4,500\n拿铁 — ₩5,000\n自带杯减 ₩300\n可做低因",
+         "Americano — ₩4,500\nLatte — ₩5,000\n₩300 de descuento con termo\nDescafeinado disponible",
+         "Americano — ₩4,500\nLatte — ₩5,000\n₩300 de remise avec un gobelet\nDécaféiné possible"]
+      ],
+      warn: { kind: "amber", text: [["Contains caffeine. Oat and soy milk cost ₩500 extra — say 'dubeonae' for oat milk.", "카페인 포함. 오트·두유 우유는 500원 추가, 오트밀크는 '두유로 주세요'라고 하면 돼요.", "カフェイン入り。オーツ・豆乳は500ウォン追加。", "含咖啡因。燕麦奶、豆奶加 ₩500。", "Contiene cafeína. Leche de avena o soja +₩500.", "Contient de la caféine. Lait d'avoine ou soja +₩500."]] },
+      ingredients: [["Espresso", "에스프레소", "エスプレッソ", "浓缩咖啡", "Espresso", "Espresso"], ["Milk", "우유", "ミルク", "牛奶", "Leche", "Lait"], ["Ice", "얼음", "氷", "冰", "Hielo", "Glace"]],
+      spice: 0,
+      price: "₩4,500",
+      staff: { ko: "아메리카노 아이스로 한 잔 주세요", en: ["One iced americano, please", "아메리카노 아이스로 한 잔 주세요", "アイスアメリカーノを1つください", "请给我一杯冰美式", "Un americano con hielo, por favor", "Un americano glacé, s'il vous plaît"] },
+      palette: ["#5A3A26", "#B27B4C", "#F3DDBE"],
+      motif: "neon",
+      kind: "menu"
     }
   ];
 
