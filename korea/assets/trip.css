@@ -275,7 +275,7 @@
 .subtab{flex:1 1 0;min-width:0;padding:8px 4px;border-radius:9px;font-size:11.2px;font-weight:750;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subtab.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,23,40,.12)}
 .sum-card{
-  border-radius:18px;padding:13px 14px;color:#fff;
+  border-radius:18px;padding:12px 14px;color:#fff;
   background:linear-gradient(150deg,#16255A,#0B1B3B 62%);
   box-shadow:0 18px 40px -26px rgba(11,27,59,.95);
 }
@@ -292,13 +292,13 @@
 .bk-group-head b{font-weight:800}
 .bk-group-head span{margin-left:auto;letter-spacing:0}
 .bk-row{
-  display:flex;align-items:flex-start;gap:9px;padding:10px;margin-top:6px;
+  display:flex;align-items:flex-start;gap:8px;padding:8px 10px;margin-top:5px;
   background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
 }
 .bk-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-.bk-t{font-size:12.4px;font-weight:750;color:var(--navy);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bk-t{font-size:12.2px;font-weight:750;color:var(--navy);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bk-s{font-size:10.4px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bk-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:3px}
+.bk-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:2px}
 .bk-amt{font-size:11px;font-weight:800;color:var(--navy);margin-left:auto;white-space:nowrap}
 .bk-row .btn{flex:0 0 auto}
 

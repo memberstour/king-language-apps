@@ -79,7 +79,7 @@
       '<span class="row-ic ' + cat.tone + '">' + ic(cat.icon, 16) + "</span>" +
       '<span class="bk-body"><span class="bk-t">' + esc(x.title) + "</span>" +
       '<span class="bk-s">' + esc(x.sub) + "</span>" +
-      '<span class="bk-meta"><span class="btag">' + esc(t(cat.label)) + '</span><span class="badge-ok">' + esc(t("bk_confirmed")) + "</span>" +
+      '<span class="bk-meta"><span class="badge-ok">' + esc(t("bk_confirmed")) + "</span>" +
       (x.total ? '<span class="bk-amt">' + esc(won(x.total)) + "</span>" : "") + "</span></span>" +
       '<button class="btn btn-sm btn-ghost" type="button" data-act="' + x.act + '"' + x.attrs + ">" + esc(x.act === "passQR" ? t("bookings_show_qr") : t("show_qr")) + "</button></div>";
   }
