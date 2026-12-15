@@ -13,7 +13,7 @@ window.STR = Object.assign(window.STR || {}, {
   /* ---------- tabs & common ---------- */
   tab_home: ["Home", "홈", "ホーム", "首页", "Inicio", "Accueil"],
   tab_move: ["Move", "이동", "移動", "出行", "Moverse", "Déplacements"],
-  tab_eat: ["Eat & Book", "먹고 예약", "食事・予約", "美食预订", "Comer y reservar", "Manger & réserver"],
+  tab_eat: ["Eat & Book", "먹고 예약", "食事・予約", "美食预订", "Comer", "Manger"],
   tab_wallet: ["Wallet", "지갑", "ウォレット", "钱包", "Cartera", "Portefeuille"],
   tab_help: ["Help", "도움", "ヘルプ", "帮助", "Ayuda", "Aide"],
   lang_title: ["Language", "언어", "言語", "语言", "Idioma", "Langue"],
