@@ -17,6 +17,7 @@ window.STR = Object.assign(window.STR || {}, {
   tab_wallet: ["Wallet", "지갑", "ウォレット", "钱包", "Cartera", "Portefeuille"],
   tab_help: ["Help", "도움", "ヘルプ", "帮助", "Ayuda", "Aide"],
   lang_title: ["Language", "언어", "言語", "语言", "Idioma", "Langue"],
+  lang_auto: ["Picked from your browser — change it anytime.", "브라우저 언어로 자동 설정됐어요. 언제든 바꿀 수 있어요.", "ブラウザの言語で自動設定。いつでも変更できます。", "已按浏览器语言自动选择，可随时更改。", "Elegido según tu navegador; cámbialo cuando quieras.", "Choisi selon votre navigateur, modifiable à tout moment."],
   close: ["Close", "닫기", "閉じる", "关闭", "Cerrar", "Fermer"],
   cancel: ["Cancel", "취소", "キャンセル", "取消", "Cancelar", "Annuler"],
   confirm: ["Confirm", "확인", "確認", "确认", "Confirmar", "Confirmer"],

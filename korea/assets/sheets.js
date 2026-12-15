@@ -45,7 +45,7 @@
         '<span class="row-s">' + esc(K.LANGS[i].toUpperCase()) + "</span></span>" +
         (on ? '<span class="badge-ok">' + ic("check", 10, 3) + "</span>" : "") + "</button>";
     }).join("") + "</div>" +
-      '<p class="tiny" style="text-align:center">' + esc(t("lens_realtime")) + "</p>";
+      '<p class="tiny" style="text-align:center">' + esc(t("lang_auto")) + "</p>";
   }
 
   /* ---------- spot ---------- */
