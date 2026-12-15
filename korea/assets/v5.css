@@ -280,3 +280,12 @@ html[dir="rtl"] .inv-kind{text-align:right}
 html[dir="rtl"] .fab{left:16px;right:auto}
 html[dir="rtl"] .fab-interp{left:16px;right:auto}
 html[dir="rtl"] .inv-bar .btn-coral{order:-1}
+/* Arabic invoice: keep Latin names, dates and amounts in their own direction */
+html[dir="rtl"] .inv-meta b,
+html[dir="rtl"] .inv-sum b,
+html[dir="rtl"] .inv-table .c-num{unicode-bidi:isolate;direction:ltr;text-align:left}
+html[dir="rtl"] .inv-parties b{unicode-bidi:isolate;direction:ltr;display:block;text-align:right}
+html[dir="rtl"] .inv-parties p,
+html[dir="rtl"] .inv-foot span,
+html[dir="rtl"] .inv-notes p{unicode-bidi:plaintext}
+html[dir="rtl"] .inv-sum div{text-align:right}
