@@ -17,11 +17,12 @@
     const d = new Date(Date.now() + off * 86400000);
     return d.toLocaleDateString("en-GB", { month: "short", day: "numeric" });
   }
-  /* language → suggested market: en, ko, ja, zh, es, fr */
-  const MARKET_FOR_LANG = ["en", "all", "ja", "zh", "eu", "eu"];
+  /* language → suggested market */
+  const MARKET_BY_LANG = { en: "en", ko: "all", ja: "ja", zh: "zh", es: "eu", fr: "eu", ar: "me", ru: "ru", vi: "sea", th: "sea", id: "sea" };
+  function marketForLang() { return MARKET_BY_LANG[(K.LANGS || [])[LI()]] || "all"; }
   function activeMarket() {
     const m = P().toursMarket || "auto";
-    return m === "auto" ? (MARKET_FOR_LANG[LI()] || "all") : m;
+    return m === "auto" ? marketForLang() : m;
   }
   function themeById(id) { return byId(TD.themes, id); }
   function noteById(id) { return byId(TD.notes, id); }
@@ -206,7 +207,7 @@
 
   /* ---------- quote sheet ---------- */
   function tourGLangDefault(x) {
-    const want = ["EN", "KO", "ZH", "JA", "AR", "RU", "HI", "VI", "TH", "ID", "ES", "FR", "DE"][LI()] || "EN";
+    const want = ({ en: "EN", ko: "KO", ja: "JA", zh: "ZH", es: "ES", fr: "FR", ar: "AR", ru: "RU", vi: "VI", th: "TH", id: "ID" })[(K.LANGS || [])[LI()]] || "EN";
     return x.glangs.indexOf(want) >= 0 ? want : x.glangs[0];
   }
   function noteOn(id) { return !!(P().tourNotes || {})[id]; }
@@ -264,7 +265,9 @@
       '<div class="kv"><span>' + won(x.price) + " × " + pax + " " + esc(per) + "</span><b>" + won(x.price * pax) + "</b></div>" +
       (notesTotal(x) ? '<div class="kv" style="margin-top:6px"><span>' + esc(t("tour_notes_total")) + "</span><b>" + won(notesTotal(x)) + "</b></div>" : "") +
       '<div class="total-row"><span>' + esc(t("tour_total")) + "</span><span>" + won(total) + "</span></div>" +
+      (window.PAYRAILS ? window.PAYRAILS.block() : "") +
       '<button class="btn btn-coral btn-block" type="button" data-act="tourBook" data-id="' + x.id + '">' + esc(t("tour_quote_btn", { v: won(total) })) + "</button>" +
+      '<button class="btn btn-ghost btn-block" type="button" data-act="invoiceTour" data-id="' + x.id + '">' + ic("doc", 15) + esc(t("inv_btn")) + "</button>" +
       '<button class="btn btn-ghost btn-block" type="button" data-act="builderOpen" data-preset="tour" data-id="' + x.id + '">' + esc(t("tour_ask_ai")) + "</button>" +
       '<p class="tiny" style="text-align:center">' + esc(t("tour_pay_note")) + "</p>";
   }
@@ -394,7 +397,7 @@
   window.aiBanner = aiBanner;
   window.TOURS = {
     view: toursPill, list: tourList, sheet: tourSheet, done: tourDone,
-    activeMarket: activeMarket, marketForLang: function () { return MARKET_FOR_LANG[LI()] || "all"; },
+    activeMarket: activeMarket, marketForLang: marketForLang,
     open: openTour, book: bookTour, byId: tourById, themeById: themeById, noteById: noteById,
     total: tourTotal, fmtDate: fmtDate,
     itinHTML: itinHTML, itinSheet: tourItinSheet, itinDays: function (x) { return (x && x.itin && x.itin.days) || []; }

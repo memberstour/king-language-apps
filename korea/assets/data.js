@@ -435,6 +435,8 @@ window.DATA = (function () {
     { code: "EUR", symbol: "€", rate: 1490, dec: 2 },
     { code: "JPY", symbol: "¥", rate: 9.05, dec: 0 },
     { code: "CNY", symbol: "¥", rate: 190, dec: 2 },
+    { code: "AED", symbol: "AED ", rate: 376, dec: 2 },
+    { code: "INR", symbol: "₹", rate: 16.4, dec: 2 },
     { code: "GBP", symbol: "£", rate: 1750, dec: 2 },
     { code: "AUD", symbol: "A$", rate: 900, dec: 2 }
   ];

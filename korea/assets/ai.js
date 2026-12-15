@@ -226,7 +226,7 @@
   }
 
   function guideReply() {
-    const code = ["EN", "KO", "JA", "ZH", "ES", "FR"][K.getLangIndex()] || "EN";
+    const code = ["EN", "KO", "JA", "ZH", "ES", "FR", "AR", "RU", "VI", "TH", "ID"][K.getLangIndex()] || "EN";
     let list = D.guides.filter(function (g) { return g.langs.indexOf(code) >= 0; });
     if (!list.length) list = D.guides;
     return {

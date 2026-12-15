@@ -5,7 +5,7 @@
   const state = K.state, t = K.t, L = K.L, nf = K.nf, won = K.won, esc = K.esc, ic = K.ic,
     sceneSVG = K.sceneSVG, D = K.D;
 
-  const LOCALES = ["en-GB", "ko-KR", "ja-JP", "zh-CN", "es-ES", "fr-FR"];
+  const LOCALES = ["en-GB", "ko-KR", "ja-JP", "zh-CN", "es-ES", "fr-FR", "ar-SA", "ru-RU", "vi-VN", "th-TH", "id-ID"];
   function LI() { return K.getLangIndex(); }
   function fmtDate(off) {
     const d = new Date(Date.now() + off * 86400000);

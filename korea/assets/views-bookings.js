@@ -81,14 +81,23 @@
       '<span class="bk-s">' + esc(x.sub) + "</span>" +
       '<span class="bk-meta"><span class="badge-ok">' + esc(t("bk_confirmed")) + "</span>" +
       (x.total ? '<span class="bk-amt">' + esc(won(x.total)) + "</span>" : "") + "</span></span>" +
-      '<button class="btn btn-sm btn-ghost" type="button" data-act="' + x.act + '"' + x.attrs + ">" + esc(x.act === "passQR" ? t("bookings_show_qr") : t("show_qr")) + "</button></div>";
+      '<span class="bk-acts"><button class="btn btn-sm btn-ghost" type="button" data-act="' + x.act + '"' + x.attrs + ">" + esc(x.act === "passQR" ? t("bookings_show_qr") : t("show_qr")) + "</button>" +
+      (x.act === "passQR" && x.total ? '<button class="btn btn-sm btn-ghost bk-inv" type="button" data-act="invoicePass" data-code="' + esc(x.key) + '" aria-label="' + esc(t("inv_btn")) + '">' + ic("doc", 13) + "</button>" : "") + "</span></div>";
+  }
+
+  function interpRow() {
+    return '<button class="interp-row" type="button" data-act="openInterp">' +
+      '<span class="interp-row-ic">' + ic("globe", 17) + "</span>" +
+      '<span class="interp-row-body"><span class="interp-row-t">' + esc(t("interp_title")) + "</span>" +
+      '<span class="interp-row-s">' + esc(t("interp_sub")) + "</span></span>" +
+      '<span class="interp-row-go">' + ic("chevron", 16) + "</span></button>";
   }
 
   function overview() {
     const list = allItems();
     if (!list.length) {
       return '<div class="card empty-card"><div class="card-title" style="font-size:13.5px">' + esc(t("bookings_none")) + "</div>" +
-        '<button class="btn btn-coral btn-block" type="button" data-act="builderOpen" data-preset="tours" style="margin-top:10px">' + ic("sparkle", 15) + esc(t("builder_cta")) + "</button></div>";
+        '<button class="btn btn-coral btn-block" type="button" data-act="builderOpen" data-preset="tours" style="margin-top:10px">' + ic("sparkle", 15) + esc(t("builder_cta")) + "</button></div>" + interpRow();
     }
     const order = ["flight", "visa", "stay", "car", "rail", "tour", "guide", "dining", "delivery"];
     const groups = order.map(function (c) {
@@ -98,7 +107,7 @@
       return '<div class="bk-group"><div class="bk-group-head">' + ic(cat.icon, 13) + "<b>" + esc(t(cat.label)) + "</b><span>" + rows.length + "</span></div>" +
         rows.map(row).join("") + "</div>";
     }).join("");
-    return dashboard(list) + groups +
+    return dashboard(list) + interpRow() + groups +
       '<button class="btn btn-ghost btn-block" type="button" data-act="builderOpen" data-preset="tours">' + ic("sparkle", 15) + esc(t("tour_ask_ai")) + "</button>";
   }
 

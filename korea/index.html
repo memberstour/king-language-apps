@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1B3B'/%3E%3Cpath d='M11 8v16M11 16l8-8M13 18l7 6' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23FF5A57'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/trip.css">
+<link rel="stylesheet" href="assets/v5.css">
 </head>
 <body>
   <div class="stage">
@@ -28,6 +29,12 @@
             </span>
           </div>
           <div class="top-actions">
+          <button class="admin-btn" id="adminBtn" type="button" data-act="goAdmin" aria-label="Partner admin console">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.4 19 6v6c0 4.2-3 7-7 8.6C8 19 5 16.2 5 12V6z"/><path d="M9 12.2 11.2 14.4 15.2 10"/>
+            </svg>
+            <span id="adminLabel">Admin</span>
+          </button>
           <button class="help-btn" id="helpBtn" type="button" data-act="goHelp" aria-label="Help & SOS">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6v.4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>
@@ -47,6 +54,12 @@
         <main class="main" id="main" tabindex="-1"></main>
 
         <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+
+        <button class="fab fab-interp" id="fabInterp" type="button" data-act="openInterp" aria-label="AI interpreter">
+          <span class="fab-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h7.6M7.8 4.4v2.1c0 3.8-1.9 6.4-4.3 7.9M5.6 10.2c1.3 2.3 3.2 3.8 5.6 4.7"/><path d="M12.8 20.2 16.2 11l3.4 9.2M14.1 17.1h4.3"/></svg>
+          </span>
+        </button>
 
         <button class="fab" id="fab" type="button" data-act="openAI" aria-label="AI Genie concierge">
           <span class="fab-ic">
@@ -92,6 +105,10 @@
   <script src="assets/i18n.js"></script>
   <script src="assets/i18n-trip.js"></script>
   <script src="assets/i18n-tours.js"></script>
+  <script src="assets/i18n-extra.js"></script>
+  <script src="assets/i18n-v5.js"></script>
+  <script src="assets/i18n-v5b.js"></script>
+  <script src="assets/i18n-v5c.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/data-trip.js"></script>
   <script src="assets/data-tours.js"></script>
@@ -103,6 +120,9 @@
   <script src="assets/ai-builder.js"></script>
   <script src="assets/views-bookings.js"></script>
   <script src="assets/sheets.js"></script>
+  <script src="assets/invoice.js"></script>
+  <script src="assets/interp.js"></script>
+  <script src="assets/admin.js"></script>
   <script src="assets/ai.js"></script>
   <script src="assets/actions.js"></script>
 </body>

@@ -1,13 +1,19 @@
 /* Korea Pass — string table.
-   Every entry is [en, ko, ja, zh, es, fr]. Missing/short entries fall back to English. */
-window.LANGS = ["en", "ko", "ja", "zh", "es", "fr"];
+   Every entry is [en, ko, ja, zh, es, fr, ar, ru, vi, th, id].
+   The five later columns live in i18n-extra.js, which fills them in at load time. */
+window.LANGS = ["en", "ko", "ja", "zh", "es", "fr", "ar", "ru", "vi", "th", "id"];
 window.LANG_META = [
   { code: "EN", name: "English", short: "English" },
   { code: "한국어", name: "한국어", short: "한국어" },
   { code: "日本語", name: "日本語", short: "日本語" },
   { code: "中文", name: "中文", short: "中文" },
   { code: "ES", name: "Español", short: "Español" },
-  { code: "FR", name: "Français", short: "Français" }
+  { code: "FR", name: "Français", short: "Français" },
+  { code: "AR", name: "العربية", short: "العربية" },
+  { code: "RU", name: "Русский", short: "Русский" },
+  { code: "VI", name: "Tiếng Việt", short: "Tiếng Việt" },
+  { code: "TH", name: "ไทย", short: "ไทย" },
+  { code: "ID", name: "Bahasa Indonesia", short: "Bahasa Indonesia" }
 ];
 window.STR = Object.assign(window.STR || {}, {
   /* ---------- tabs & common ---------- */

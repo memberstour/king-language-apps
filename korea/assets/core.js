@@ -110,7 +110,14 @@
     return c.symbol + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
   }
   function autoCurrency() {
-    return ["USD", "USD", "JPY", "CNY", "EUR", "EUR"][LI] || "USD";
+    return ["USD", "USD", "JPY", "CNY", "EUR", "EUR", "AED", "USD", "USD", "USD", "USD"][LI] || "USD";
+  }
+  function isRTL() { return LANGS[LI] === "ar"; }
+  function applyDir() {
+    const html = document.documentElement;
+    html.lang = LANGS[LI];
+    html.dir = isRTL() ? "rtl" : "ltr";
+    if (app) app.dataset.rtl = isRTL() ? "1" : "0";
   }
   if (!state.fxCur) state.fxCur = autoCurrency();
 
@@ -372,8 +379,10 @@
     renderTabbar();
     if (typeof window.renderCartbar === "function") window.renderCartbar();
     if (fab) fab.classList.toggle("hidden", state.tab === "ai");
+    const fabInterpEl = document.getElementById("fabInterp");
+    if (fabInterpEl) fabInterpEl.classList.toggle("hidden", state.tab === "ai" || state.tab === "interp" || state.tab === "admin");
     if (langLabel) langLabel.textContent = LANG_META[LI].code;
-    document.documentElement.lang = LANGS[LI];
+    applyDir();
     persist();
   }
 
@@ -400,14 +409,14 @@
     if (lb) lb.setAttribute("aria-label", t("tab_home") + " · " + LANG_META[LI].name);
     const fabText = document.getElementById("fabText");
     if (fabText) fabText.textContent = t("ai_short");
-    document.documentElement.lang = LANGS[LI];
+    applyDir();
   }
 
   window.KP = {
     state: state, t: t, L: L, nf: nf, won: won, money: money, esc: esc, ic: ic,
     sceneSVG: sceneSVG, render: render, renderTabbar: renderTabbar, setTab: setTab,
     setLang: setLang, toast: toast, openSheet: openSheet, closeSheet: closeSheet,
-    sheetIsOpen: sheetIsOpen, persist: persist, autoCurrency: autoCurrency,
+    sheetIsOpen: sheetIsOpen, persist: persist, autoCurrency: autoCurrency, isRTL: isRTL, applyDir: applyDir,
     curByCode: curByCode, getLangIndex: function () { return LI; }, applyChrome: applyChrome,
     setTripPill: function (pill) {
       if (!pill) return;

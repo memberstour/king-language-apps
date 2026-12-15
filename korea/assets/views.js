@@ -23,6 +23,7 @@
     const outVal = (state.fxKrw / c.rate);
     const nx = nextStop();
     const tiles = [
+      { act: "openInterp", ic: "globe", cls: "navy", n: "interp_tile", d: "interp_tile_d" },
       { act: "tripGo", pill: "flights", ic: "plane", cls: "coral", n: "tile_flights", d: "tile_flights_d" },
       { act: "tripGo", pill: "stays", ic: "bed", cls: "amber", n: "tile_stays", d: "tile_stays_d" },
       { act: "tripGo", pill: "cars", ic: "car", cls: "teal", n: "tile_cars", d: "tile_cars_d" },
@@ -53,7 +54,7 @@
       '<div class="hero">' +
         '<div class="hero-top"><span class="hero-kicker">' + esc(t("trip_kicker")) + "</span>" +
           '<span class="hero-badge"><i class="pip"></i>' + esc(t("trip_day")) + "</span></div>" +
-        '<div class="hero-route">ICN <span class="arrow">→</span> Seoul</div>' +
+        '<div class="hero-route" dir="ltr">ICN <span class="arrow">→</span> Seoul</div>' +
         '<div class="hero-sub">' + esc(t("trip_meta")) + "</div>" +
         '<div class="hero-stats">' +
           '<div class="hero-stat"><b>Seoul</b><span>' + esc(t("trip_stat_city")) + "</span></div>" +
@@ -85,7 +86,7 @@
         '<div class="fx-chips">' + [10000, 50000, 100000, 500000].map(function (v) {
           return '<button class="chip' + (Number(state.fxKrw) === v ? " on" : "") + '" type="button" data-act="fxQuick" data-v="' + v + '">₩' + nf(v) + "</button>";
         }).join("") + "</div>" +
-        '<div class="fx-rate">' + esc(fxRateLine()) + " · " + esc(t("fx_fee")) + "</div>" +
+        '<div class="fx-rate">' + esc(fxRateLine()) + '</div><div class="fx-rate fx-fee">' + esc(t("fx_fee")) + "</div>" +
       "</div>" +
 
       /* quick tiles */
@@ -115,6 +116,9 @@
         '<div class="row-body"><div class="row-t">' + esc(t("eti1_t")) + '</div><div class="row-s">' + esc(t("eti1_b")) + "</div></div></div>" +
 
       '<p class="tiny" style="text-align:center;padding:2px 0 4px">' + esc(t("foot_note")) + "</p>" +
+      '<button class="adm-entry" type="button" data-act="goAdmin"><span class="adm-entry-ic">' + ic("shield", 15) + '</span>' +
+        '<span class="adm-entry-t">' + esc(t("adm_go")) + '</span><span class="adm-entry-s">' + esc(t("adm_sub")) + '</span>' +
+        '<span class="adm-entry-go">' + ic("chevron", 15) + '</span></button>' +
       "</div>";
   }
 
@@ -223,6 +227,8 @@
     if (tab === "eat" && window.eatView) return window.eatView();
     if (tab === "wallet" && window.walletView) return window.walletView();
     if (tab === "help" && window.helpView) return window.helpView();
+    if (tab === "interp" && window.interpView) return window.interpView();
+    if (tab === "admin" && window.adminView) return window.adminView();
     return homeView();
   };
   window.setOpenRoute = function (id) { openRoute = id; };

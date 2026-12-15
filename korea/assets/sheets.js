@@ -239,10 +239,10 @@
     return '<div class="card tight" style="background:#0B1B3B;color:#fff;border:0">' +
       '<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9FB4DE">' + esc(t("total_l")) + "</div>" +
       '<div style="font-size:26px;font-weight:800;letter-spacing:-.02em">' + won(total) + "</div></div>" +
-      '<div class="rows" style="gap:6px">' + [["visa", "pay_visa", "wallet"], ["apple", "pay_apple", "key"], ["alipay", "pay_alipay", "globe"]].map(function (m) {
-        const on = payMethod === m[0];
-        return '<button class="row" type="button" data-act="payMethod" data-v="' + m[0] + '" style="' + (on ? "border-color:#0B1B3B;background:#F7F9FD" : "") + '">' +
-          '<span class="row-ic">' + ic(m[2], 16) + "</span><span class=\"row-body\"><span class=\"row-t\" style=\"font-size:12px\">" + esc(t(m[1])) + "</span></span>" +
+      '<div class="rows" style="gap:6px">' + (window.PAYRAILS ? window.PAYRAILS.list : []).map(function (m) {
+        const on = (state.payRail || "mc") === m.id;
+        return '<button class="row" type="button" data-act="payRail" data-v="' + m.id + '" style="' + (on ? "border-color:#0B1B3B;background:#F7F9FD" : "") + '">' +
+          '<span class="row-ic">' + ic(m.icon, 16) + "</span><span class=\"row-body\"><span class=\"row-t\" style=\"font-size:12px\">" + esc(t(m.label)) + "</span></span>" +
           (on ? '<span class="badge-ok">' + ic("check", 10, 3) + "</span>" : "") + "</button>";
       }).join("") + "</div>" +
       '<button class="btn btn-coral btn-block" type="button" data-act="payNow">' + esc(t("pay_now", { v: won(total) })) + "</button>" +

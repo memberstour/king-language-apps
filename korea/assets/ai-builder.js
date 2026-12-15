@@ -176,7 +176,9 @@
         }).join("") +
         '<div class="total-row" style="margin-top:7px"><span>' + esc(t("builder_total", { n: r.pax })) + "</span><span>" + won(r.total) + "</span></div>" +
       "</div>" +
-      '<button class="btn btn-coral btn-block" type="button" data-act="bBookAll">' + ic("check", 16) + esc(t("builder_book_all")) + "</button>";
+      (window.PAYRAILS ? window.PAYRAILS.block() : "") +
+      '<button class="btn btn-coral btn-block" type="button" data-act="bBookAll">' + ic("check", 16) + esc(t("builder_book_all")) + "</button>" +
+      '<button class="btn btn-ghost btn-block" type="button" data-act="bInvoice">' + ic("doc", 15) + esc(t("inv_btn")) + "</button>";
   }
 
   function bodyHTML() {
@@ -294,10 +296,24 @@
       }, 620);
     },
     bEdit: function () { result = null; thinking = false; refresh(); },
-    bBookAll: function () { bookAll(); }
+    bBookAll: function () { bookAll(); },
+    bInvoice: function () {
+      if (!result || !window.INVOICE) return;
+      window.INVOICE.open({
+        kind: t("builder_quote_title"), title: t("builder_plan_title"), ref: "AI-QUOTE",
+        client: t("interp_you_tag") + " · " + t("builder_step_pax"), market: marketLabelFor(result),
+        lines: result.lines.map(function (l) { return { label: t(l.k, l.vars), qty: 1, unit: l.v }; }),
+        total: result.total
+      });
+    }
   };
 
-  window.BUILDER = { open: open, compute: compute, preset: function (o) { const b = B(); Object.assign(b, o || {}); result = null; open(); } };
+  function marketLabelFor(r) {
+    const mk = market();
+    return mk ? t("tours_mk_" + mk) : "";
+  }
+
+  window.BUILDER = { open: open, compute: compute, preset: function (o) { const b = B(); Object.assign(b, o || {}); result = null; open(); }, get result() { return result; } };
   window.BUILDER_ACTS = ACTS;
   if (window.TRIP_ACTS) Object.assign(window.TRIP_ACTS, ACTS);
 })();
