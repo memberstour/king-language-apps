@@ -91,7 +91,8 @@
     const list = tourList();
     const auto = (P().toursMarket || "auto") === "auto";
 
-    return '<div class="card tour-filters">' +
+    return aiBanner() +
+      '<div class="card tour-filters">' +
         '<div class="tour-filter-head"><span class="card-title" style="font-size:12.5px">' + esc(t("tours_count", { n: list.length })) + "</span>" +
           (auto ? '<span class="tour-auto">' + ic("sparkle", 11, 2) + esc(t("tours_for_you")) + "</span>" :
             '<button class="link-btn" type="button" data-act="toursReset">' + esc(t("tours_reset")) + "</button>") + "</div>" +
