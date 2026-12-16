@@ -631,6 +631,8 @@
     },
     ob2bqty: function (el) {
       const f = MI.F("ob2b");
+      const box = document.getElementById("ob2bCompany");
+      if (box) f.company = box.value.trim();
       f.pax = Math.max(1, Math.min(200, (Number(f.pax) || 10) + Number(el.dataset.v)));
       MI.save();
       MI.resheet();

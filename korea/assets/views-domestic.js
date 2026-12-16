@@ -357,6 +357,8 @@
     },
     b2bqty: function (el) {
       const f = MI.F("b2b");
+      const box = document.getElementById("b2bCompany");
+      if (box) f.company = box.value.trim();
       f.pax = Math.max(10, Math.min(500, (Number(f.pax) || 30) + Number(el.dataset.v) * 10));
       MI.save();
       MI.resheet();
