@@ -102,7 +102,7 @@
 
   function img(file, alt, cls) {
     if (!file) return "";
-    return '<img class="ph-img ' + (cls || "") + '" src="' + BASE + file + '.jpg" alt="' + String(alt || "").replace(/"/g, "") +
+    return '<img class="ph-img' + (cls ? " ph-" + cls : "") + '" src="' + BASE + file + '.jpg" alt="' + String(alt || "").replace(/"/g, "") +
       '" loading="lazy" decoding="async" onerror="this.remove()">';
   }
 

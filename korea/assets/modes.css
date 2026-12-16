@@ -240,3 +240,5 @@ a.sos-row:active,a.sos-big:active{opacity:.92}
 /* RTL: keep mixed date/price lines inside the hero card */
 html[dir="rtl"] .hero-sub,html[dir="rtl"] .hero-route,html[dir="rtl"] .m-hero-s{unicode-bidi:plaintext}
 html[dir="rtl"] .hero-stat b,html[dir="rtl"] .hero-stat span{unicode-bidi:plaintext}
+/* photo helper classes never collide with .card / .sheet */
+.ph-img{max-height:none !important;padding:0 !important;border-radius:0 !important}
