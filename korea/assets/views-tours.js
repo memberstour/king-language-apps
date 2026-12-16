@@ -63,6 +63,7 @@
     return '<div class="tour-card">' +
       '<button class="tour-open" type="button" data-act="tourOpen" data-id="' + x.id + '">' +
       '<span class="tour-hero">' + sceneSVG(x.palette, x.motif) +
+        (window.PHOTO ? window.PHOTO.img(window.PHOTO.tour(x, "inbound"), L(x.name), "card") : "") +
         '<span class="tour-flag">' + esc(t(th ? th.label : "tours_th_all")) + "</span>" +
         '<span class="tour-days">' + esc(daysLbl(x.days)) + (x.nights ? " · " + esc(nightsLbl(x.nights)) : "") + "</span></span>" +
       '<span class="tour-body">' +
@@ -190,7 +191,8 @@
     if (!x) return '<p class="tiny">—</p>';
     const th = themeById(x.theme);
     const per = x.theme === "school" ? t("tour_per_student") : t("tour_per_person");
-    return '<div class="sheet-hero" style="height:92px">' + sceneSVG(x.palette, x.motif) +
+    return '<div class="sheet-hero" style="height:104px">' + sceneSVG(x.palette, x.motif) +
+        (window.PHOTO ? window.PHOTO.img(window.PHOTO.tour(x, "inbound"), L(x.name), "sheet") : "") +
         '<span class="tour-flag">' + esc(t(th ? th.label : "tours_th_all")) + "</span></div>" +
       '<div><div class="card-title" style="font-size:15px">' + esc(L(x.name)) + "</div>" +
         '<div class="tiny" style="margin-top:3px;line-height:1.5">' + esc(L(x.tag)) + "</div></div>" +
@@ -229,7 +231,8 @@
     const per = x.theme === "school" ? t("tour_per_student") : t("tour_per_person");
     const glang = P().tourGLang || tourGLangDefault(x);
     const total = tourTotal(x);
-    return '<div class="sheet-hero" style="height:104px">' + sceneSVG(x.palette, x.motif) +
+    return '<div class="sheet-hero" style="height:120px">' + sceneSVG(x.palette, x.motif) +
+        (window.PHOTO ? window.PHOTO.img(window.PHOTO.tour(x, "inbound"), L(x.name), "sheet") : "") +
         '<span class="tour-flag">' + esc(t(th ? th.label : "tours_th_all")) + "</span></div>" +
       '<div><div class="card-title" style="font-size:15px">' + esc(L(x.name)) + "</div>" +
         '<div class="tiny" style="margin-top:3px;line-height:1.5">' + esc(L(x.tag)) + "</div></div>" +

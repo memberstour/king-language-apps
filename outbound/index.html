@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3B">
+<title>해외 아웃바운드 — Korea Pass (MEMBERSTOUR)</title>
+<meta name="description" content="Korea Pass 해외 아웃바운드 모드 — 국제선 항공, 해외 호텔, eSIM, 공항 픽업·렌터카, 여행자보험, 환율, 비자 체크리스트, AI 통역.">
+<meta http-equiv="refresh" content="0; url=../korea/?mode=outbound">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1B3B'/%3E%3Cpath d='M11 8v16M11 16l8-8M13 18l7 6' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%2300B7A6'/%3E%3C/svg%3E">
+<style>
+  :root{--navy:#0B1B3B;--coral:#FF5A57;--teal:#00B7A6}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(900px 500px at 85% -10%,#0d3b52 0%,transparent 55%),linear-gradient(160deg,#06111f,#0b1b3b 45%,#08182a);
+  }
+  .card{max-width:420px;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;padding:26px 22px;text-align:center;backdrop-filter:blur(10px)}
+  .mark{width:52px;height:52px;border-radius:15px;margin:0 auto 14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#0B3D6B,#0B1B3B 70%);box-shadow:0 10px 24px -12px rgba(0,0,0,.9)}
+  .mark svg{width:26px;height:26px}
+  .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  h1{margin:6px 0 8px;font-size:21px;letter-spacing:-.02em}
+  p{margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.78)}
+  .go{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:12px 18px;border-radius:13px;
+    background:linear-gradient(135deg,#00907F,#0FD3C0);color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;
+    box-shadow:0 14px 26px -14px rgba(0,183,166,.9)}
+  .foot{margin-top:14px;font-size:11px;color:rgba(255,255,255,.45)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .tags span{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4.5 18.6 12l8.9 4.1v3l-8.9-.8-2.6 6.1 2.9 2.6v2L16 28l-2.9-1.5v-2l2.9-2.6-2.6-6.1-8.9.8v-3L13.4 12z"/></svg>
+    </div>
+    <div class="k">Korea Pass · MembersTour</div>
+    <h1>✈️ 해외 아웃바운드 모드로 이동합니다</h1>
+    <p>국제선 항공 · 해외 호텔 · eSIM · 공항 픽업·렌터카 · 여행자보험 · 환율 · 비자 체크리스트 · AI 통역</p>
+    <div class="tags"><span>17개 도시</span><span>필수 허브</span><span>AI 일정</span><span>양방향 통역</span><span>SOS</span></div>
+    <a class="go" href="../korea/?mode=outbound" id="go">해외 여행 열기 →</a>
+    <div class="foot">자동으로 이동하지 않으면 위 버튼을 눌러 주세요.</div>
+  </div>
+  <script>
+    try { localStorage.setItem("koreapass.mode", "outbound"); } catch (e) {}
+    location.replace("../korea/?mode=outbound");
+  </script>
+</body>
+</html>

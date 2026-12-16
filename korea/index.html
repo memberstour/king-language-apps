@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/trip.css">
 <link rel="stylesheet" href="assets/v5.css">
+<link rel="stylesheet" href="assets/modes.css">
 </head>
 <body>
   <div class="stage">
@@ -51,6 +52,8 @@
           </div>
         </header>
 
+        <nav class="modebar" id="modebar" aria-label="여행 모드 전환"></nav>
+
         <main class="main" id="main" tabindex="-1"></main>
 
         <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
@@ -66,6 +69,19 @@
             <svg class="spark" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2 5.4 5.4 2-5.4 2L12 17.6l-2-5.4-5.4-2 5.4-2z"/><path d="M18.6 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>
           </span>
           <span id="fabText">AI</span>
+        </button>
+
+        <button class="ma-fab hidden" id="maFab" type="button" data-mact="ai" aria-label="AI 맞춤 설계">
+          <span class="fab-ic">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2 5.4 5.4 2-5.4 2L12 17.6l-2-5.4-5.4-2 5.4-2z"/><path d="M18.6 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>
+          </span>
+          <span>AI 설계</span>
+        </button>
+        <button class="ma-fab second hidden" id="maFab2" type="button" data-mact="interp" aria-label="AI 통역기">
+          <span class="fab-ic">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h7.6M7.8 4.4v2.1c0 3.8-1.9 6.4-4.3 7.9M5.6 10.2c1.3 2.3 3.2 3.8 5.6 4.7"/><path d="M12.8 20.2 16.2 11l3.4 9.2M14.1 17.1h4.3"/></svg>
+          </span>
+          <span>통역</span>
         </button>
 
         <div class="ai-layer hidden" id="aiLayer">
@@ -112,6 +128,7 @@
   <script src="assets/data.js"></script>
   <script src="assets/data-trip.js"></script>
   <script src="assets/data-tours.js"></script>
+  <script src="assets/photos.js"></script>
   <script src="assets/core.js"></script>
   <script src="assets/views.js"></script>
   <script src="assets/views2.js"></script>
@@ -125,5 +142,10 @@
   <script src="assets/admin.js"></script>
   <script src="assets/ai.js"></script>
   <script src="assets/actions.js"></script>
+  <script src="assets/data-domestic.js"></script>
+  <script src="assets/data-outbound.js"></script>
+  <script src="assets/views-domestic.js"></script>
+  <script src="assets/views-outbound.js"></script>
+  <script src="assets/modes.js"></script>
 </body>
 </html>

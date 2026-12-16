@@ -1,4 +1,43 @@
-# Korea Pass — all-in-one Korea travel (v5: AI interpreter · B2B invoice · partner admin · 11 languages)
+# Korea Pass v6 — inbound · domestic · outbound on one platform
+
+**Three travel modes, one app:** `🌏 방한 인바운드` (v5, unchanged) · `🇰🇷 국내 여행` (Korean travellers in Korea) · `✈️ 해외 아웃바운드` (Koreans going abroad).
+Switch from the bar under the header, or open a mode directly:
+
+- `…/korea/?mode=domestic` — 국내 여행 · `…/domestic/` redirects here
+- `…/korea/?mode=outbound` — 해외 아웃바운드 · `…/outbound/` redirects here
+- `…/korea/` — 방한 인바운드 (v5 Korea Pass)
+
+## v6 — 국내 여행 (Domestic Pass, Korean UI, ₩)
+
+| Area | What you can try |
+| --- | --- |
+| 국내 교통 | KTX·SRT (서울→부산 2시간 15분 59,800원~), 국내선 항공 (김포–제주), 렌터카·카셰어링, 프리미엄 고속버스, 섬 여객선 (울릉도·홍도·우도·거제) — route → date/time/pax → QR 승차권 |
+| 국내 숙소 | 호텔·리조트 (제주신라·파크하얏트 부산·켄싱턴 평창), 한옥스테이 (학인당·라온재), 독채 풀빌라·펜션 (가평·태안), 제주/강원 한달살기·워케이션 — check-in/nights/guests → 숙소 바우처 |
+| 국내 상품 15개 | 제주 한라산·올레길, 한라산 성판악, 설악·강릉 미식, 강원 효도, 부산 야경·미식, 부산 가족, 경주 역사, 여수·남해, 서울 당일, 전주 한옥, 울릉도·독도, 제주 골프, 기업 워크숍, 학단 수학여행, 가평 커플 — **모두 일자별 상세 일정** (시간·장소·식당·숙소명 포함) |
+| 국내 AI 맞춤 설계 | 지역·목적·기간·인원·예산·이동수단 → 일자별 일정 + 1인/총 예상 견적, 예산 초과 시 조정 제안 |
+| 내 예약 | 승차권·숙소 바우처·렌터카·투어 QR을 한곳에, 영수증·견적서 다시 열기 |
+| 단체·워크숍 견적 | 인원·일정·지역 → MEMBERSTOUR 견적서 A4 (공급가액 + 부가세 10% + 합계, 인쇄·PDF 저장) |
+
+## v6 — 해외 아웃바운드 (Global Outbound Pass)
+
+| Area | What you can try |
+| --- | --- |
+| 필수 허브 | 국제선 항공 16개 노선 (도쿄 39만원~), 해외 호텔 10곳, eSIM·유심 5종 (QR 즉시 발급), 공항 픽업 5곳, 해외 렌터카 + **국제운전면허 안내**, 여행자보험 4종, 실시간 환율·환전 (JPY·USD·EUR·VND·THB·TWD·SGD·HKD), 국가별 출입국·비자 체크리스트 (Visit Japan Web·ESTA·ETIAS·TDAC·eVisitor·SG Arrival Card) |
+| 해외 상품 19개 | 도쿄·오사카·교토·후쿠오카·홋카이도·다낭·방콕·발리(허니문)·싱가포르·서유럽·스페인·스위스·하와이·미서부·타이베이·홍콩·시드니·괌·방콕골프·도쿄 출장 — **일자별 일정에 항공편·호텔·식당·관광지명 포함** |
+| 해외 AI 일정 설계 | 도시·스타일·기간·인원·예산 → 일자별 일정 + 예상 비용 |
+| 양방향 AI 통역 | 한국어 ↔ 일본어·영어·중국어·베트남어·태국어·스페인어·프랑스어, 상황별 회화 12개, 기기 TTS 재생, 크게 보기 카드 |
+| 내 예약 | e-티켓·호텔 바우처·eSIM QR·보험증권·픽업·렌터카 |
+| 해외 단체·출장 견적 | 도시·인원·숙박·클래스(이코노미/비즈니스) → 항공·호텔·픽업·통역·보험 라인 견적서 A4 |
+| 긴급 SOS | 영사콜센터 +82-2-3210-0404 원터치, 국가별 경찰·소방·구급 번호, 보험 청구 절차 |
+
+## Photos
+
+Cards, stay/hotel cards and the three hero banners use real travel photos shipped inside the app
+(`assets/img/`, 59 files, Wikimedia Commons lead images re-encoded to 720–900 px JPEG, sources in
+`assets/img/CREDITS.md`). Nothing is hotlinked, so nothing can break or be blocked; if a file is
+missing the illustrated SVG scene shows through instead.
+
+# Korea Pass v5 — all-in-one Korea travel (AI interpreter · B2B invoice · partner admin · 11 languages)
 
 An interactive, mobile-first super-app prototype for foreign travellers visiting Korea.
 Everything here is sample data: no real bookings, payments or location data are used.
@@ -62,6 +101,11 @@ clipped in any language. Help/SOS sits in the header instead of the tab bar.
 - `assets/interp.js` — live AI interpreter, phrase cards and team chat
 - `assets/admin.js` — partner admin console (queue, products, settlement)
 - `assets/actions.js` — interaction wiring
-- `assets/styles.css`, `assets/trip.css`, `assets/v5.css` — design system (+ RTL and print rules)
+- `assets/modes.js` — v6 mode switch, mode tab bars, shared tour/itinerary/booking/quote parts, A4 quote layer
+- `assets/data-domestic.js`, `assets/views-domestic.js` — 국내 여행 교통·숙소·상품·AI 설계·B2B 견적
+- `assets/data-outbound.js`, `assets/views-outbound.js` — 해외 항공·호텔·eSIM·픽업·보험·환율·비자·상품·AI·통역·SOS
+- `assets/photos.js` — photo map per card
+- `assets/img/` — 59 travel photos + `CREDITS.md`
+- `assets/styles.css`, `assets/trip.css`, `assets/v5.css`, `assets/modes.css` — design system (+ RTL and print rules)
 
-No build step, no external assets, no tracking.
+No build step, no external requests, no tracking. All images are local files.

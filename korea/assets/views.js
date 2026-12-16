@@ -52,6 +52,7 @@
       '<div class="page-head"><h1>' + esc(t("home_greet")) + "</h1><p>" + esc(t("home_greet_sub")) + "</p></div>" +
 
       '<div class="hero">' +
+        '<img class="hero-photo" src="assets/img/seoul.jpg" alt="서울 광화문" loading="eager" decoding="async" onerror="this.remove()">' +
         '<div class="hero-top"><span class="hero-kicker">' + esc(t("trip_kicker")) + "</span>" +
           '<span class="hero-badge"><i class="pip"></i>' + esc(t("trip_day")) + "</span></div>" +
         '<div class="hero-route" dir="ltr">ICN <span class="arrow">→</span> Seoul</div>' +
