@@ -129,15 +129,19 @@
     const fab = $("fab"), fip = $("fabInterp");
     if (fab) fab.classList.toggle("hidden", MODE !== "inbound");
     if (fip) fip.classList.toggle("hidden", MODE !== "inbound");
+    /* the mode side flashes its own green interpreter button next to AI 설계 —
+       domestic and outbound both have it, and it steps aside on the interpreter page itself */
+    const ipPage = state.tab === "interp";
     const ma = $("maFab"), mb = $("maFab2");
     if (ma) {
-      ma.classList.toggle("hidden", MODE === "inbound");
+      ma.classList.toggle("hidden", MODE === "inbound" || ipPage);
       ma.setAttribute("aria-label", MODE === "outbound" ? "AI 일정 설계" : "AI 맞춤 설계");
       ma.innerHTML = '<span class="fab-ic">' + ic("sparkle", 15) + '</span><span>AI 설계</span>';
     }
     if (mb) {
-      mb.classList.toggle("hidden", MODE !== "outbound");
-      mb.innerHTML = '<span class="fab-ic">' + ic("globe", 14) + '</span><span>통역</span>';
+      mb.classList.toggle("hidden", MODE === "inbound" || ipPage);
+      mb.setAttribute("aria-label", MODE === "outbound" ? "AI 통역기" : "AI 통역");
+      mb.innerHTML = '<span class="fab-ic">' + ic("lang", 14) + '</span><span>통역</span>';
     }
     const note = document.querySelector(".stage-note");
     if (note) {

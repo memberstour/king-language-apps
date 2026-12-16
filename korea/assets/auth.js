@@ -212,11 +212,12 @@
   function syncFab() {
     const mode = (window.MI && window.MI.MODE) ? window.MI.MODE() : "inbound";
     const onMy = state.tab === "mypage";
+    const ipPage = state.tab === "interp";
     const setH = function (id, hide) { const el = $(id); if (el) el.classList.toggle("hidden", hide); };
     setH("fab", onMy || mode !== "inbound" || state.tab === "ai");
-    setH("fabInterp", onMy || mode !== "inbound" || state.tab === "ai" || state.tab === "interp" || state.tab === "admin");
-    setH("maFab", onMy || mode === "inbound");
-    setH("maFab2", onMy || mode !== "outbound");
+    setH("fabInterp", onMy || mode !== "inbound" || state.tab === "ai" || ipPage || state.tab === "admin");
+    setH("maFab", onMy || mode === "inbound" || ipPage);
+    setH("maFab2", onMy || mode === "inbound" || ipPage);
   }
 
   function paintAuth() {

@@ -9,11 +9,21 @@
   function tourById(id) { return MI.tourById(id); }
   function goTab(id) { MI.goTab(id); }
 
+  /* ---------------- AI interpreter ---------------- */
+  /* shares the two-way interpreter used by the outbound mode (Korean ↔ 7 languages),
+     with this mode's own language choice and phrase selection */
+  function interp() {
+    const S = window.MI_INTERP;
+    if (!S || typeof S.body !== "function") return '<div class="view"></div>';
+    return S.body(S.state());
+  }
+
   /* ---------------- home ---------------- */
   function home() {
     const D = MD();
     const rec = ["jeju_family", "seorak_gangneung", "busan_night", "workshop_1n2d"].map(tourById).filter(Boolean);
     const tiles = [
+      { act: "interp", ic: "lang", cls: "teal", n: "AI 통역", d: "한국어 ↔ 7개 언어" },
       { act: "trList", ic: "train", cls: "teal", n: "KTX · SRT", d: "부산 2시간 15분" },
       { act: "trList", ic: "plane", cls: "coral", n: "국내선 항공", d: "김포–제주 1시간" },
       { act: "trList", ic: "car", cls: "violet", n: "렌터카", d: "제주 24시간 6.2만" },
@@ -112,10 +122,13 @@
   /* ---------------- help ---------------- */
   function help() {
     return '<div class="view">' +
-      '<div class="page-head"><h1>도움</h1><p>AI 설계 · 단체 견적 · 상담 · 긴급 연락처</p></div>' +
+      '<div class="page-head"><h1>도움</h1><p>AI 설계 · AI 통역 · 단체 견적 · 상담 · 긴급 연락처</p></div>' +
       '<div class="rows">' +
       '<button class="row" type="button" data-mact="ai"><span class="row-ic violet">' + ic("sparkle", 17) + "</span>" +
       '<span class="row-body"><span class="row-t">AI 맞춤 설계</span><span class="row-s">지역·인원·목적만 고르면 일정과 견적</span></span>' +
+      '<span class="chev">' + ic("chevron", 16, 2.2) + "</span></button>" +
+      '<button class="row" type="button" data-mact="interp"><span class="row-ic teal">' + ic("lang", 17) + "</span>" +
+      '<span class="row-body"><span class="row-t">AI 통역</span><span class="row-s">한국어 ↔ 영어·일본어·중국어·베트남어·태국어·스페인어·프랑스어</span></span>' +
       '<span class="chev">' + ic("chevron", 16, 2.2) + "</span></button>" +
       '<button class="row" type="button" data-mact="b2b"><span class="row-ic teal">' + ic("doc", 17) + "</span>" +
       '<span class="row-body"><span class="row-t">단체 · 워크숍 견적서(PDF)</span><span class="row-s">부가세 포함 · MEMBERSTOUR 견적서로 출력</span></span>' +
@@ -349,6 +362,7 @@
     trRoute: function (el) { openTransport(el.dataset.t, el.dataset.id); },
     stayBook: function (el) { openStay(el.dataset.id); },
     domestic_ai: function () { part().ai = null; part().aiDone = false; MI.save(); MI.sheet("국내 AI 맞춤 설계", aiSheet); },
+    domestic_interp: function () { goTab("interp"); },
     aigen: function () { aiGenerate(); },
     b2b: function () { MI.sheet("단체 · 워크숍 견적", b2bForm); },
     b2bfield: function (el) {
@@ -371,6 +385,6 @@
   };
 
   window.MODE_VIEWS = window.MODE_VIEWS || {};
-  window.MODE_VIEWS.domestic = { home: home, tours: tours, move: move, bookings: bookings, help: help };
+  window.MODE_VIEWS.domestic = { home: home, tours: tours, move: move, bookings: bookings, help: help, interp: interp };
   window.MODE_ACTS = Object.assign(window.MODE_ACTS || {}, ACTS);
 })();

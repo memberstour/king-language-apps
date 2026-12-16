@@ -225,16 +225,17 @@
     { cat: "관광", ko: "화장실이 어디예요?", tr: { ja: "トイレはどこですか？", en: "Where is the restroom?", zh: "洗手间在哪里？", vi: "Nhà vệ sinh ở đâu?", th: "ห้องน้ำอยู่ที่ไหน", es: "¿Dónde está el baño?", fr: "Où sont les toilettes ?" } }
   ];
   function ipState() {
-    const p = part();
+    /* the current mode's own box, so domestic and outbound keep separate languages */
+    const p = MI.part();
     if (!p.ip) p.ip = { lang: "ja", idx: 0, out: null };
     if (!p.ip.lang) p.ip.lang = "ja";
     if (p.ip.idx == null) p.ip.idx = 0;
     return p.ip;
   }
-  function ipLang() {
-    const s = ipState();
+  function langOf(s) {
     return IP_LANGS.filter(function (l) { return l.code === s.lang; })[0] || IP_LANGS[0];
   }
+  function ipLang() { return langOf(ipState()); }
   function speak(text, bcp) {
     if (!("speechSynthesis" in window)) { K.toast("이 브라우저는 음성 재생을 지원하지 않습니다"); return; }
     try {
@@ -245,11 +246,11 @@
       window.speechSynthesis.speak(u);
     } catch (e) { K.toast("음성을 재생할 수 없습니다"); }
   }
-  function interp() {
-    const s = ipState(), L = ipLang();
+  function interpBody(s) {
+    const L = langOf(s);
     const cur = IP_PHRASES[s.idx] || IP_PHRASES[0];
     return '<div class="view">' +
-      '<div class="page-head"><h1>AI 통역</h1><p>한국어 ↔ 현지어 양방향 · 7개 언어</p></div>' +
+      '<div class="page-head"><h1>AI 통역</h1><p>한국어 ↔ 7개 언어 양방향</p></div>' +
       '<div class="ip-bar">' + IP_LANGS.map(function (l) {
         return '<button class="ip-lang' + (l.code === L.code ? " on" : "") + '" type="button" data-mact="iplang" data-v="' + l.code + '">' + esc(l.name) + "</button>";
       }).join("") + "</div>" +
@@ -274,8 +275,8 @@
       '<p class="tiny" style="text-align:center;padding:6px 0">프로토타입 · 12개 기본 회화를 7개 언어로 제공합니다. 음성은 기기 TTS를 사용합니다.</p>' +
       "</div>";
   }
-  function ipShow() {
-    const s = ipState(), L = ipLang();
+  function ipShowOf(s) {
+    const L = langOf(s);
     const cur = IP_PHRASES[s.idx] || IP_PHRASES[0];
     MI.sheet("통역 · 크게 보기", function () {
       return '<div class="show-card" dir="ltr" style="text-align:center;padding:8px 4px">' +
@@ -285,6 +286,8 @@
         '<button class="btn btn-primary btn-block" type="button" data-mact="ipsay" data-k="local" style="margin-top:10px">' + ic("speaker", 15) + "다시 듣기</button></div>";
     });
   }
+  function interp() { return interpBody(ipState()); }
+  function ipShow() { ipShowOf(ipState()); }
 
   /* ---------------- booking flows ---------------- */
   function flightById(id) { return OD().flights.filter(function (x) { return x.id === id; })[0]; }
@@ -655,6 +658,10 @@
   window.MODE_VIEWS = window.MODE_VIEWS || {};
   window.MODE_VIEWS.outbound = {
     home: home, tours: tours, hub: hub, bookings: bookings, sos: sos, interp: interp
+  };
+  /* the same two-way interpreter serves the domestic mode (Korean ↔ 7 languages) */
+  window.MI_INTERP = {
+    langs: IP_LANGS, phrases: IP_PHRASES, state: ipState, body: interpBody, show: ipShowOf
   };
   window.MODE_ACTS = Object.assign(window.MODE_ACTS || {}, ACTS);
 })();
