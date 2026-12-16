@@ -10,7 +10,7 @@
   function goTab(id) { MI.goTab(id); }
 
   /* ---------------- AI interpreter ---------------- */
-  /* shares the two-way interpreter used by the outbound mode (Korean ↔ 7 languages),
+  /* shares the two-way interpreter used by the outbound mode (Korean ↔ 11 languages),
      with this mode's own language choice and phrase selection */
   function interp() {
     const S = window.MI_INTERP;
@@ -23,7 +23,7 @@
     const D = MD();
     const rec = ["jeju_family", "seorak_gangneung", "busan_night", "workshop_1n2d"].map(tourById).filter(Boolean);
     const tiles = [
-      { act: "interp", ic: "lang", cls: "teal", n: "AI 통역", d: "한국어 ↔ 7개 언어" },
+      { act: "interp", ic: "lang", cls: "teal", n: "AI 통역", d: "한국어 ↔ 11개 언어" },
       { act: "trList", ic: "train", cls: "teal", n: "KTX · SRT", d: "부산 2시간 15분" },
       { act: "trList", ic: "plane", cls: "coral", n: "국내선 항공", d: "김포–제주 1시간" },
       { act: "trList", ic: "car", cls: "violet", n: "렌터카", d: "제주 24시간 6.2만" },
@@ -128,7 +128,7 @@
       '<span class="row-body"><span class="row-t">AI 맞춤 설계</span><span class="row-s">지역·인원·목적만 고르면 일정과 견적</span></span>' +
       '<span class="chev">' + ic("chevron", 16, 2.2) + "</span></button>" +
       '<button class="row" type="button" data-mact="interp"><span class="row-ic teal">' + ic("lang", 17) + "</span>" +
-      '<span class="row-body"><span class="row-t">AI 통역</span><span class="row-s">한국어 ↔ 영어·일본어·중국어·베트남어·태국어·스페인어·프랑스어</span></span>' +
+      '<span class="row-body"><span class="row-t">AI 통역</span><span class="row-s">한국어 ↔ 영어·일본어·중국어·베트남어·태국어·스페인어·프랑스어·러시아어·힌디어·그리스어·히브리어</span></span>' +
       '<span class="chev">' + ic("chevron", 16, 2.2) + "</span></button>" +
       '<button class="row" type="button" data-mact="b2b"><span class="row-ic teal">' + ic("doc", 17) + "</span>" +
       '<span class="row-body"><span class="row-t">단체 · 워크숍 견적서(PDF)</span><span class="row-s">부가세 포함 · MEMBERSTOUR 견적서로 출력</span></span>' +

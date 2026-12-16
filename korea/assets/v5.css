@@ -295,3 +295,11 @@ html[dir="rtl"] .inv-sum div{text-align:right}
 html[dir="rtl"] .cur-now{margin-left:0;margin-right:5px}
 html[dir="rtl"] .fx-line{direction:ltr}
 html[dir="rtl"] .fx-line input{text-align:right}
+
+/* ---------- Devanagari, Greek and Hebrew type ---------- */
+html[lang="hi"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari","Mangal",var(--font)}
+html[lang="el"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Helvetica Neue",var(--font)}
+html[lang="he"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Hebrew","Arial Hebrew","David","Narkisim",Tahoma,var(--font)}
+/* Hebrew is RTL like Arabic, but keeps its own type and its own numerals */
+html[dir="rtl"][lang="he"] body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Hebrew","Arial Hebrew","David","Narkisim",Tahoma,var(--font)}
+html[dir="rtl"][lang="he"] .row-end,html[dir="rtl"][lang="he"] .bk-amt,html[dir="rtl"][lang="he"] .kv b{unicode-bidi:isolate}

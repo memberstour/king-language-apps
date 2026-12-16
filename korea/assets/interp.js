@@ -4,17 +4,17 @@
   const K = window.KP;
   const t = K.t, L = K.L, esc = K.esc, ic = K.ic, state = K.state;
   const LANGS = K.LANGS;
-  const BCP = { en: "en-US", ko: "ko-KR", ja: "ja-JP", zh: "zh-CN", es: "es-ES", fr: "fr-FR", ar: "ar-SA", ru: "ru-RU", vi: "vi-VN", th: "th-TH", id: "id-ID" };
+  const BCP = { en: "en-US", ko: "ko-KR", ja: "ja-JP", zh: "zh-CN", es: "es-ES", fr: "fr-FR", ar: "ar-SA", ru: "ru-RU", vi: "vi-VN", th: "th-TH", id: "id-ID", hi: "hi-IN", el: "el-GR", he: "he-IL" };
   const PHRASES = ["interp_ask_taxi", "interp_ask_food", "interp_ask_med", "interp_ask_tax"];
   const CAT_KEYS = ["interp_cat_taxi", "interp_cat_food", "interp_cat_med", "interp_cat_tax"];
   const CAT_IC = ["car", "eat", "plus", "receipt"];
   const ROLES = [["guide", "interp_role_guide", "guide"], ["driver", "interp_role_driver", "car"], ["med", "interp_role_med", "plus"]];
   const REPLIES = { guide: "interp_rep_guide", driver: "interp_rep_driver", med: "interp_rep_med" };
   const HINTS = [
-    ["taxi", "cab", "driver", "address", "take me", "chauffeur", "conductor", "택시", "기사", "タクシー", "運転手", "出租车", "司机", "taksi", "sopir", "такси", "водител", "تاكسي", "سائق", "tài xế", "คนขับ"],
-    ["halal", "pork", "vegan", "할랄", "돼지", "하ラル", "ハラル", "豚肉", "清真", "猪肉", "حلال", "халяль", "халал", "thịt lợn", "หมู", "babí", "babi"],
-    ["fever", "doctor", "hospital", "clinic", "sick", "열", "아파", "병원", "医者", "病院", "发烧", "医院", "fiebre", "médico", "fièvre", "حمى", "طبيب", "жар", "врач", "sốt", "bác sĩ", "ไข้", "หมอ", "demam", "dokter"],
-    ["tax", "refund", "택스", "환급", "면세", "免税", "退税", "iva", "détaxe", "ضريبة", "ндс", "thuế", "ภาษี", "pajak"]
+    ["taxi", "cab", "driver", "address", "take me", "chauffeur", "conductor", "택시", "기사", "タクシー", "運転手", "出租车", "司机", "taksi", "sopir", "такси", "водител", "تاكسي", "سائق", "tài xế", "คนขับ", "टैक्सी", "ταξί", "מונית"],
+    ["halal", "pork", "vegan", "할랄", "돼지", "하ラル", "ハラル", "豚肉", "清真", "猪肉", "حلال", "халяль", "халал", "thịt lợn", "หมู", "babí", "babi", "हलाल", "सूअर", "χαλάλ", "χοιριν", "חלאל", "חזיר"],
+    ["fever", "doctor", "hospital", "clinic", "sick", "열", "아파", "병원", "医者", "病院", "发烧", "医院", "fiebre", "médico", "fièvre", "حمى", "طبيب", "жар", "врач", "sốt", "bác sĩ", "ไข้", "หมอ", "demam", "dokter", "डॉक्टर", "अस्पताल", "फार्मेसी", "बुखार", "γιατρ", "νοσοκομ", "φαρμακ", "πυρετ", "רופא", "מרקחת", "חום"],
+    ["tax", "refund", "택스", "환급", "면세", "免税", "退税", "iva", "détaxe", "ضريبة", "ндс", "thuế", "ภาษี", "pajak", "टैक्स", "रिफंड", "φορο", "επιστροφ", "מס", "החזר"]
   ];
 
   function I() {
@@ -143,7 +143,7 @@
     const back = fromKo ? r.you : r.ko;
     return '<div class="card interp-result">' +
       '<div class="ir-src"><span class="ir-k">' + esc(t("interp_heard")) + '</span><p dir="auto">' + esc(heard) + "</p></div>" +
-      '<div class="ir-ko"><span class="ir-k">' + esc(fromKo ? t("interp_result_you") : t("interp_result_ko")) + '</span><p dir="' + (fromKo ? "auto" : "ltr") + '">' + esc(back) + "</p></div>" +
+      '<div class="ir-ko"><span class="ir-k">' + esc(fromKo ? t("interp_result_you") : t("interp_result_ko")) + '</span><p dir="auto">' + esc(back) + "</p></div>" +
       (r.matched ? "" : '<p class="tiny ir-note">' + esc(t("interp_note")) + "</p>") +
       '<div class="ir-acts">' +
         '<button class="btn btn-sm btn-ghost" type="button" data-act="interpSay" data-k="ko" data-i="' + (r.idx >= 0 ? r.idx : 0) + '">' + ic("speaker", 13) + esc(t("interp_play_ko")) + "</button>" +
@@ -228,8 +228,8 @@
       const i = Number(el.dataset.i) || 0;
       const key = PHRASES[i];
       if (!key) return;
-      K.openSheet(t("interp_show"), '<div class="show-card" dir="ltr"><div class="show-cat">' + esc(t(CAT_KEYS[i])) + "</div>" +
-        '<p class="show-ko">' + esc(koOf(key)) + "</p>" +
+      K.openSheet(t("interp_show"), '<div class="show-card"><div class="show-cat">' + esc(t(CAT_KEYS[i])) + "</div>" +
+        '<p class="show-ko" dir="ltr">' + esc(koOf(key)) + "</p>" +
         '<p class="show-you" dir="auto">' + esc(L(window.STR[key])) + "</p>" +
         '<button class="btn btn-primary btn-block" type="button" data-act="interpSay" data-k="ko" data-i="' + i + '">' + ic("speaker", 15) + esc(t("interp_play_ko")) + "</button></div>");
     },

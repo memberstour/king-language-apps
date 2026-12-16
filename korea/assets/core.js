@@ -110,9 +110,9 @@
     return c.symbol + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
   }
   function autoCurrency() {
-    return ["USD", "USD", "JPY", "CNY", "EUR", "EUR", "AED", "USD", "USD", "USD", "USD"][LI] || "USD";
+    return ["USD", "USD", "JPY", "CNY", "EUR", "EUR", "AED", "USD", "USD", "USD", "USD", "INR", "EUR", "USD"][LI] || "USD";
   }
-  function isRTL() { return LANGS[LI] === "ar"; }
+  function isRTL() { return LANGS[LI] === "ar" || LANGS[LI] === "he"; }
   function applyDir() {
     const html = document.documentElement;
     html.lang = LANGS[LI];

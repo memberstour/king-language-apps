@@ -181,7 +181,7 @@
           '<span class="row-body"><b>' + esc(h.label) + '</b><span>' + esc(h.number) + " · " + esc(h.sub) + "</span></span></a>";
       }).join("") +
       '<button class="sos-row" type="button" data-mact="interp"><span class="si">' + ic("globe", 16) + "</span>" +
-      '<span class="row-body"><b>AI 통역기 열기</b><span>한국어 ↔ 일본어·영어·중국어·베트남어·태국어·스페인어·프랑스어</span></span></button>' +
+      '<span class="row-body"><b>AI 통역기 열기</b><span>한국어 ↔ 영어·일본어·중국어·베트남어·태국어·스페인어·프랑스어·러시아어·힌디어·그리스어·히브리어</span></span></button>' +
       '<button class="sos-row" type="button" data-mact="ob2b"><span class="si">' + ic("doc", 16) + "</span>" +
       '<span class="row-body"><b>단체 · 출장 견적서(PDF)</b><span>항공·호텔·통역·차량 부가세 포함 견적</span></span></button>' +
       "</div>" +
@@ -208,21 +208,26 @@
     { code: "vi", name: "베트남어", bcp: "vi-VN" },
     { code: "th", name: "태국어", bcp: "th-TH" },
     { code: "es", name: "스페인어", bcp: "es-ES" },
-    { code: "fr", name: "프랑스어", bcp: "fr-FR" }
+    { code: "fr", name: "프랑스어", bcp: "fr-FR" },
+    { code: "ru", name: "러시아어", bcp: "ru-RU" },
+    { code: "hi", name: "힌디어", bcp: "hi-IN" },
+    { code: "el", name: "그리스어", bcp: "el-GR" },
+    { code: "he", name: "히브리어", bcp: "he-IL", rtl: true }
   ];
+  function ipDir(l) { return l && l.rtl ? "rtl" : "ltr"; }
   const IP_PHRASES = [
-    { cat: "이동", ko: "공항까지 얼마예요?", tr: { ja: "空港までいくらですか？", en: "How much is it to the airport?", zh: "到机场多少钱？", vi: "Đến sân bay bao nhiêu tiền?", th: "ไปสนามบินเท่าไหร่", es: "¿Cuánto cuesta ir al aeropuerto?", fr: "Combien coûte le trajet jusqu'à l'aéroport ?" } },
-    { cat: "이동", ko: "여기서 내려 주세요.", tr: { ja: "ここで降ろしてください。", en: "Please let me off here.", zh: "请在这里停车。", vi: "Cho tôi xuống ở đây.", th: "จอดตรงนี้ครับ", es: "Déjeme aquí, por favor.", fr: "Arrêtez-vous ici, s'il vous plaît." } },
-    { cat: "식당", ko: "돼지고기 빼고 주세요.", tr: { ja: "豚肉を抜いてください。", en: "No pork, please.", zh: "请不要放猪肉。", vi: "Xin đừng cho thịt lợn.", th: "ไม่ใส่หมูครับ", es: "Sin cerdo, por favor.", fr: "Sans porc, s'il vous plaît." } },
-    { cat: "식당", ko: "이거 얼마예요?", tr: { ja: "これはいくらですか？", en: "How much is this?", zh: "这个多少钱？", vi: "Cái này bao nhiêu tiền?", th: "อันนี้เท่าไหร่", es: "¿Cuánto cuesta esto?", fr: "Combien ça coûte ?" } },
-    { cat: "식당", ko: "예약한 사람은 김민수입니다.", tr: { ja: "予約したキム・ミンスです。", en: "The reservation is under Kim Minsu.", zh: "预约的名字是金敏秀。", vi: "Tôi đặt bàn tên Kim Minsu.", th: "จองในชื่อคิมมินซู", es: "La reserva está a nombre de Kim Minsu.", fr: "La réservation est au nom de Kim Minsu." } },
-    { cat: "의료", ko: "병원에 가야 해요. 도와주세요.", tr: { ja: "病院に行きたいです。助けてください。", en: "I need to see a doctor. Please help.", zh: "我要去医院，请帮帮我。", vi: "Tôi cần đến bệnh viện. Xin hãy giúp.", th: "ฉันต้องไปโรงพยาบาล ช่วยด้วย", es: "Necesito ir al hospital. Ayúdeme, por favor.", fr: "Je dois aller à l'hôpital. Aidez-moi, s'il vous plaît." } },
-    { cat: "의료", ko: "약국이 어디예요?", tr: { ja: "薬局はどこですか？", en: "Where is a pharmacy?", zh: "药房在哪里？", vi: "Nhà thuốc ở đâu?", th: "ร้านขายยาอยู่ที่ไหน", es: "¿Dónde hay una farmacia?", fr: "Où est la pharmacie ?" } },
-    { cat: "긴급", ko: "도와주세요! 경찰을 불러 주세요.", tr: { ja: "助けてください！警察を呼んでください。", en: "Help! Please call the police.", zh: "请帮帮我！请报警。", vi: "Cứu tôi với! Gọi cảnh sát giúp.", th: "ช่วยด้วย! โทรเรียกตำรวจ", es: "¡Ayuda! Llame a la policía.", fr: "À l'aide ! Appelez la police." } },
-    { cat: "긴급", ko: "여권을 잃어버렸어요.", tr: { ja: "パスポートをなくしました。", en: "I lost my passport.", zh: "我的护照丢了。", vi: "Tôi bị mất hộ chiếu.", th: "พาสปอร์ตหาย", es: "He perdido mi pasaporte.", fr: "J'ai perdu mon passeport." } },
-    { cat: "쇼핑", ko: "카드로 결제할 수 있어요?", tr: { ja: "カードで払えますか？", en: "Can I pay by card?", zh: "可以刷卡吗？", vi: "Có thể trả bằng thẻ không?", th: "จ่ายบัตรได้ไหม", es: "¿Puedo pagar con tarjeta?", fr: "Puis-je payer par carte ?" } },
-    { cat: "관광", ko: "사진 찍어 주실 수 있어요?", tr: { ja: "写真を撮ってもらえますか？", en: "Could you take a photo?", zh: "能帮我拍张照吗？", vi: "Chụp ảnh giúp tôi được không?", th: "ถ่ายรูปให้หน่อยได้ไหม", es: "¿Nos puede hacer una foto?", fr: "Pourriez-vous nous prendre en photo ?" } },
-    { cat: "관광", ko: "화장실이 어디예요?", tr: { ja: "トイレはどこですか？", en: "Where is the restroom?", zh: "洗手间在哪里？", vi: "Nhà vệ sinh ở đâu?", th: "ห้องน้ำอยู่ที่ไหน", es: "¿Dónde está el baño?", fr: "Où sont les toilettes ?" } }
+    { cat: "이동", ko: "공항까지 얼마예요?", tr: { ja: "空港までいくらですか？", en: "How much is it to the airport?", zh: "到机场多少钱？", vi: "Đến sân bay bao nhiêu tiền?", th: "ไปสนามบินเท่าไหร่", es: "¿Cuánto cuesta ir al aeropuerto?", fr: "Combien coûte le trajet jusqu'à l'aéroport ?" , ru: "Сколько стоит доехать до аэропорта?", hi: "हवाई अड्डे तक कितना लगेगा?", el: "Πόσο κάνει μέχρι το αεροδρόμιο;", he: "כמה עולה עד לשדה התעופה?"} },
+    { cat: "이동", ko: "여기서 내려 주세요.", tr: { ja: "ここで降ろしてください。", en: "Please let me off here.", zh: "请在这里停车。", vi: "Cho tôi xuống ở đây.", th: "จอดตรงนี้ครับ", es: "Déjeme aquí, por favor.", fr: "Arrêtez-vous ici, s'il vous plaît." , ru: "Остановите здесь, пожалуйста.", hi: "कृपया मुझे यहाँ उतार दीजिए।", el: "Σταματήστε εδώ, παρακαλώ.", he: "בבקשה תוריד אותי כאן."} },
+    { cat: "식당", ko: "돼지고기 빼고 주세요.", tr: { ja: "豚肉を抜いてください。", en: "No pork, please.", zh: "请不要放猪肉。", vi: "Xin đừng cho thịt lợn.", th: "ไม่ใส่หมูครับ", es: "Sin cerdo, por favor.", fr: "Sans porc, s'il vous plaît." , ru: "Без свинины, пожалуйста.", hi: "कृपया सूअर का मांस नहीं।", el: "Χωρίς χοιρινό, παρακαλώ.", he: "בלי חזיר, בבקשה."} },
+    { cat: "식당", ko: "이거 얼마예요?", tr: { ja: "これはいくらですか？", en: "How much is this?", zh: "这个多少钱？", vi: "Cái này bao nhiêu tiền?", th: "อันนี้เท่าไหร่", es: "¿Cuánto cuesta esto?", fr: "Combien ça coûte ?" , ru: "Сколько это стоит?", hi: "यह कितने का है?", el: "Πόσο κάνει αυτό;", he: "כמה זה עולה?"} },
+    { cat: "식당", ko: "예약한 사람은 김민수입니다.", tr: { ja: "予約したキム・ミンスです。", en: "The reservation is under Kim Minsu.", zh: "预约的名字是金敏秀。", vi: "Tôi đặt bàn tên Kim Minsu.", th: "จองในชื่อคิมมินซู", es: "La reserva está a nombre de Kim Minsu.", fr: "La réservation est au nom de Kim Minsu." , ru: "Бронь на имя Ким Минсу.", hi: "बुकिंग किम मिनसु के नाम पर है।", el: "Η κράτηση είναι στο όνομα Kim Minsu.", he: "ההזמנה על השם קים מינסו."} },
+    { cat: "의료", ko: "병원에 가야 해요. 도와주세요.", tr: { ja: "病院に行きたいです。助けてください。", en: "I need to see a doctor. Please help.", zh: "我要去医院，请帮帮我。", vi: "Tôi cần đến bệnh viện. Xin hãy giúp.", th: "ฉันต้องไปโรงพยาบาล ช่วยด้วย", es: "Necesito ir al hospital. Ayúdeme, por favor.", fr: "Je dois aller à l'hôpital. Aidez-moi, s'il vous plaît." , ru: "Мне нужно к врачу. Помогите, пожалуйста.", hi: "मुझे अस्पताल जाना है। कृपया मदद कीजिए।", el: "Πρέπει να πάω σε γιατρό. Βοηθήστε με, παρακαλώ.", he: "אני צריך לראות רופא. בבקשה תעזרו לי."} },
+    { cat: "의료", ko: "약국이 어디예요?", tr: { ja: "薬局はどこですか？", en: "Where is a pharmacy?", zh: "药房在哪里？", vi: "Nhà thuốc ở đâu?", th: "ร้านขายยาอยู่ที่ไหน", es: "¿Dónde hay una farmacia?", fr: "Où est la pharmacie ?" , ru: "Где аптека?", hi: "फार्मेसी कहाँ है?", el: "Πού είναι το φαρμακείο;", he: "איפה בית מרקחת?"} },
+    { cat: "긴급", ko: "도와주세요! 경찰을 불러 주세요.", tr: { ja: "助けてください！警察を呼んでください。", en: "Help! Please call the police.", zh: "请帮帮我！请报警。", vi: "Cứu tôi với! Gọi cảnh sát giúp.", th: "ช่วยด้วย! โทรเรียกตำรวจ", es: "¡Ayuda! Llame a la policía.", fr: "À l'aide ! Appelez la police." , ru: "Помогите! Вызовите полицию, пожалуйста.", hi: "मदद कीजिए! कृपया पुलिस को बुलाइए।", el: "Βοήθεια! Καλέστε την αστυνομία, παρακαλώ.", he: "עזרה! בבקשה תתקשרו למשטרה."} },
+    { cat: "긴급", ko: "여권을 잃어버렸어요.", tr: { ja: "パスポートをなくしました。", en: "I lost my passport.", zh: "我的护照丢了。", vi: "Tôi bị mất hộ chiếu.", th: "พาสปอร์ตหาย", es: "He perdido mi pasaporte.", fr: "J'ai perdu mon passeport." , ru: "Я потерял паспорт.", hi: "मेरा पासपोर्ट खो गया है।", el: "Έχασα το διαβατήριό μου.", he: "איבדתי את הדרכון שלי."} },
+    { cat: "쇼핑", ko: "카드로 결제할 수 있어요?", tr: { ja: "カードで払えますか？", en: "Can I pay by card?", zh: "可以刷卡吗？", vi: "Có thể trả bằng thẻ không?", th: "จ่ายบัตรได้ไหม", es: "¿Puedo pagar con tarjeta?", fr: "Puis-je payer par carte ?" , ru: "Можно оплатить картой?", hi: "क्या मैं कार्ड से भुगतान कर सकता हूँ?", el: "Μπορώ να πληρώσω με κάρτα;", he: "אפשר לשלם בכרטיס?"} },
+    { cat: "관광", ko: "사진 찍어 주실 수 있어요?", tr: { ja: "写真を撮ってもらえますか？", en: "Could you take a photo?", zh: "能帮我拍张照吗？", vi: "Chụp ảnh giúp tôi được không?", th: "ถ่ายรูปให้หน่อยได้ไหม", es: "¿Nos puede hacer una foto?", fr: "Pourriez-vous nous prendre en photo ?" , ru: "Не могли бы вы нас сфотографировать?", hi: "क्या आप हमारी एक फोटो ले सकते हैं?", el: "Θα μπορούσατε να μας βγάλετε μια φωτογραφία;", he: "אפשר שתצלם אותנו, בבקשה?"} },
+    { cat: "관광", ko: "화장실이 어디예요?", tr: { ja: "トイレはどこですか？", en: "Where is the restroom?", zh: "洗手间在哪里？", vi: "Nhà vệ sinh ở đâu?", th: "ห้องน้ำอยู่ที่ไหน", es: "¿Dónde está el baño?", fr: "Où sont les toilettes ?" , ru: "Где туалет?", hi: "शौचालय कहाँ है?", el: "Πού είναι η τουαλέτα;", he: "איפה השירותים?"} }
   ];
   function ipState() {
     /* the current mode's own box, so domestic and outbound keep separate languages */
@@ -250,7 +255,7 @@
     const L = langOf(s);
     const cur = IP_PHRASES[s.idx] || IP_PHRASES[0];
     return '<div class="view">' +
-      '<div class="page-head"><h1>AI 통역</h1><p>한국어 ↔ 7개 언어 양방향</p></div>' +
+      '<div class="page-head"><h1>AI 통역</h1><p>한국어 ↔ 11개 언어 양방향</p></div>' +
       '<div class="ip-bar">' + IP_LANGS.map(function (l) {
         return '<button class="ip-lang' + (l.code === L.code ? " on" : "") + '" type="button" data-mact="iplang" data-v="' + l.code + '">' + esc(l.name) + "</button>";
       }).join("") + "</div>" +
@@ -260,7 +265,7 @@
       '<button class="btn btn-sm btn-ghost" type="button" data-mact="ipsay" data-k="ko">' + ic("speaker", 13) + "한국어로 듣기</button>" +
       '<div class="divider"></div>' +
       '<div class="tiny h">' + esc(L.name) + "</div>" +
-      '<div style="font-size:16px;font-weight:800;color:#0E2A63;line-height:1.45;margin:3px 0 8px">' + esc(cur.tr[L.code] || "") + "</div>" +
+      '<div dir="' + ipDir(L) + '" style="font-size:16px;font-weight:800;color:#0E2A63;line-height:1.45;margin:3px 0 8px">' + esc(cur.tr[L.code] || "") + "</div>" +
       '<div class="two"><button class="btn btn-sm btn-primary" type="button" data-mact="ipsay" data-k="local">' + ic("speaker", 13) + esc(L.name) + "로 듣기</button>" +
       '<button class="btn btn-sm btn-ghost" type="button" data-mact="ipshow">' + esc("크게 보기") + "</button></div>" +
       "</div>" +
@@ -269,20 +274,20 @@
         return '<button class="row" type="button" data-mact="ipphr" data-i="' + i + '" style="padding:9px 10px;' + (i === s.idx ? "border-color:#0B1B3B;background:#F7F9FD" : "") + '">' +
           '<span class="row-ic" style="width:28px;height:28px">' + ic("globe", 14) + "</span>" +
           '<span class="row-body"><span class="row-t" style="font-size:12px">' + esc(p.ko) + '</span>' +
-          '<span class="row-s">' + esc(p.tr[L.code] || "") + "</span></span>" +
+          '<span class="row-s" dir="' + ipDir(L) + '">' + esc(p.tr[L.code] || "") + "</span></span>" +
           '<span class="row-end"><span class="m-badge">' + esc(p.cat) + "</span></span></button>";
       }).join("") + "</div></div>" +
-      '<p class="tiny" style="text-align:center;padding:6px 0">프로토타입 · 12개 기본 회화를 7개 언어로 제공합니다. 음성은 기기 TTS를 사용합니다.</p>' +
+      '<p class="tiny" style="text-align:center;padding:6px 0">프로토타입 · 12개 기본 회화를 11개 언어로 제공합니다. 음성은 기기 TTS를 사용합니다.</p>' +
       "</div>";
   }
   function ipShowOf(s) {
     const L = langOf(s);
     const cur = IP_PHRASES[s.idx] || IP_PHRASES[0];
     MI.sheet("통역 · 크게 보기", function () {
-      return '<div class="show-card" dir="ltr" style="text-align:center;padding:8px 4px">' +
+      return '<div class="show-card" dir="' + ipDir(L) + '" style="text-align:center;padding:8px 4px">' +
         '<div class="show-cat">' + esc(L.name) + "</div>" +
-        '<p class="show-ko" style="font-size:20px">' + esc(cur.tr[L.code] || "") + "</p>" +
-        '<p class="show-you" style="font-size:14px;color:#6B7590">' + esc(cur.ko) + "</p>" +
+        '<p class="show-ko" dir="auto" style="font-size:20px">' + esc(cur.tr[L.code] || "") + "</p>" +
+        '<p class="show-you" dir="auto" style="font-size:14px;color:#6B7590">' + esc(cur.ko) + "</p>" +
         '<button class="btn btn-primary btn-block" type="button" data-mact="ipsay" data-k="local" style="margin-top:10px">' + ic("speaker", 15) + "다시 듣기</button></div>";
     });
   }
@@ -659,7 +664,7 @@
   window.MODE_VIEWS.outbound = {
     home: home, tours: tours, hub: hub, bookings: bookings, sos: sos, interp: interp
   };
-  /* the same two-way interpreter serves the domestic mode (Korean ↔ 7 languages) */
+  /* the same two-way interpreter serves the domestic mode (Korean ↔ 11 languages) */
   window.MI_INTERP = {
     langs: IP_LANGS, phrases: IP_PHRASES, state: ipState, body: interpBody, show: ipShowOf
   };

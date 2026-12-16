@@ -1,3 +1,15 @@
+# Korea Pass v8 — 14 UI languages · 11-language AI interpreter
+
+Three more languages on top of v7: **हिन्दी (hi)**, **Ελληνικά (el)** and **עברית (he)**.
+
+| Where | What changed |
+| --- | --- |
+| Inbound UI language | 14 languages — English · 한국어 · 日本語 · 中文 · Español · Français · العربية · Русский · Tiếng Việt · ไทย · Bahasa Indonesia · **हिन्दी** · **Ελληνικά** · **עברית**. Every one of the 992 string rows carries all 14 columns, so nothing falls back to English (`window.KP_LANG_GAPS` reports 0). Language sheet, header pill (`HI` / `EL` / `HE`) and the signup preferred-language selects pick them up automatically, and the browser language is still auto-detected. |
+| Hebrew RTL | `he` switches the whole app to `dir="rtl"` exactly like `ar` (text, cards, tab bar, FABs mirror; Korean and numeric lines stay LTR) and gets its own Hebrew font stack. |
+| AI interpreter (inbound) | The survival phrases, the guide/chauffeur/coordinator replies and the big show-to-them card work in all 14 languages, with TTS voice codes `hi-IN` · `el-GR` · `he-IL`. |
+| AI 통역 (국내 · 해외 모드) | Korean ↔ **11 languages** — Japanese · English · Chinese · Vietnamese · Thai · Spanish · French · **Russian** · **Hindi** · **Greek** · **Hebrew** — 12 situation phrases each, TTS per language, big-text sheet (Hebrew renders RTL inside it). |
+| Currency | New languages get a sensible default: ₹ INR for Hindi, € EUR for Greek, USD for Hebrew. |
+
 # Korea Pass v6 — inbound · domestic · outbound on one platform
 
 **Three travel modes, one app:** `🌏 방한 인바운드` (v5, unchanged) · `🇰🇷 국내 여행` (Korean travellers in Korea) · `✈️ 해외 아웃바운드` (Koreans going abroad).
@@ -25,7 +37,7 @@ Switch from the bar under the header, or open a mode directly:
 | 필수 허브 | 국제선 항공 16개 노선 (도쿄 39만원~), 해외 호텔 10곳, eSIM·유심 5종 (QR 즉시 발급), 공항 픽업 5곳, 해외 렌터카 + **국제운전면허 안내**, 여행자보험 4종, 실시간 환율·환전 (JPY·USD·EUR·VND·THB·TWD·SGD·HKD), 국가별 출입국·비자 체크리스트 (Visit Japan Web·ESTA·ETIAS·TDAC·eVisitor·SG Arrival Card) |
 | 해외 상품 19개 | 도쿄·오사카·교토·후쿠오카·홋카이도·다낭·방콕·발리(허니문)·싱가포르·서유럽·스페인·스위스·하와이·미서부·타이베이·홍콩·시드니·괌·방콕골프·도쿄 출장 — **일자별 일정에 항공편·호텔·식당·관광지명 포함** |
 | 해외 AI 일정 설계 | 도시·스타일·기간·인원·예산 → 일자별 일정 + 예상 비용 |
-| 양방향 AI 통역 | 한국어 ↔ 일본어·영어·중국어·베트남어·태국어·스페인어·프랑스어, 상황별 회화 12개, 기기 TTS 재생, 크게 보기 카드 |
+| 양방향 AI 통역 | 한국어 ↔ 일본어·영어·중국어·베트남어·태국어·스페인어·프랑스어·러시아어·힌디어·그리스어·히브리어 (11개 언어), 상황별 회화 12개, 기기 TTS 재생, 크게 보기 카드 |
 | 내 예약 | e-티켓·호텔 바우처·eSIM QR·보험증권·픽업·렌터카 |
 | 해외 단체·출장 견적 | 도시·인원·숙박·클래스(이코노미/비즈니스) → 항공·호텔·픽업·통역·보험 라인 견적서 A4 |
 | 긴급 SOS | 영사콜센터 +82-2-3210-0404 원터치, 국가별 경찰·소방·구급 번호, 보험 청구 절차 |
@@ -70,14 +82,14 @@ appears inside a 412 px device frame.
 
 ## Languages
 
-Eleven UI languages — English, 한국어, 日本語, 中文, Español, Français, العربية, Русский, Tiếng Việt, ไทย, Bahasa Indonesia — switch from the header pill.
+Fourteen UI languages — English, 한국어, 日本語, 中文, Español, Français, العربية, Русский, Tiếng Việt, ไทย, Bahasa Indonesia, हिन्दी, Ελληνικά, עברית — switch from the header pill and the language sheet.
 The UI language is auto-detected from the browser on first visit and remembered after that.
-Arabic switches the whole app to `dir="rtl"` (text, cards, tab bar and FABs mirror; Korean and numeric lines stay LTR).
-Currency auto-detects to a sensible default per language (AED for Arabic).
-Every string is translated in all eleven languages and no row is allowed to fall back or leak a key:
-`i18n.js` holds the original rows (en·ko·ja·zh·es·fr), `i18n-extra.js` fills columns 6–10 (ar·ru·vi·th·id) for
-those same rows at load time, `i18n-trip.js` / `i18n-tours.js` hold the Trip & Stay, tours and bookings strings,
-and `i18n-v5.js` / `i18n-v5b.js` / `i18n-v5c.js` hold the v5 interpreter, invoice, payment and admin strings in all eleven columns.
+Arabic and Hebrew switch the whole app to `dir="rtl"` (text, cards, tab bar and FABs mirror; Korean and numeric lines stay LTR).
+Currency auto-detects to a sensible default per language (AED for Arabic, INR for Hindi, EUR for Greek).
+Every string is translated in all fourteen languages and no row is allowed to fall back or leak a key:
+`i18n.js` holds the original rows (en·ko·ja·zh·es·fr), `i18n-extra.js` fills columns 6–10 (ar·ru·vi·th·id) and
+`i18n-v8.js` columns 11–13 (hi·el·he) for those same rows at load time, `i18n-trip.js` / `i18n-tours.js` hold the Trip & Stay, tours and bookings strings,
+and `i18n-v5.js` / `i18n-v5b.js` / `i18n-v5c.js` hold the v5 interpreter, invoice, payment and admin strings in all fourteen columns.
 Sample content (tour titles, itineraries, restaurant names) is authored in six languages and falls back to English outside them.
 
 ## Layout
@@ -90,7 +102,7 @@ clipped in any language. Help/SOS sits in the header instead of the tab bar.
 ## Files
 
 - `index.html` — app shell (top bar, tab bar, sheets, AI panel)
-- `assets/i18n.js`, `assets/i18n-extra.js`, `assets/i18n-trip.js`, `assets/i18n-tours.js`, `assets/i18n-v5*.js` — string tables, eleven languages in aligned arrays
+- `assets/i18n.js`, `assets/i18n-extra.js`, `assets/i18n-v8.js`, `assets/i18n-trip.js`, `assets/i18n-tours.js`, `assets/i18n-v5*.js`, `assets/i18n-v7.js` — string tables, fourteen languages in aligned arrays
 - `assets/data.js`, `assets/data-trip.js`, `assets/data-tours.js` — sample content (places, restaurants, bookings, routes, flights, stays, cars, rail, guides, visa, lens samples)
 - `assets/core.js` — state, storage, icons, illustrations, router
 - `assets/views.js`, `assets/views2.js`, `assets/views-trip.js`, `assets/views-tours.js`, `assets/views-bookings.js` — the screens
