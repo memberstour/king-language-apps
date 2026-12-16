@@ -236,3 +236,7 @@
 /* phone links inside SOS keep the card look */
 a.sos-row,a.sos-big{text-decoration:none;color:inherit}
 a.sos-row:active,a.sos-big:active{opacity:.92}
+
+/* RTL: keep mixed date/price lines inside the hero card */
+html[dir="rtl"] .hero-sub,html[dir="rtl"] .hero-route,html[dir="rtl"] .m-hero-s{unicode-bidi:plaintext}
+html[dir="rtl"] .hero-stat b,html[dir="rtl"] .hero-stat span{unicode-bidi:plaintext}
