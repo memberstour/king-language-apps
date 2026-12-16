@@ -8,7 +8,7 @@ Three more languages on top of v7: **हिन्दी (hi)**, **Ελληνικ
 | Hebrew RTL | `he` switches the whole app to `dir="rtl"` exactly like `ar` (text, cards, tab bar, FABs mirror; Korean and numeric lines stay LTR) and gets its own Hebrew font stack. |
 | AI interpreter (inbound) | The survival phrases, the guide/chauffeur/coordinator replies and the big show-to-them card work in all 14 languages, with TTS voice codes `hi-IN` · `el-GR` · `he-IL`. |
 | AI 통역 (국내 · 해외 모드) | Korean ↔ **11 languages** — Japanese · English · Chinese · Vietnamese · Thai · Spanish · French · **Russian** · **Hindi** · **Greek** · **Hebrew** — 12 situation phrases each, TTS per language, big-text sheet (Hebrew renders RTL inside it). |
-| Currency | New languages get a sensible default: ₹ INR for Hindi, € EUR for Greek, USD for Hebrew. |
+| Currency | The same first-load default as before: ₹ INR when the browser is Hindi, € EUR for Greek, USD for Hebrew (Arabic already picks AED). |
 
 # Korea Pass v6 — inbound · domestic · outbound on one platform
 
@@ -85,7 +85,7 @@ appears inside a 412 px device frame.
 Fourteen UI languages — English, 한국어, 日本語, 中文, Español, Français, العربية, Русский, Tiếng Việt, ไทย, Bahasa Indonesia, हिन्दी, Ελληνικά, עברית — switch from the header pill and the language sheet.
 The UI language is auto-detected from the browser on first visit and remembered after that.
 Arabic and Hebrew switch the whole app to `dir="rtl"` (text, cards, tab bar and FABs mirror; Korean and numeric lines stay LTR).
-Currency auto-detects to a sensible default per language (AED for Arabic, INR for Hindi, EUR for Greek).
+Currency auto-detects to a sensible default per language on first load (AED for Arabic, INR for Hindi, EUR for Greek).
 Every string is translated in all fourteen languages and no row is allowed to fall back or leak a key:
 `i18n.js` holds the original rows (en·ko·ja·zh·es·fr), `i18n-extra.js` fills columns 6–10 (ar·ru·vi·th·id) and
 `i18n-v8.js` columns 11–13 (hi·el·he) for those same rows at load time, `i18n-trip.js` / `i18n-tours.js` hold the Trip & Stay, tours and bookings strings,
