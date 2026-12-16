@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/trip.css">
 <link rel="stylesheet" href="assets/v5.css">
 <link rel="stylesheet" href="assets/modes.css">
+<link rel="stylesheet" href="assets/auth.css">
 </head>
 <body>
   <div class="stage">
@@ -35,6 +36,10 @@
               <path d="M12 3.4 19 6v6c0 4.2-3 7-7 8.6C8 19 5 16.2 5 12V6z"/><path d="M9 12.2 11.2 14.4 15.2 10"/>
             </svg>
             <span id="adminLabel">Admin</span>
+          </button>
+          <button class="auth-btn" id="authBtn" type="button" data-mact="authOpen" aria-haspopup="dialog" aria-label="Log in / Sign up">
+            <span class="auth-ic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.5 7.2-5.5s6.3 1.9 7.2 5.5"/></svg></span>
+            <span class="auth-label">Log in</span>
           </button>
           <button class="help-btn" id="helpBtn" type="button" data-act="goHelp" aria-label="Help & SOS">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
@@ -125,6 +130,7 @@
   <script src="assets/i18n-v5.js"></script>
   <script src="assets/i18n-v5b.js"></script>
   <script src="assets/i18n-v5c.js"></script>
+  <script src="assets/i18n-v7.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/data-trip.js"></script>
   <script src="assets/data-tours.js"></script>
@@ -147,5 +153,6 @@
   <script src="assets/views-domestic.js"></script>
   <script src="assets/views-outbound.js"></script>
   <script src="assets/modes.js"></script>
+  <script src="assets/auth.js"></script>
 </body>
 </html>

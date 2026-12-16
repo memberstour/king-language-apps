@@ -128,6 +128,7 @@
     else body = overview();
     return '<div class="view">' +
       '<div class="page-head"><h1>' + esc(t("bookings_title")) + "</h1><p>" + esc(t("bookings_sub")) + "</p></div>" +
+      (window.AUTH ? window.AUTH.loginBanner() : "") +
       tabs(tab) + body + "</div>";
   }
 

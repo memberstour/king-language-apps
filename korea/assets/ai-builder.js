@@ -299,12 +299,15 @@
     bBookAll: function () { bookAll(); },
     bInvoice: function () {
       if (!result || !window.INVOICE) return;
-      window.INVOICE.open({
+      const A = window.AUTH;
+      const doc = {
         kind: t("builder_quote_title"), title: t("builder_plan_title"), ref: "AI-QUOTE",
-        client: t("interp_you_tag") + " · " + t("builder_step_pax"), market: marketLabelFor(result),
+        client: A && A.isLoggedIn() ? A.clientName(t("interp_you_tag") + " · " + t("builder_step_pax")) : (t("interp_you_tag") + " · " + t("builder_step_pax")), market: marketLabelFor(result),
         lines: result.lines.map(function (l) { return { label: t(l.k, l.vars), qty: 1, unit: l.v }; }),
         total: result.total
-      });
+      };
+      if (A && A.isLoggedIn()) { doc.email = A.email(); if (A.bizNo()) doc.bizNo = A.bizNo(); }
+      window.INVOICE.open(doc);
     }
   };
 

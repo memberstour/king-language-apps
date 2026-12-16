@@ -293,8 +293,9 @@
       '<span class="row-ic teal">' + ic("doc", 17) + "</span>" +
       '<div class="row-body"><div class="row-t">MEMBERSTOUR 견적서 (부가세 포함)</div>' +
       '<div class="row-s">단체 · 워크숍 · 학단 · 기업 연수</div></div></div>' +
+      (window.AUTH ? window.AUTH.b2bRow() : "") +
       '<div class="field"><label for="b2bCompany">단체 · 회사명</label>' +
-      '<input class="input" id="b2bCompany" autocomplete="off" placeholder="예) ○○ 주식회사" value="' + esc(f.company) + '"></div>' +
+      '<input class="input" id="b2bCompany" autocomplete="off" placeholder="예) ○○ 주식회사" value="' + esc(f.company || (window.AUTH ? window.AUTH.companyName() : "")) + '"></div>' +
       "<div style=\"margin-top:10px\"><div class=\"tiny h\">지역</div>" +
       MI.chipsRow(["제주", "강원", "부산", "경주", "여수·남해", "서울"].map(function (r) { return [r, r]; }), f.region, "region", { act: "b2bfield" }) + "</div>" +
       "<div style=\"margin-top:10px\"><div class=\"tiny h\">일정</div>" +
@@ -315,9 +316,12 @@
     const unit = Math.round(per * (days / 2) / 10000) * 10000;
     const bus = Math.max(1, Math.ceil(pax / 45)) * 1200000;
     const guide = 250000 * days;
+    const A = window.AUTH;
     MI.quoteFromB2B({
       title: "단체 · 워크숍 견적서", kind: region + " · " + (days - 1) + "박" + days + "일 · " + pax + "인",
-      client: f.company || "○○ 단체", market: region + " · " + pax + "인 · " + (days - 1) + "박" + days + "일",
+      client: f.company || (A && A.isLoggedIn() ? A.clientName("○○ 단체") : "○○ 단체"), market: region + " · " + pax + "인 · " + (days - 1) + "박" + days + "일",
+      email: A && A.isLoggedIn() ? A.email() : "",
+      bizNo: A && A.isLoggedIn() ? A.bizNo() : "",
       ref: "B2B-" + region,
       lines: [
         { label: region + " 단체 패키지 (숙박·식사·입장료 포함) · 1인", qty: pax, unit: unit },

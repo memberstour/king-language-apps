@@ -84,7 +84,8 @@
       "</div>" +
       '<div class="inv-parties">' +
         '<div><span>' + esc(t("inv_from")) + "</span><b>Memberstour Co., Ltd.</b><p>Korea Pass B2B desk<br>Seoul, Korea · b2b@memberstour.com</p></div>" +
-        '<div><span>' + esc(t("inv_to")) + "</span><b>" + esc(doc.client || "Korea Pass traveller") + "</b><p>" + esc(doc.market || "") + "</p></div>" +
+        '<div><span>' + esc(t("inv_to")) + "</span><b>" + esc(doc.client || "Korea Pass traveller") + "</b><p>" + esc(doc.market || "") +
+        (doc.email || doc.bizNo ? "<br>" + esc([doc.email || "", doc.bizNo || ""].filter(Boolean).join(" · ")) : "") + "</p></div>" +
       "</div>" +
       '<table class="inv-table"><thead><tr><th>' + esc(t("inv_item")) + "</th><th>" + esc(t("inv_qty")) + "</th><th>" + esc(t("inv_unit")) + "</th><th>" + esc(t("inv_amount")) + "</th></tr></thead>" +
         "<tbody>" + rows + "</tbody></table>" +
@@ -129,6 +130,16 @@
     try { window.print(); } catch (e) { K.toast(t("inv_print")); }
   }
 
+  function withClient(doc) {
+    const A = window.AUTH;
+    if (A && A.isLoggedIn()) {
+      if (!doc.client || doc.client === "Korea Pass traveller") doc.client = A.clientName("Korea Pass traveller");
+      doc.email = A.email();
+      if (A.bizNo()) doc.bizNo = A.bizNo();
+    }
+    return doc;
+  }
+
   /* ---------- builders ---------- */
   function fromTour(id) {
     const TD = window.TOUR_DATA;
@@ -143,11 +154,11 @@
       lines.push({ label: (t(n.label) || nid) + (n.per === "pax" ? "" : ""), qty: n.per === "pax" ? pax : 1, unit: n.price });
     });
     const total = lines.reduce(function (s, l) { return s + l.unit * l.qty; }, 0);
-    open({
+    open(withClient({
       kind: x.theme === "mice" ? t("tours_th_mice") : t("pill_tours"),
       title: L(x.name), ref: "REF-" + String(x.id).toUpperCase().replace(/_/g, "-").slice(0, 10), client: "Korea Pass traveller",
       market: (window.TOURS ? t("tours_mk_" + window.TOURS.activeMarket()) : ""), lines: lines, total: total
-    });
+    }));
   }
 
   function fromPass(code) {
@@ -156,19 +167,19 @@
     const TRIP = window.TRIP || {};
     const title = TRIP.passTitle ? TRIP.passTitle(pass) : pass.code;
     const sub = TRIP.passSub ? TRIP.passSub(pass) : "";
-    open({
+    open(withClient({
       kind: t("bk_tour"), title: title, ref: pass.code, client: "Korea Pass traveller",
       market: sub, lines: [{ label: title + (sub ? " · " + sub : ""), qty: 1, unit: Number(pass.total) || 0 }],
       total: Number(pass.total) || 0
-    });
+    }));
   }
 
   function fromBuilder(res) {
     if (!res) return;
-    open({
+    open(withClient({
       kind: t("builder_quote_title"), title: t("builder_plan_title"), ref: "AI-QUOTE", client: "Korea Pass traveller",
       market: "", lines: [], total: res.total
-    });
+    }));
   }
 
   /* ---------- actions ---------- */

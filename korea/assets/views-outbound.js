@@ -534,8 +534,9 @@
       '<span class="row-ic teal">' + ic("doc", 17) + "</span>" +
       '<div class="row-body"><div class="row-t">MEMBERSTOUR 출장 · 단체 견적서</div>' +
       '<div class="row-s">항공 · 호텔 · 통역 · 차량 · 보험 (부가세 포함)</div></div></div>' +
+      (window.AUTH ? window.AUTH.b2bRow() : "") +
       '<div class="field"><label for="ob2bCompany">회사 · 단체명</label>' +
-      '<input class="input" id="ob2bCompany" autocomplete="off" placeholder="예) ○○ 주식회사" value="' + esc(f.company) + '"></div>' +
+      '<input class="input" id="ob2bCompany" autocomplete="off" placeholder="예) ○○ 주식회사" value="' + esc(f.company || (window.AUTH ? window.AUTH.companyName() : "")) + '"></div>' +
       "<div style=\"margin-top:10px\"><div class=\"tiny h\">도시</div>" +
       MI.chipsRow(["도쿄", "오사카·교토", "싱가포르", "방콕", "다낭", "서유럽"].map(function (r) { return [r, r]; }), f.city, "city", { act: "ob2bfield" }) + "</div>" +
       "<div style=\"margin-top:10px\"><div class=\"tiny h\">항공 클래스</div>" +
@@ -557,9 +558,12 @@
     const air = city === "도쿄" ? 420000 : (city === "싱가포르" ? 640000 : (city === "서유럽" ? 1150000 : 520000));
     const airP = cls === "비즈니스" ? Math.round(air * 3.1 / 10000) * 10000 : air;
     const hotel = city === "서유럽" ? 380000 : (city === "싱가포르" ? 290000 : 210000);
+    const A = window.AUTH;
     MI.quoteFromB2B({
       title: "출장 · 단체 견적서", kind: city + " · " + nights + "박 · " + pax + "인 · " + cls,
-      client: f.company || "○○ 법인", market: city + " · " + pax + "인 · " + nights + "박",
+      client: f.company || (A && A.isLoggedIn() ? A.clientName("○○ 법인") : "○○ 법인"), market: city + " · " + pax + "인 · " + nights + "박",
+      email: A && A.isLoggedIn() ? A.email() : "",
+      bizNo: A && A.isLoggedIn() ? A.bizNo() : "",
       ref: "BIZ-" + city,
       lines: [
         { label: "왕복 항공 (" + cls + ") · 1인", qty: pax, unit: airP },

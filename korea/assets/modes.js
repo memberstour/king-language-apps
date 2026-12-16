@@ -402,6 +402,7 @@
             '<span class="row-body"><span class="row-t" style="font-size:12px">' + esc(n.label) + "</span></span>" +
             '<span class="row-end">' + (n.price ? "+" + won(n.per === "pax" ? n.price * f.pax : n.price) : "무료") + "</span></button>";
         }).join("") + "</div></div>" : "") +
+      (window.AUTH ? window.AUTH.travelerCard("tour") : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + won(x.price) + " × " + f.pax + "인</span><b>" + won(x.price * f.pax) + "</b></div>" +
       (notesTotal(x, f) ? '<div class="kv" style="margin-top:6px"><span>추가 요청</span><b>' + won(notesTotal(x, f)) + "</b></div>" : "") +
@@ -524,6 +525,7 @@
     const list = p.bookings || [];
     if (!list.length) {
       return '<div class="view"><div class="page-head"><h1>내 예약</h1><p>' + (MODE === "outbound" ? "e-티켓 · 호텔 바우처 · eSIM · 보험증권을 한곳에" : "승차권 · 숙소 바우처 · 렌터카를 한곳에") + "</p></div>" +
+        (window.AUTH ? window.AUTH.loginBanner() : "") +
         '<div class="card empty-card" style="text-align:center;padding:22px 16px">' +
         '<div style="margin-bottom:8px;color:#93A0B8">' + ic("ticket", 30) + "</div>" +
         '<div class="row-t">아직 예약이 없습니다</div>' +
@@ -533,6 +535,7 @@
     }
     const total = list.reduce(function (s, b) { return s + (Number(b.amount) || 0); }, 0);
     return '<div class="view"><div class="page-head"><h1>내 예약</h1><p>예약 ' + list.length + "건 · 합계 " + won(total) + "</p></div>" +
+      (window.AUTH ? window.AUTH.loginBanner() : "") +
       '<div class="rows">' + list.map(function (b) {
         const m = BK_META[b.kind] || BK_META.tour;
         return '<button class="row" type="button" data-mact="voucher" data-id="' + esc(b.id) + '">' +
@@ -581,7 +584,9 @@
       "<div><span>담당</span><b>" + esc(doc.staff || "B2B 데스크") + "</b></div></div>" +
       '<div class="q-parties"><div><span>공급자</span><b>Memberstour Co., Ltd.</b>' +
       "<p>서울특별시 · 관광사업자 등록<br>b2b@memberstour.com</p></div>" +
-      '<div><span>고객</span><b>' + esc(doc.client || "고객") + "</b><p>" + esc(doc.market || "") + "</p></div></div>" +
+      '<div><span>고객</span><b>' + esc(doc.client || "고객") + "</b><p>" + esc(doc.market || "") +
+      (doc.email || doc.bizNo ? "<br>" + esc([doc.email || "", doc.bizNo ? "사업자등록번호 " + doc.bizNo : ""].filter(Boolean).join(" · ")) : "") +
+      "</p></div></div>" +
       '<table class="q-table"><thead><tr><th>항목</th><th class="n">수량</th><th class="n">단가</th><th class="n">금액</th></tr></thead><tbody>' +
       doc.lines.map(function (l) {
         return "<tr><td>" + esc(l.label) + '</td><td class="n">' + esc(l.qty == null ? "1" : String(l.qty)) + '</td>' +
@@ -624,10 +629,14 @@
       if (!f.notes || !f.notes[n.id]) return;
       lines.push({ label: n.label, qty: n.per === "pax" ? pax : 1, unit: n.price });
     });
+    const A = window.AUTH;
+    const fallbackClient = MODE === "outbound" ? "○○ 법인 출장팀" : "○○ 단체";
     openQuote({
       title: MODE === "outbound" ? "출장 · 단체 견적서" : "단체 · 워크숍 견적서",
       kind: (x.region || "") + " · " + daysLbl(x.days, x.nights),
-      client: f.client || (MODE === "outbound" ? "○○ 법인 출장팀" : "○○ 단체"),
+      client: f.client || (A && A.isLoggedIn() ? A.clientName(fallbackClient) : fallbackClient),
+      email: A && A.isLoggedIn() ? A.email() : "",
+      bizNo: A && A.isLoggedIn() ? A.bizNo() : "",
       market: dateLbl(f.date || 3) + " 출발 · " + pax + "인",
       ref: x.id.toUpperCase(),
       lines: lines,
@@ -637,9 +646,12 @@
   function quoteFromBooking(id) {
     const b = bookingById(id);
     if (!b) return;
+    const A = window.AUTH;
     openQuote({
       title: "영수증 · 견적서", kind: BK_META[b.kind] ? BK_META[b.kind][0] : "예약",
-      client: b.client || "고객", market: b.sub || "", ref: b.code,
+      client: b.client || (A && A.isLoggedIn() ? A.clientName("고객") : "고객"), market: b.sub || "", ref: b.code,
+      email: A && A.isLoggedIn() ? A.email() : "",
+      bizNo: A && A.isLoggedIn() ? A.bizNo() : "",
       lines: [{ label: b.title, qty: 1, unit: b.amount || 0 }]
     });
   }
@@ -769,6 +781,7 @@
       if (!res) return;
       const b = addBooking({
         kind: "ai", title: res.title, sub: (res.days || []).length + "일 · " + res.pax + "인 · AI 설계",
+        client: window.AUTH && window.AUTH.isLoggedIn() ? window.AUTH.clientName() : "",
         code: code("AI"), amount: res.total, done: "상담 신청이 접수되었습니다",
         doneSub: "담당자가 일정과 견적을 확정해 연락드립니다.",
         meta: [["일정", (res.days || []).length + "일"], ["인원", res.pax + "인"], ["예상", won(res.total)]]
@@ -778,8 +791,10 @@
     aiQuote: function () {
       const res = part(MODE).ai;
       if (!res) return;
+      const A = window.AUTH;
       openQuote({
-        title: "AI 일정 견적서", kind: res.title, client: res.client || "고객",
+        title: "AI 일정 견적서", kind: res.title, client: A && A.isLoggedIn() ? A.clientName(res.client || "고객") : (res.client || "고객"),
+        email: A && A.isLoggedIn() ? A.email() : "", bizNo: A && A.isLoggedIn() ? A.bizNo() : "",
         market: (res.days || []).length + "일 · " + res.pax + "인", valid: "7일",
         lines: [{ label: res.title + " · 1인", qty: res.pax, unit: res.perPerson }],
         note: (window.MODE_DATA || {})[MODE].aiQuoteNote || ""
@@ -797,11 +812,14 @@
     const f = F("tour:" + x.id);
     const pax = f.pax || 2;
     const notes = Object.keys(f.notes || {}).filter(function (k) { return f.notes[k]; });
+    const A = window.AUTH;
     const b = addBooking({
       kind: "tour", title: x.title, sub: dateLbl(f.date || 3) + " 출발 · " + pax + "인" + (notes.length ? " · 요청 " + notes.length + "건" : ""),
+      client: A && A.isLoggedIn() ? A.clientName() : "",
       code: code(MODE === "outbound" ? "TR" : "KT"), amount: tourTotal(x, f),
       done: "예약이 확정되었습니다", doneSub: "바우처는 내 예약에서 언제든 다시 열 수 있습니다.",
       meta: [["출발일", dateLbl(f.date || 3)], ["인원", pax + "인"], ["기간", daysLbl(x.days, x.nights)], ["상품코드", x.id.toUpperCase()]]
+        .concat(A && A.isLoggedIn() ? [["예약자", A.clientName()]] : [])
     });
     openVoucher(b);
     K.toast("예약이 저장되었습니다");

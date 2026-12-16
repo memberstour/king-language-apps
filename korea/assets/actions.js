@@ -200,7 +200,8 @@
       if (!b) return;
       const booking = {
         id: b.id, code: code6(), name: b.name, date: sel.date, time: sel.time,
-        party: sel.party, price: b.price * sel.party, palette: b.palette, motif: b.motif
+        party: sel.party, price: b.price * sel.party, palette: b.palette, motif: b.motif,
+        client: (window.AUTH && window.AUTH.isLoggedIn()) ? window.AUTH.clientName() : ""
       };
       state.bookings.push(booking);
       K.persist(); K.render();

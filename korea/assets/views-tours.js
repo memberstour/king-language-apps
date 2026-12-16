@@ -264,6 +264,7 @@
             '<span class="row-body"><span class="row-t" style="font-size:12px">' + esc(t(n.label)) + "</span></span>" +
             '<span class="row-end">' + (n.price ? "+" + won(n.price) + (n.per === "pax" ? ' <span style="font-size:9.6px;color:#8A93A8;font-weight:600">/ ' + esc(t("tour_per_person")) + "</span>" : "") : '<span style="font-size:10px;color:#8A93A8">' + esc(t("tour_n_included")) + "</span>") + "</span></button>";
         }).join("") + "</div></div>" : "") +
+      (window.AUTH ? window.AUTH.travelerCard("tour") : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + won(x.price) + " × " + pax + " " + esc(per) + "</span><b>" + won(x.price * pax) + "</b></div>" +
       (notesTotal(x) ? '<div class="kv" style="margin-top:6px"><span>' + esc(t("tour_notes_total")) + "</span><b>" + won(notesTotal(x)) + "</b></div>" : "") +
@@ -304,6 +305,7 @@
     const mice = x.theme === "mice";
     return {
       kind: mice ? "mice" : "tour", code: rnd(mice ? "MICE" : "TOUR"), tourId: x.id,
+      client: (window.AUTH && window.AUTH.isLoggedIn()) ? window.AUTH.clientName() : "",
       dateOff: P().tourDate || 3, pax: pax, glang: P().tourGLang || tourGLangDefault(x),
       notes: notes, days: x.days, nights: x.nights, total: tourTotal(x),
       invoice: mice ? "INV-2026-" + String(1000 + Math.floor(Math.random() * 8999)) : null

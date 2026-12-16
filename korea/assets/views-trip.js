@@ -447,6 +447,7 @@
         '<span class="fl-dur"><small>' + durH(x.dur) + '</small><i class="fl-line"></i><small>' + (x.stops ? esc(t("fl_stop1")) : esc(t("fl_direct"))) + "</small></span>" +
         '<span class="fl-time right"><b>' + hhmm(x.arr) + (x.dayPlus ? "<sup>+1</sup>" : "") + "</b><i>" + esc(d.code) + "</i></span></div>" +
         '<div class="fl-ticket-bot">' + esc(fmtDate(P().fDate)) + (P().fTrip === "round" ? " · " + esc(fmtDate(P().fRet)) : "") + " · " + pax + " " + esc(t("fl_pax_unit")) + "</div></div>" +
+      (window.AUTH ? window.AUTH.travelerCard("flight") : "") +
       '<div class="row" style="align-items:center;padding:10px 12px"><span class="row-ic">' + ic("users", 16) + "</span>" +
         '<span class="row-body"><span class="row-t">' + esc(t("fl_pax")) + "</span>" +
         '<span class="row-s">' + esc(t("fl_round_trip_note")) + '</span></span>' + qtyRow(pax, "flPax") + "</div>" +
@@ -464,6 +465,13 @@
   }
 
   function seatFor(seed) { return (2 + (seed % 28)) + String.fromCharCode(65 + (seed % 6)); }
+  function prefSeat(seed) {
+    const tr = window.AUTH && window.AUTH.travel ? window.AUTH.travel() : null;
+    const pref = tr && tr.seat;
+    if (pref === "window") return (2 + (seed % 20)) + (seed % 2 ? "A" : "F");
+    if (pref === "aisle") return (2 + (seed % 20)) + (seed % 2 ? "C" : "D");
+    return seatFor(seed);
+  }
 
   function staySheet(id) {
     const s = byId(D.stays, id) || D.stays[0];
@@ -488,6 +496,7 @@
         '<div class="kv" style="margin-top:6px"><span>' + esc(t("st_util")) + "</span><b>" + (s.util ? esc(t("st_incl")) : esc(t("st_extra"))) + "</b></div>" +
         '<div class="kv" style="margin-top:6px"><span>' + esc(t("st_min")) + "</span><b>" + (s.minMonths ? esc(t("st_months_n", { n: s.minMonths })) : esc(t("st_weeks_n", { n: s.minWeeks }))) + "</b></div>" +
         '<div class="kv" style="margin-top:6px"><span>' + esc(t("st_foreigner")) + "</span><b>" + esc(t("st_ok")) + "</b></div></div>" : "") +
+      (window.AUTH ? window.AUTH.travelerCard("stay") : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + won(s.price) + " × " + qty + " " + esc(long ? t("st_month") : t("st_night")) + "</span><b>" + won(total) + "</b></div>" +
       '<div class="total-row"><span>' + esc(t("total_l")) + "</span><span>" + won(total) + "</span></div>" +
@@ -516,6 +525,7 @@
         '<span class="row-end">' + won(18000) + "<small>/" + esc(t("cr_day")) + "</small></span></button>" +
       '<div class="card tight"><div class="card-title" style="font-size:12px">' + esc(t("cr_idp_title")) + "</div>" +
         '<ul class="checklist tight">' + ["1", "2", "3", "4"].map(function (n) { return "<li>" + ic("check", 12, 3) + "<span>" + esc(t("cr_idp_" + n)) + "</span></li>"; }).join("") + "</ul></div>" +
+      (window.AUTH ? window.AUTH.travelerCard("car") : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + won(c.per) + " × " + days + " " + esc(t("cr_days_l")) + "</span><b>" + won(base) + "</b></div>" +
       (ins ? '<div class="kv" style="margin-top:6px"><span>' + esc(t("cr_insurance")) + "</span><b>" + won(insFee) + "</b></div>" : "") +
@@ -536,6 +546,7 @@
       '<div class="two"><div class="card tight" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tiny h" style="margin:0">' +
         esc(t("guests_l")) + "</span>" + qtyRow(P().chPax, "chPax") + "</div>" +
         '<div class="card tight"><div class="tiny h">' + esc(t("cr_driver")) + '</div><div style="font-size:11.5px;font-weight:750;color:#0B1B3B">' + esc(t("cr_driver_lang")) + "</div></div></div>" +
+      (window.AUTH ? window.AUTH.travelerCard("chauffeur") : "") +
       '<div class="total-row"><span>' + esc(t("total_l")) + "</span><span>" + won(c.price) + "</span></div>" +
       '<button class="btn btn-coral btn-block" type="button" data-act="chaufPay" data-id="' + c.id + '">' + esc(t("pay_btn", { v: won(c.price) })) + "</button>" +
       '<p class="tiny" style="text-align:center">' + esc(t("cr_demo_note")) + "</p>";
@@ -555,6 +566,7 @@
           return '<button class="pick' + (time === x ? " on" : "") + '" type="button" data-act="railTime" data-v="' + x + '">' + esc(x) + "</button>";
         }).join("") + "</div></div>" +
       segRow([["std", "rl_std"], ["first", "rl_first"]], cls, "railClass", "v") +
+      (window.AUTH ? window.AUTH.travelerCard("rail") : "") +
       '<div class="total-row"><span>' + esc(t("rl_fare")) + " · " + (P().railPax || 1) + " " + esc(t("fl_pax_unit")) + "</span><span>" + won(fare * (P().railPax || 1)) + "</span></div>" +
       '<div class="warn green">' + ic("qr", 15) + "<span>" + esc(t("rl_qr_note")) + "</span></div>" +
       '<button class="btn btn-coral btn-block" type="button" data-act="railPay" data-id="' + r.id + '" data-time="' + esc(time) + '">' + esc(t("pay_btn", { v: won(fare * (P().railPax || 1)) })) + "</button>";
@@ -577,6 +589,7 @@
         esc(t("gd_group")) + "</span>" + qtyRow(group, "gdGroup") + "</div>" +
       '<div class="kv"><span>' + (dur === "full" ? esc(t("gd_full")) : esc(t("gd_half"))) + "</span><b>" + won(base) + "</b></div>" +
       (group > 4 ? '<div class="kv" style="margin-top:6px"><span>' + esc(t("gd_extra", { n: group - 4 })) + "</span><b>" + won((group - 4) * 10000) + "</b></div>" : "") +
+      (window.AUTH ? window.AUTH.travelerCard("guide") : "") +
       '<div class="total-row"><span>' + esc(t("total_l")) + "</span><span>" + won(total) + "</span></div>" +
       '<div class="warn amber">' + ic("info", 15) + "<span>" + esc(t("gd_meet_note")) + "</span></div>" +
       '<button class="btn btn-coral btn-block" type="button" data-act="guidePay" data-id="' + g.id + '">' + esc(t("pay_btn", { v: won(total) })) + "</button>";
@@ -602,6 +615,8 @@
       lines.push([t("fl_seat"), p.seat]);
       lines.push([t("fl_gate"), p.gate]);
       lines.push([t("fl_bag"), p.bag ? t("fl_add_bag") : t("fl_bag_hand")]);
+      if (p.mealKey) lines.push([t("auth_meal"), t("auth_meal_" + p.mealKey)]);
+      if (p.client) lines.push([t("auth_su_name"), p.client]);
     }
     return '<div class="warn green">' + ic("check", 18) + "<span><b>" + esc(t("book_done")) + "</b><br>" + esc(t("book_done_sub")) + "</span></div>" +
       '<div class="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px">' +
@@ -643,7 +658,9 @@
       const pass = {
         kind: "flight", code: rnd("BP"), fromId: o.id, toId: d.id, air: chosen.airline.code, no: chosen.no,
         dateOff: P().fDate, dep: chosen.dep, arr: chosen.arr, dayPlus: chosen.dayPlus,
-        seat: seatFor(seed), gate: String(10 + (seed % 40)), bag: !!(P().fAddons || {}).bag, pax: P().fPax,
+        seat: prefSeat(seed), gate: String(10 + (seed % 40)), bag: !!(P().fAddons || {}).bag, pax: P().fPax,
+        mealKey: (window.AUTH && window.AUTH.isLoggedIn()) ? window.AUTH.mealKey() : "",
+        client: (window.AUTH && window.AUTH.isLoggedIn()) ? window.AUTH.passportName() : "",
         total: flightTotal(chosen)
       };
       state.passes.unshift(pass);

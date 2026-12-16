@@ -286,6 +286,7 @@
       '<div class="qty" style="padding:5px 8px"><button type="button" data-act="bookParty" data-v="-1" aria-label="minus">' + ic("minus", 13, 2.6) + "</button>" +
       "<span style=\"min-width:18px\">" + bookParty + "</span>" +
       '<button type="button" data-act="bookParty" data-v="1" aria-label="plus">' + ic("plus", 13, 2.6) + "</button></div></div>" +
+      (window.AUTH ? window.AUTH.travelerCard("booking") : "") +
       '<div class="divider"></div>' +
       '<div class="kv"><span>' + esc(t("price_l")) + " × " + bookParty + "</span><b>" + won(total) + "</b></div>" +
       '<div class="total-row"><span>' + esc(t("total_l")) + "</span><span>" + won(total) + "</span></div>" +
