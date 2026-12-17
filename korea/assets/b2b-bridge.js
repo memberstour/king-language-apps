@@ -182,7 +182,20 @@
     ".kp-live-tx{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}",
     ".kp-live-tx b{font-size:11.4px;font-weight:800;letter-spacing:-.02em;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".kp-live-tx span{font-size:9.8px;color:#D6E1F7;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-    ".kp-live-tx em{font-style:normal;font-size:10.4px;font-weight:850;color:#FFD166}"
+    ".kp-live-tx em{font-style:normal;font-size:10.4px;font-weight:850;color:#FFD166}",
+    ".lp-live-sheet{display:flex;flex-direction:column;gap:10px}",
+    ".lp-live-hero{position:relative;border-radius:14px;overflow:hidden;background:#0B1B3B}",
+    ".lp-live-hero img{width:100%;height:190px;object-fit:cover;display:block}",
+    ".lp-live-tag{position:absolute;left:10px;top:10px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.04em;background:#E8112D;color:#fff;border-radius:999px;padding:3px 8px}",
+    ".lp-live-sheet h3{margin:0;font-size:17px;letter-spacing:-.02em;color:#0B1B3B}",
+    ".lp-live-sheet p{margin:0;font-size:12.5px;color:#5A6684;line-height:1.55}",
+    ".lp-live-deal{background:#E7F7F1;color:#0B7A5E;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:750}",
+    ".lp-live-price{display:flex;align-items:baseline;gap:8px}",
+    ".lp-live-price b{font-size:19px;color:#0B1B3B}",
+    ".lp-live-price span{font-size:11.5px;color:#5A6684}",
+    ".lp-live-video{width:100%;border-radius:12px;background:#0B1B3B}",
+    ".lp-live-go{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#FF5A57,#FF8A6B);color:#fff;font-weight:800;font-size:13px;border-radius:12px;padding:11px}",
+    ".lp-live-note{margin:0;font-size:10.5px;color:#8A94AC;text-align:center}"
   ].join("");
   function ensureLiveStyle() {
     if (document.getElementById("kpLiveStyle")) return;
@@ -241,11 +254,25 @@
     bar.innerHTML = '<div class="kp-live-head"><i class="kp-live-dot"></i><b>LIVE</b><span>Korea Pass 라이브 특가</span></div>' +
       '<div class="kp-live-rail">' + items.map(liveCardHTML).join("") + "</div>";
   }
+  function openLiveSheet(p) {
+    const l = p.live || {};
+    const img = String(p.image || "");
+    const vsrc = l.video && l.video.data ? l.video.data : "";
+    const html = '<div class="lp-live-sheet">' +
+      (img ? '<div class="lp-live-hero"><img src="' + img.replace(/"/g, "&quot;") + '" alt=""><i class="lp-live-tag">' + (l.status === "vod" ? "🎬 VOD" : "🔴 LIVE") + "</i></div>" : "") +
+      "<h3>" + escHTML(l.title || p.titleKo) + "</h3>" +
+      (p.descKo ? "<p>" + escHTML(p.descKo) + "</p>" : "") +
+      (l.deal ? '<div class="lp-live-deal">🎁 ' + escHTML(l.deal) + "</div>" : "") +
+      '<div class="lp-live-price"><b>' + wonShort(p.retail) + "</b><span>" + escHTML(p.region || "") + (p.days ? " · " + p.days + "일" : "") + "</span></div>" +
+      (vsrc ? '<video class="lp-live-video" src="' + vsrc.replace(/"/g, "&quot;") + '" controls playsinline></video>' : "") +
+      (l.url ? '<a class="lp-live-go" href="' + escHTML(l.url) + '" target="_blank" rel="noopener">' + (l.status === "vod" ? "다시보기 열기" : "라이브 보기") + " ↗</a>" : "") +
+      '<p class="lp-live-note">Korea Pass B2B 파트너 라이브 · 샘플 데이터, 실제 결제 없음</p>' +
+      "</div>";
+    if (window.KP && typeof KP.openSheet === "function") KP.openSheet(l.title || p.titleKo, html);
+  }
   function openLive(id) {
     const p = db().products.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
-    const l = p.live || {};
-    if (l.url && /^https?:/i.test(l.url)) { try { window.open(l.url, "_blank", "noopener"); } catch (e) {} return; }
     const findCard = function () {
       const btns = Array.prototype.slice.call(document.querySelectorAll("[data-mact='tour']"));
       for (let i = 0; i < btns.length; i++) {
@@ -258,7 +285,15 @@
     if (hit) { hit.click(); return; }
     const want = p.channel === "outbound" ? "o_tours" : p.channel === "domestic" ? "d_tours" : "";
     const tab = want ? Array.prototype.slice.call(document.querySelectorAll("[data-mact='tab']")).filter(function (t) { return t.dataset.tab === want; })[0] : null;
-    if (tab) { tab.click(); setTimeout(function () { const again = findCard(); if (again) again.click(); }, 160); }
+    if (tab) {
+      tab.click();
+      setTimeout(function () {
+        const again = findCard();
+        if (again) again.click(); else openLiveSheet(p);
+      }, 200);
+      return;
+    }
+    openLiveSheet(p);
   }
   document.addEventListener("click", function (e) {
     const el = e.target && e.target.closest ? e.target.closest("[data-kplive]") : null;
