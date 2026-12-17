@@ -109,6 +109,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .site-head.is-compact .mast-title{font-size:clamp(23px,4vw,32px)}
 .site-head.is-compact .mast-en{font-size:9.5px;letter-spacing:.34em;margin-top:3px}
 .site-head.is-compact .mast-tag{display:none}
+html[lang="ja"] .mast-title{font-size:clamp(21px,4.4vw,40px);letter-spacing:-.03em}
+html[lang^="zh"] .mast-title{font-size:clamp(26px,5.4vw,48px);letter-spacing:.01em}
 
 /* category nav */
 .catnav{
@@ -296,6 +298,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sheet[hidden]{display:none}
 .sheet-backdrop{position:absolute;inset:0;background:rgba(18,15,11,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-panel:focus{outline:0}
 .sheet-panel{
   position:relative;background:var(--card);width:min(920px,94vw);max-height:92vh;
   display:flex;flex-direction:column;border-radius:3px;overflow:hidden;

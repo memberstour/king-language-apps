@@ -167,6 +167,10 @@
     if (!obj) return '';
     return obj[lang] || obj.ko || obj.en || '';
   }
+  function capText(cap, lang) {
+    if (!cap) return '';
+    return cap[lang] || cap.en || cap.ko || '';
+  }
 
   /* ---------------------------------------------------------------- data */
   function baseArticles() {
@@ -434,7 +438,7 @@
     var same = related.filter(function (x) { return articleCat(x) === articleCat(a); });
     var rel = same.concat(related.filter(function (x) { return articleCat(x) !== articleCat(a); })).slice(0, 3);
 
-    var inline = a.inline ? '<figure class="art-figure"><img src="' + esc(a.inline.src) + '" alt="' + esc(pick(a.inline.cap, lang)) + '" width="880" height="550" decoding="async"><figcaption>' + esc(pick(a.inline.cap, lang)) + '</figcaption></figure>' : '';
+    var inline = a.inline ? '<figure class="art-figure"><img src="' + esc(a.inline.src) + '" alt="' + esc(capText(a.inline.cap, lang)) + '" width="880" height="550" decoding="async"><figcaption>' + esc(capText(a.inline.cap, lang)) + '</figcaption></figure>' : '';
     var chunks = [];
     paras.forEach(function (p, i) {
       var isUtil = /^(실용 정보|Practical notes|実用情報|实用信息)/.test(p);
@@ -456,7 +460,7 @@
       '<span aria-hidden="true">·</span><span>' + esc(pick(a.place, lang)) + '</span>' +
       '<span aria-hidden="true">·</span><span>' + esc(t('readMin', { n: a.read || 4 })) + '</span>' +
       '</div></div>' +
-      (a.img && a.img.src ? '<figure class="art-figure"><img src="' + esc(a.img.src) + '" alt="' + esc(pick(a.title, lang)) + '" width="880" height="550" decoding="async"><figcaption>' + esc(pick(a.img.cap, lang)) + '</figcaption></figure>' : '') +
+      (a.img && a.img.src ? '<figure class="art-figure"><img src="' + esc(a.img.src) + '" alt="' + esc(pick(a.title, lang)) + '" width="880" height="550" decoding="async"><figcaption>' + esc(capText(a.img.cap, lang)) + '</figcaption></figure>' : '') +
       '<div class="art-body">' + bodyHTML + '</div>' +
       '<div class="art-tags">' + tags.map(function (x) { return '<span>#' + esc(x) + '</span>'; }).join('') + '</div>' +
       passHTML(a) +
@@ -520,8 +524,8 @@
       document.body.style.overflow = 'hidden';
     }
     sheet.hidden = false;
-    var btn = $('.sheet-close', sheet);
-    if (btn) btn.focus({ preventScroll: true });
+    var panel = $('.sheet-panel', sheet);
+    if (panel) panel.focus({ preventScroll: true });
   }
 
   function closeSheet(name) {
