@@ -37,7 +37,8 @@ window.B2B_APP = (function () {
     fx: '<path d="M4 7.5h9M10.5 4.5l3 3-3 3M20 16.5h-9M13.5 13.5l-3 3 3 3"/>',
     alert: '<path d="M12 3.6 2.9 20h18.2z"/><path d="M12 9.4v4.6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>',
     clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 1.9"/>',
-    sparkle: '<path d="M12 3.2l1.9 5.2 5.2 1.9-5.2 1.9L12 17.4l-1.9-5.2L4.9 10.3l5.2-1.9z"/><path d="M18.4 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>'
+    sparkle: '<path d="M12 3.2l1.9 5.2 5.2 1.9-5.2 1.9L12 17.4l-1.9-5.2L4.9 10.3l5.2-1.9z"/><path d="M18.4 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>',
+    live: '<circle cx="12" cy="12" r="2.3"/><path d="M8.1 8.1a5.5 5.5 0 0 0 0 7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>'
   };
   function ic(name, size, stroke) {
     const s = size || 18;
@@ -126,9 +127,9 @@ window.B2B_APP = (function () {
     const s = ST.session();
     if (!s) return [];
     if (s.role === "admin") {
-      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"]];
+      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"]];
     }
-    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["myproducts", "box", "nav_products"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
+    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
   }
   function shell(content) {
     const s = ST.session();
@@ -385,6 +386,8 @@ window.B2B_APP = (function () {
       case "mypage": body = partnerMyPage(); break;
       case "products": body = window.B2B_VIEWS.products(); break;
       case "myproducts": body = window.B2B_VIEWS.myproducts(); break;
+      case "lives": body = window.B2B_VIEWS.lives(); break;
+      case "mylive": body = window.B2B_VIEWS.mylive(); break;
       case "orders": body = window.B2B_VIEWS.orders(); break;
       case "settle": body = window.B2B_VIEWS.settle(); break;
       case "mysettle": body = window.B2B_VIEWS.mysettle(); break;
@@ -414,7 +417,7 @@ window.B2B_APP = (function () {
   }
   const A = {
     lang: function () { D.setLang(D.lang() ? 0 : 1); render(); },
-    nav: function (el) { V.view = el.dataset.v; V.partnerSel = null; V.productSel = null; render(); },
+    nav: function (el) { V.view = el.dataset.v; V.partnerSel = null; V.productSel = null; V.pform = null; render(); },
     switch: function () { ST.setSession(null); V.view = "dash"; render(); },
     logout: function () { ST.setSession(null); render(); },
     loginAdmin: function () { ST.setSession({ role: "admin", lang: D.lang() }); V.view = "dash"; render(); },
@@ -499,7 +502,23 @@ window.B2B_APP = (function () {
     const file = el.files && el.files[0];
     if (!file) return;
     const rec = { name: file.name, size: file.size, type: file.type };
-    const finish = function () { readKYB(); render(); };
+    /* paint the slot in place — replacing the whole form would drop the other file inputs
+       a partner is attaching at the same moment */
+    const finish = function () {
+      readKYB();
+      const box = el.closest ? el.closest(".bup") : null;
+      if (!box) { render(); return; }
+      const spans = box.querySelectorAll("span");
+      const st = spans[spans.length - 1];
+      if (st && f.docs[key]) st.textContent = "📎 " + f.docs[key].name;
+      if (rec.dataUrl && !box.querySelector("img.bdoc-img")) {
+        const im = document.createElement("img");
+        im.className = "bdoc-img";
+        im.src = rec.dataUrl;
+        im.alt = "";
+        box.appendChild(im);
+      }
+    };
     if (file.type.indexOf("image/") === 0 && file.size < 400 * 1024) {
       const r = new FileReader();
       r.onload = function () { rec.dataUrl = r.result; f.docs[key] = rec; finish(); };

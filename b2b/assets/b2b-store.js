@@ -90,7 +90,11 @@ window.B2B_STORE = (function () {
     return p && p.status === "approved" ? p : null;
   }
   function liveProducts() {
-    return db.products.filter(function (p) { return p.status === "approved" && approvedPartner(p.partnerId); });
+    /* HQ-direct listings (no partner) are live as soon as they are approved */
+    return db.products.filter(function (p) {
+      if (p.status !== "approved") return false;
+      return p.partnerId ? !!approvedPartner(p.partnerId) : true;
+    });
   }
 
   /* ---- session ---- */

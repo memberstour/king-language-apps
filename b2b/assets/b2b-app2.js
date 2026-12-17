@@ -9,6 +9,73 @@
   const A = {};
 
   /* ================= PRODUCTS (PIM) ================= */
+  /* photos shipped with the traveller app — same origin, so the storefront can use them as-is */
+  const MEDIA_PRESETS = [
+    "assets/img/jeju_city.jpg", "assets/img/seongsan.jpg", "assets/img/hallasan.jpg",
+    "assets/img/gyeongbokgung.jpg", "assets/img/haeundae.jpg", "assets/img/bukchon.jpg",
+    "assets/img/bali.jpg", "assets/img/tokyo_shibuya.jpg"
+  ];
+  /* stored cover image: dataURL (uploaded) or a path relative to korea/ (preset) */
+  function imgSrc(img) {
+    if (!img) return "";
+    return String(img).indexOf("data:") === 0 ? img : "../korea/" + img;
+  }
+  function emptyLive() {
+    return { title: "", url: "", deal: "", status: "standby", approved: false, video: null };
+  }
+  function liveVideoSrc(l) {
+    if (!l) return "";
+    return l.videoPreview || (l.video && l.video.data) || "";
+  }
+  function shrinkImage(file, cb) {
+    const r = new FileReader();
+    r.onload = function () {
+      const im = new Image();
+      im.onload = function () {
+        try {
+          const maxW = 720;
+          const scale = Math.min(1, maxW / (im.width || maxW));
+          const w = Math.max(1, Math.round((im.width || maxW) * scale));
+          const h = Math.max(1, Math.round((im.height || maxW) * scale));
+          const cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(im, 0, 0, w, h);
+          let out = cv.toDataURL("image/jpeg", 0.78);
+          if (out.length > 260000) out = cv.toDataURL("image/jpeg", 0.62);
+          cb(out);
+        } catch (e) { cb(r.result); }
+      };
+      im.onerror = function () { cb(r.result); };
+      im.src = r.result;
+    };
+    r.onerror = function () { cb(""); };
+    r.readAsDataURL(file);
+  }
+  function readVideo(file, cb) {
+    const rec = { name: file.name, type: file.type, size: file.size };
+    try { rec.preview = URL.createObjectURL(file); } catch (e) {}
+    if (file.size <= 900 * 1024) {
+      const r = new FileReader();
+      r.onload = function () { rec.data = r.result; cb(rec); };
+      r.onerror = function () { cb(rec); };
+      r.readAsDataURL(file);
+    } else { cb(rec); }
+  }
+  function liveOf(pr) {
+    const l = pr && pr.live;
+    return l && (l.title || l.url || (l.video && l.video.name) || l.status !== "standby" || l.approved) ? l : null;
+  }
+  function liveAiring(pr) {
+    const l = liveOf(pr);
+    return l && l.approved && l.status !== "standby" ? l : null;
+  }
+  function liveBadge(l) {
+    if (!l) return "";
+    if (!l.approved) return '<span class="bchip amber">⏳ ' + esc(t("live_pending")) + "</span>";
+    if (l.status === "live") return '<span class="bchip red">' + esc(t("p_live_on")) + "</span>";
+    if (l.status === "vod") return '<span class="bchip teal">' + esc(t("p_live_vod")) + "</span>";
+    return '<span class="bchip ghost">' + esc(t("live_ready")) + "</span>";
+  }
   function partnerOfSession() {
     const s = ST.session();
     return s && s.role === "partner" ? ST.partnerById(s.partnerId) : null;
@@ -18,8 +85,28 @@
       id: null, partnerId: p ? p.id : null, channel: "domestic", category: "tour", region: "",
       days: 2, nights: 1, titleKo: "", titleEn: "", descKo: "", descEn: "", route: "", badges: "",
       itin: [{ c: "1일차", h: "", rows: [["09:30", "sg", "", ""]] }],
-      stock: 20, departures: [], cost: null, wholesale: null, retail: null
+      stock: 20, departures: [], cost: null, wholesale: null, retail: null,
+      image: "", live: null, createdAt: null
     };
+  }
+  function pformFromProduct(pr) {
+    const itin = pr.itin && pr.itin.length ? pr.itin : [{ c: "1일차", h: "", rows: [["09:30", "sg", "", ""]] }];
+    const f = {
+      id: pr.id, partnerId: pr.partnerId || null, channel: pr.channel, category: pr.category,
+      region: pr.region || "", days: pr.days || 1, nights: pr.nights || 0,
+      titleKo: pr.titleKo || "", titleEn: pr.titleEn || "",
+      descKo: pr.descKo || "", descEn: pr.descEn || "",
+      route: pr.route || "", badges: (pr.badges || []).join(", "),
+      itin: JSON.parse(JSON.stringify(itin.map(function (d) {
+        return { c: d.c || "", h: d.h || "", rows: (d.rows || []).map(function (r) { return [r[0] || "", r[1] || "sg", r[2] || "", r[3] == null ? "" : r[3]]; }) };
+      }))),
+      stock: pr.stock || 20, departures: (pr.departures || []).slice(),
+      cost: pr.cost, wholesale: pr.wholesale, retail: pr.retail,
+      image: pr.image || "",
+      live: liveOf(pr) ? JSON.parse(JSON.stringify(liveOf(pr))) : null,
+      createdAt: pr.createdAt || null
+    };
+    return f;
   }
   function pformSync() {
     const $ = function (id) { return document.getElementById(id); };
@@ -56,6 +143,15 @@
       if (f.itin[d] && k === "c") f.itin[d].c = el.value;
       if (f.itin[d] && k === "h") f.itin[d].h = el.value;
     });
+    /* admin: listing partner ("" = HQ direct) */
+    if ($("pfPartner")) f.partnerId = g("pfPartner") || null;
+    /* live channel block */
+    if ($("pfLiveTitle") || $("pfLiveUrl") || $("pfLiveDeal")) {
+      if (!f.live) f.live = emptyLive();
+      if ($("pfLiveTitle")) f.live.title = g("pfLiveTitle");
+      if ($("pfLiveUrl")) f.live.url = g("pfLiveUrl");
+      if ($("pfLiveDeal")) f.live.deal = g("pfLiveDeal");
+    }
     const fee = document.getElementById("pfFeeCalc");
     if (fee) fee.textContent = feeCalcText(f);
   }
@@ -82,14 +178,71 @@
         '<button class="bbtn xs line" type="button" data-b="pAddRow" data-id="' + di + '">' + ic("plus", 12) + esc(t("p_add_row")) + "</button></div>";
     }).join("");
   }
+  function imageBox(f) {
+    const img = f.image || "";
+    return '<div class="bcard-sub">🖼 ' + esc(t("p_image")) + "</div>" +
+      '<div class="bimg">' +
+      '<div class="bimg-prev">' + (img
+        ? '<img src="' + esc(imgSrc(img)) + '" alt="">'
+        : '<span class="btiny">' + esc(t("p_image_none")) + "</span>") + "</div>" +
+      '<div class="bimg-side">' +
+      '<div class="bchips">' +
+      '<label class="bbtn sm line up-label">' + ic("upload", 13) + esc(t("p_image_up")) + '<input type="file" accept="image/*" data-pimg="1" hidden></label>' +
+      (img ? '<button class="bbtn xs ghost" type="button" data-b="pImgClear">' + ic("x", 12) + esc(t("p_image_clear")) + "</button>" : "") +
+      "</div>" +
+      '<div class="bimg-thumbs">' + MEDIA_PRESETS.map(function (src) {
+        return '<button class="bimg-th' + (img === src ? " on" : "") + '" type="button" data-b="pImgPick" data-src="' + esc(src) + '" aria-label="' + esc(src) + '"><img src="' + esc(imgSrc(src)) + '" alt="" loading="lazy"></button>';
+      }).join("") + "</div>" +
+      '<div class="btiny">' + esc(t("p_image_hint")) + "</div>" +
+      "</div></div>";
+  }
+  function liveBox(f, admin) {
+    const l = f.live || emptyLive();
+    const v = l.video || {};
+    const vsrc = liveVideoSrc(l);
+    return '<div class="bcard-sub">📡 ' + esc(t("p_live")) + "</div>" +
+      '<div class="blive">' +
+      '<div class="bchips">' + [["live", "p_live_on"], ["vod", "p_live_vod"], ["standby", "p_live_standby"]].map(function (k) {
+        return '<button class="bpick' + ((l.status || "standby") === k[0] ? " on" : "") + '" type="button" data-b="pLiveSet" data-v="' + k[0] + '">' + esc(t(k[1])) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="bgrid2 tight">' +
+      '<label class="bfield"><span>' + esc(t("p_live_title")) + '</span><input id="pfLiveTitle" value="' + esc(l.title || "") + '" placeholder="예) 제주 동쪽 미식 라이브 특가"></label>' +
+      '<label class="bfield"><span>' + esc(t("p_live_url")) + '</span><input id="pfLiveUrl" value="' + esc(l.url || "") + '" placeholder="https://youtu.be/… · https://youtube.com/shorts/…"></label>' +
+      "</div>" +
+      '<label class="bfield"><span>' + esc(t("p_live_deal")) + '</span><textarea id="pfLiveDeal" rows="2" placeholder="예) 라이브 한정 1인 39,000원 할인 · 예약 시 기프티콘">' + esc(l.deal || "") + "</textarea></label>" +
+      '<div class="blive-vid">' +
+      '<div class="bchips">' +
+      '<label class="bbtn sm line up-label">' + ic("upload", 13) + esc(t("p_live_video")) + '<input type="file" accept="video/mp4,video/webm" data-pvid="1" hidden></label>' +
+      (v.name ? '<span class="btiny">🎞 ' + esc(v.name) + " · " + Math.round((v.size || 0) / 1024) + "KB" + (v.data ? "" : " (미리보기만 · 저장 안 됨)") + "</span>" : '<span class="btiny">mp4 · webm</span>') +
+      (v.name ? '<button class="bbtn xs ghost" type="button" data-b="pLiveVideoClear">' + ic("x", 12) + "영상 제거</button>" : "") +
+      "</div>" +
+      (vsrc ? '<video class="bvid" src="' + esc(vsrc) + '" controls playsinline preload="metadata"></video>' : "") +
+      "</div>" +
+      '<div class="btiny">' + esc(t("p_live_note")) + "</div>" +
+      (admin
+        ? '<button class="bbtn sm ' + (l.approved ? "primary" : "line") + '" type="button" data-b="pLiveApprove">' + esc(t(l.approved ? "p_live_approve_on" : "p_live_approve_off")) + "</button>"
+        : '<div>' + liveBadge(l) + "</div>") +
+      "</div>";
+  }
   function productForm() {
+    const s = ST.session();
+    const admin = !!(s && s.role === "admin");
     const p = partnerOfSession();
-    if (!p) return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>";
-    if (p.status !== "approved") return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + " (" + esc(t(APP.ST_P[p.status])) + ")</span></div>";
+    if (!admin) {
+      if (!p) return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>";
+      if (p.status !== "approved") return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + " (" + esc(t(APP.ST_P[p.status])) + ")</span></div>";
+    }
     if (!APP.V.pform) APP.V.pform = newPform(p);
     const f = APP.V.pform;
-    return '<div class="bcard"><div class="bcard-h">' + esc(t("nav_products")) + " · " + (f.id ? esc(t("edit")) : esc(t("p_submit"))) + "</div>" +
-      '<div class="bform-s">' + esc(t("p_review_check")) + "</div>" +
+    const cur = f.id ? ST.productById(f.id) : null;
+    const partners = db().partners.filter(function (x) { return x.status === "approved"; });
+    return '<button class="bbtn sm ghost" type="button" data-b="pCancel">' + ic("back", 14) + esc(t("p_cancel")) + "</button>" +
+      '<div class="bcard"><div class="bcard-h">' + esc(f.id ? t("p_edit_product") : t("p_new_product")) + " " + (cur ? APP.statusChip("pr", cur.status) : "") + "</div>" +
+      (admin
+        ? '<div class="bcard-note top">' + esc(t("p_hq_note")) + "</div>" +
+          '<label class="bfield"><span>' + esc(t("p_partner_sel")) + '</span><select id="pfPartner"><option value=""' + (!f.partnerId ? " selected" : "") + ">" + esc(t("p_hq_direct")) + "</option>" +
+          partners.map(function (x) { return '<option value="' + esc(x.id) + '"' + (f.partnerId === x.id ? " selected" : "") + ">" + esc(x.company) + (x.kind === "global" ? " (" + esc(x.country) + ")" : "") + "</option>"; }).join("") + "</select></label>"
+        : '<div class="bform-s">' + esc(t("p_review_check")) + "</div>") +
       '<div class="bgrid2 tight">' +
       '<label class="bfield"><span>' + esc(t("p_channel")) + '</span><select id="pfChannel">' + D.CHANNELS.map(function (c) { return '<option value="' + c.id + '"' + (f.channel === c.id ? " selected" : "") + ">" + esc(D.lang() ? c.en : c.ko) + "</option>"; }).join("") + "</select></label>" +
       '<label class="bfield"><span>' + esc(t("p_category")) + '</span><select id="pfCategory">' + D.CATEGORIES.map(function (c) { return '<option value="' + c.id + '"' + (f.category === c.id ? " selected" : "") + ">" + esc(D.lang() ? c.en : c.ko) + "</option>"; }).join("") + "</select></label>" +
@@ -107,6 +260,8 @@
       '<span class="btiny">데모 기계번역 — 제목·설명의 한국어 → 영어 미리보기</span></div>' +
       APP.field("pfRoute", "p_route_row", f.route, "", "예) 제주공항 → 성산 → 우도") +
       APP.field("pfBadges", "p_badges_row", f.badges, "", "예) 미식, 전용 차량") +
+      imageBox(f) +
+      liveBox(f, admin) +
       '<div class="bcard-sub">' + esc(t("p_itin")) + "</div>" +
       itinEditor(f) +
       '<div class="bbtn-row2"><button class="bbtn sm line" type="button" data-b="pAddDay">' + ic("plus", 13) + esc(t("p_add_day")) + "</button></div>" +
@@ -122,23 +277,32 @@
       }).join("") : '<span class="btiny">' + esc(t("none")) + "</span>") +
       '<input id="pfDepDate" type="date" value="' + ST.iso(7) + '"><button class="bbtn sm line" type="button" data-b="pAddDep">' + ic("plus", 13) + esc(t("p_add_date")) + "</button></div>" +
       '<div class="bbtn-row3">' +
-      '<button class="bbtn primary" type="button" data-b="pSave">' + ic("upload", 15) + esc(t("p_submit")) + "</button>" +
-      (f.id ? '<button class="bbtn sm ghost" type="button" data-b="pNew">새 상품 작성</button>' : "") +
+      (admin
+        ? '<button class="bbtn primary" type="button" data-b="pSave" data-status="approved">' + ic("check", 15) + esc(t("p_save_live")) + "</button>" +
+          '<button class="bbtn sm line" type="button" data-b="pSave" data-status="pending">' + ic("clock", 14) + esc(t("p_save_pending")) + "</button>"
+        : '<button class="bbtn primary" type="button" data-b="pSave">' + ic("upload", 15) + esc(f.id ? t("p_edit_resubmit") : t("p_submit")) + "</button>") +
+      '<button class="bbtn sm ghost" type="button" data-b="pCancel">' + esc(t("p_cancel")) + "</button>" +
       "</div></div>";
   }
   function productRow(pr, showPartner) {
     const pt = ST.partnerById(pr.partnerId);
+    const air = liveAiring(pr);
     return '<button class="brow big" type="button" data-b="selProduct" data-id="' + esc(pr.id) + '">' +
-      '<span class="brow-ic">' + esc(APP.CH_IP[pr.channel] ? APP.CH_IP[pr.channel].split(" ")[0] : "📦") + "</span>" +
-      '<span class="brow-mid"><span class="brow-t">' + esc(pr.titleKo) + "</span>" +
-      '<span class="brow-s">' + esc(APP.catLbl(pr.category)) + " · " + esc(pr.region) + " · " + won(pr.retail) + " · " + (showPartner && pt ? esc(pt.company) : esc(t(APP.ST_PR[pr.status]))) + "</span></span>" +
+      '<span class="brow-ic' + (pr.image ? " has-img" : "") + '">' + (pr.image
+        ? '<img src="' + esc(imgSrc(pr.image)) + '" alt="">'
+        : esc(APP.CH_IP[pr.channel] ? APP.CH_IP[pr.channel].split(" ")[0] : "📦")) + "</span>" +
+      '<span class="brow-mid"><span class="brow-t">' + esc(pr.titleKo) + (air ? ' <i class="blive-pip">' + (air.status === "live" ? "🔴 LIVE" : "🎬 VOD") + "</i>" : "") + "</span>" +
+      '<span class="brow-s">' + esc(APP.catLbl(pr.category)) + " · " + esc(pr.region) + " · " + won(pr.retail) + " · " + (showPartner ? (pt ? esc(pt.company) : esc(t("p_hq"))) : esc(t(APP.ST_PR[pr.status]))) + "</span></span>" +
       APP.statusChip("pr", pr.status) + "</button>";
   }
   function productsAdmin() {
+    if (APP.V.pform) return productForm();
     if (APP.V.productSel) return productDetail(ST.productById(APP.V.productSel));
     const pend = APP.db().products.filter(function (p) { return p.status === "pending"; });
     const rest = APP.db().products.filter(function (p) { return p.status !== "pending"; });
     return '<div class="bcard-note top">' + esc(t("p_review_check")) + "</div>" +
+      '<div class="bbtn-row2"><button class="bbtn primary" type="button" data-b="pNew">' + ic("plus", 15) + esc(t("p_new_product")) + "</button>" +
+      '<span class="btiny">' + esc(t("p_hq_note")) + "</span></div>" +
       '<div class="bcard"><div class="bcard-h">' + esc(t("pending_queue")) + " <b class=\"bbadge\">" + pend.length + "</b></div>" +
       (pend.length ? pend.map(function (p) { return productRow(p, true); }).join("") : APP.emptyBox(t("none"))) + "</div>" +
       '<div class="bcard"><div class="bcard-h">' + esc(t("all_products")) + "</div>" +
@@ -148,23 +312,80 @@
     const p = partnerOfSession();
     if (!p) return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>";
     if (APP.V.pform) return productForm();
+    if (APP.V.productSel) return productDetail(ST.productById(APP.V.productSel));
     const mine = APP.db().products.filter(function (x) { return x.partnerId === p.id; });
-    return '<button class="bbtn primary" type="button" data-b="pNew">' + ic("plus", 15) + esc(t("p_submit")) + "</button>" +
+    return '<button class="bbtn primary" type="button" data-b="pNew">' + ic("plus", 15) + esc(t("p_new_product")) + "</button>" +
       (p.status !== "approved" ? '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>" : "") +
       '<div class="bcard"><div class="bcard-h">' + esc(t("my_products")) + "</div>" +
       (mine.length ? mine.map(function (x) { return productRow(x, false); }).join("") : APP.emptyBox(t("none"))) + "</div>";
   }
   function productDetail(pr) {
     if (!pr) return APP.emptyBox("-");
+    const s = ST.session();
+    const isPartner = !!(s && s.role === "partner");
+    const own = !isPartner || pr.partnerId === s.partnerId;
     const pt = ST.partnerById(pr.partnerId);
+    const l = liveOf(pr);
+    const v = (l && l.video) || {};
+    const vsrc = liveVideoSrc(l);
+    const liveCard = l
+      ? '<div class="bcard"><div class="bcard-h">📡 ' + esc(t("live_channel")) + " " + liveBadge(l) + "</div>" +
+        '<div class="bkv4">' +
+        "<div><span>" + esc(t("p_live_title")) + "</span><b>" + esc(l.title || "-") + "</b></div>" +
+        "<div><span>" + esc(t("p_live_status")) + "</span><b>" + esc(t(l.status === "live" ? "p_live_on" : l.status === "vod" ? "p_live_vod" : "p_live_standby")) + "</b></div>" +
+        "<div><span>URL</span><b>" + (l.url ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(String(l.url).slice(0, 46)) + "</a>" : "-") + "</b></div>" +
+        "<div><span>" + esc(t("p_live_deal")) + "</span><b>" + esc(l.deal || "-") + "</b></div>" +
+        (v.name ? "<div><span>영상 파일</span><b>" + esc(v.name) + "</b></div>" : "") +
+        "</div>" +
+        (vsrc ? '<video class="bvid" src="' + esc(vsrc) + '" controls playsinline preload="metadata"></video>' : "") +
+        (isPartner ? "" : '<div class="bbtn-row2">' +
+          (!l.approved
+            ? '<button class="bbtn sm primary" type="button" data-b="prLiveApprove" data-id="' + esc(pr.id) + '">' + ic("check", 14) + esc(t("live_approve")) + "</button>" +
+              '<button class="bbtn sm ghost" type="button" data-b="prLiveReject" data-id="' + esc(pr.id) + '">' + esc(t("live_reject")) + "</button>"
+            : (l.status === "standby"
+              ? '<button class="bbtn sm line" type="button" data-b="prLiveStart" data-id="' + esc(pr.id) + '">' + ic("check", 14) + esc(t("live_start")) + "</button>"
+              : '<button class="bbtn sm red" type="button" data-b="prLiveStop" data-id="' + esc(pr.id) + '">' + ic("x", 14) + esc(t("live_stop")) + "</button>")) +
+          "</div>") +
+        "</div>"
+      : "";
+    const adminActions = '<div class="bcard"><label class="bfield"><span>' + esc(t("review_note")) + '</span><textarea id="prNote" rows="2">' + esc(pr.note || "") + "</textarea></label>" +
+      '<div class="bbtn-row3">' +
+      '<button class="bbtn primary" type="button" data-b="prApprove" data-id="' + esc(pr.id) + '">' + ic("check", 15) + esc(t("approve_sell")) + "</button>" +
+      '<button class="bbtn violet" type="button" data-b="prFix" data-id="' + esc(pr.id) + '">' + ic("alert", 15) + esc(t("request_fix")) + "</button>" +
+      (pr.status === "approved"
+        ? '<button class="bbtn red" type="button" data-b="prPause" data-id="' + esc(pr.id) + '">' + ic("x", 15) + esc(t("pause_sell")) + "</button>"
+        : (pr.status === "paused" ? '<button class="bbtn teal" type="button" data-b="prResume" data-id="' + esc(pr.id) + '">' + ic("check", 15) + esc(t("resume_sell")) + "</button>"
+          : '<button class="bbtn red" type="button" data-b="prReject" data-id="' + esc(pr.id) + '">' + ic("x", 15) + esc(t("decide_reject")) + "</button>")) +
+      "</div></div>" +
+      '<div class="bcard"><div class="bcard-h">상품 데이터 관리</div>' +
+      '<div class="bbtn-row3">' +
+      '<button class="bbtn line" type="button" data-b="pEdit" data-id="' + esc(pr.id) + '">✏️ ' + esc(t("edit")) + "</button>" +
+      '<button class="bbtn red" type="button" data-b="prDelete" data-id="' + esc(pr.id) + '">🗑️ ' + esc(t("delete")) + "</button>" +
+      "</div>" +
+      '<div class="btiny">' + esc(t("p_delete_note")) + "</div></div>";
+    const partnerActions = own
+      ? '<div class="bcard"><div class="bcard-h">내 상품 관리 ' + APP.statusChip("pr", pr.status) + "</div>" +
+        '<div class="bcard-note">' + esc(pr.status === "approved" ? "판매중 — 소비자 화면에 노출되고 있습니다. 수정하면 재승인 요청으로 넘어갑니다."
+          : pr.status === "paused" ? "판매중지 — 소비자 화면에서 내려가 있습니다. 수정 후 다시 승인을 요청하세요."
+          : pr.status === "rejected" ? "반려된 상품입니다. 내용을 수정해 다시 승인을 요청할 수 있습니다."
+          : "본사 승인 대기 중입니다. 승인 전까지 소비자 화면에 노출되지 않습니다.") + "</div>" +
+        '<div class="bbtn-row3">' +
+        '<button class="bbtn primary" type="button" data-b="pEdit" data-id="' + esc(pr.id) + '">✏️ ' + esc(t("edit")) + "</button>" +
+        '<button class="bbtn red" type="button" data-b="prDelete" data-id="' + esc(pr.id) + '">🗑️ ' + esc(t("delete")) + "</button>" +
+        (pr.status === "approved" ? '<button class="bbtn violet" type="button" data-b="prPause" data-id="' + esc(pr.id) + '">' + ic("x", 15) + esc(t("pause_sell")) + "</button>"
+          : pr.status === "paused" ? '<button class="bbtn teal" type="button" data-b="prResume" data-id="' + esc(pr.id) + '">' + ic("check", 15) + esc(t("resume_sell")) + "</button>" : "") +
+        "</div>" +
+        '<div class="btiny">' + esc(t("p_delete_note")) + "</div></div>"
+      : '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>";
     return '<button class="bbtn sm ghost" type="button" data-b="backList">' + ic("back", 14) + esc(t("back_list")) + "</button>" +
       '<div class="bcard"><div class="bcard-h">' + esc(pr.titleKo) + " " + APP.statusChip("pr", pr.status) + "</div>" +
       '<div class="bform-s">' + esc(pr.titleEn) + "</div>" +
+      (pr.image ? '<div class="bhero"><img src="' + esc(imgSrc(pr.image)) + '" alt=""></div>' : "") +
       '<div class="bkv4">' +
       "<div><span>" + esc(t("channel")) + "</span><b>" + esc(APP.chLbl(pr.channel)) + "</b></div>" +
       "<div><span>" + esc(t("category")) + "</span><b>" + esc(APP.catLbl(pr.category)) + "</b></div>" +
       "<div><span>" + esc(t("p_region")) + "</span><b>" + esc(pr.region) + "</b></div>" +
-      "<div><span>" + esc(t("partner")) + "</span><b>" + esc(pt ? pt.company : "-") + " " + (pt ? APP.statusChip("p", pt.status) : "") + "</b></div>" +
+      "<div><span>" + esc(t("partner")) + "</span><b>" + (pt ? esc(pt.company) + " " + APP.statusChip("p", pt.status) : esc(t("p_hq"))) + "</b></div>" +
       "<div><span>" + esc(t("p_cost")) + "</span><b>" + won(pr.cost) + "</b></div>" +
       "<div><span>" + esc(t("p_wholesale")) + "</span><b>" + won(pr.wholesale) + "</b></div>" +
       "<div><span>" + esc(t("p_retail")) + "</span><b>" + won(pr.retail) + "</b></div>" +
@@ -172,6 +393,7 @@
       "<div><span>" + esc(t("p_stock")) + "</span><b>" + esc(pr.stock) + "</b></div>" +
       "<div><span>" + esc(t("p_departures")) + "</span><b>" + esc((pr.departures || []).map(APP.dLbl).join(" · ") || t("none")) + "</b></div>" +
       "</div></div>" +
+      liveCard +
       '<div class="bcard"><div class="bcard-h">' + esc(t("p_itin")) + " (본사 검수: 호텔 · 식당 실명)</div>" +
       '<div class="bp-itin">' + pr.itin.map(function (day, i) {
         return '<div class="bitin-day ro"><div class="bitin-head"><b>' + (i + 1) + "일차</b><span>" + esc(day.c) + "</span>" + (day.h ? '<span class="bhotel">' + ic("bed", 12) + " " + esc(day.h) + "</span>" : "") + "</div>" +
@@ -180,19 +402,57 @@
             return '<div class="bitin-row ro"><span class="w-t">' + esc(r[0]) + "</span><span class=\"bkind\">" + esc(meta ? meta[1] : r[1]) + "</span><span>" + esc(r[2]) + "</span></div>";
           }).join("") + "</div>";
       }).join("") + "</div></div>" +
-      '<div class="bcard"><label class="bfield"><span>' + esc(t("review_note")) + '</span><textarea id="prNote" rows="2">' + esc(pr.note || "") + "</textarea></label>" +
-      '<div class="bbtn-row3">' +
-      '<button class="bbtn primary" type="button" data-b="prApprove" data-id="' + esc(pr.id) + '">' + ic("check", 15) + esc(t("approve_sell")) + "</button>" +
-      '<button class="bbtn violet" type="button" data-b="prFix" data-id="' + esc(pr.id) + '">' + ic("alert", 15) + esc(t("request_fix")) + "</button>" +
-      (pr.status === "approved"
-        ? '<button class="bbtn red" type="button" data-b="prPause" data-id="' + esc(pr.id) + '">' + ic("x", 15) + esc(t("pause_sell")) + "</button>"
-        : (pr.status === "paused" ? '<button class="bbtn teal" type="button" data-b="prResume" data-id="' + esc(pr.id) + '">' + ic("check", 15) + esc(t("resume_sell")) + "</button>"
-          : '<button class="bbtn red" type="button" data-b="prReject" data-id="' + esc(pr.id) + '">' + ic("x", 15) + esc(t("decide_reject")) + "</button>")) +
-      "</div></div>";
+      (isPartner ? partnerActions : adminActions);
   }
 
-  A.pNew = function () { APP.V.pform = newPform(partnerOfSession()); render(); };
+  A.pNew = function () { APP.V.pform = newPform(partnerOfSession()); APP.V.productSel = null; render(); };
+  A.pCancel = function () { APP.V.pform = null; render(); };
   A.selProduct = function (el) { APP.V.productSel = el.dataset.id; APP.V.pform = null; render(); };
+  A.pEdit = function (el) {
+    const pr = ST.productById(el.dataset.id);
+    if (!pr) return;
+    const s = ST.session();
+    if (s && s.role === "partner" && pr.partnerId !== s.partnerId) { alert("내 상품만 수정할 수 있습니다"); return; }
+    APP.V.pform = pformFromProduct(pr);
+    APP.V.productSel = null;
+    render();
+  };
+  A.prDelete = function (el) {
+    const pr = ST.productById(el.dataset.id);
+    if (!pr) return;
+    const s = ST.session();
+    if (s && s.role === "partner" && pr.partnerId !== s.partnerId) { alert("내 상품만 삭제할 수 있습니다"); return; }
+    if (!confirm("「" + pr.titleKo + "」 상품을 완전히 삭제합니까?\n삭제하면 소비자 화면에서도 즉시 사라지며 복구할 수 없습니다.")) return;
+    const i = db().products.findIndex(function (x) { return x.id === pr.id; });
+    if (i >= 0) db().products.splice(i, 1);
+    APP.V.productSel = null;
+    APP.V.pform = null;
+    ST.save();
+    render();
+  };
+  A.pImgPick = function (el) { pformSync(); APP.V.pform.image = el.dataset.src || ""; render(); };
+  A.pImgClear = function () { pformSync(); APP.V.pform.image = ""; render(); };
+  A.pLiveSet = function (el) {
+    pformSync();
+    const f = APP.V.pform;
+    if (!f.live) f.live = emptyLive();
+    f.live.status = el.dataset.v || "standby";
+    render();
+  };
+  A.pLiveVideoClear = function () {
+    pformSync();
+    const f = APP.V.pform;
+    if (f.live) { f.live.video = null; f.live.videoPreview = null; }
+    render();
+  };
+  A.pLiveApprove = function () {
+    pformSync();
+    const f = APP.V.pform;
+    if (!f) return;
+    if (!f.live || !(f.live.title || f.live.url || (f.live.video && f.live.video.name))) { alert("라이브 제목이나 영상 URL을 먼저 입력하세요"); return; }
+    f.live.approved = !f.live.approved;
+    render();
+  };
   A.pAddDep = function () {
     const el = document.getElementById("pfDepDate");
     pformSync();
@@ -221,28 +481,99 @@
     if (!f.descEn) f.descEn = tr(f.descKo);
     render();
   };
-  A.pSave = function () {
+  A.pSave = function (el) {
     pformSync();
     const f = APP.V.pform;
+    const s = ST.session();
+    const admin = !!(s && s.role === "admin");
     const p = partnerOfSession();
-    if (!p || p.status !== "approved") { alert(t("p_need_partner")); return; }
+    if (!admin && (!p || p.status !== "approved")) { alert(t("p_need_partner")); return; }
     if (!f.titleKo || !f.region || !f.retail || !f.wholesale || !f.cost) { alert("필수: 제목(한국어) · 지역 · 원가 · 도매가 · 소비자가"); return; }
     if (f.wholesale > f.retail) { alert("도매가가 소비자가보다 큽니다"); return; }
+    const prev = f.id ? ST.productById(f.id) : null;
+    let partnerId = admin ? (f.partnerId || null) : p.id;
+    let status = admin ? ((el && el.dataset && el.dataset.status) || (prev ? prev.status : "pending")) : "pending";
+    if (partnerId) {
+      const pt = ST.partnerById(partnerId);
+      if (!pt) { alert("선택한 파트너를 찾을 수 없습니다"); return; }
+      if (status === "approved" && pt.status !== "approved") {
+        alert(pt.company + " 파트너가 아직 승인 상태가 아닙니다. 승인대기로 저장합니다.");
+        status = "pending";
+      }
+    }
+    if (status === "approved" && partnerId === null) {
+      /* HQ direct listing — allowed */
+    }
+    /* live channel: only keep it when something was entered */
+    let live = null;
+    if (f.live) {
+      const l = f.live;
+      const hasContent = !!(l.title || l.url || (l.video && l.video.name) || l.deal || l.approved);
+      if (hasContent) {
+        if (l.status !== "standby" && !l.title) { alert("라이브 방송 제목을 입력하세요"); return; }
+        if (l.status !== "standby" && !l.url && !(l.video && l.video.name)) { alert("라이브/영상 URL 또는 영상 파일을 첨부하세요"); return; }
+        live = {
+          title: l.title || "", url: l.url || "", deal: l.deal || "",
+          status: l.status || "standby", approved: !!l.approved,
+          video: l.video ? { name: l.video.name, type: l.video.type, size: l.video.size, data: l.video.data || null } : null,
+          updatedAt: Date.now()
+        };
+      }
+    }
     const rec = {
-      id: f.id || ST.nextId("pr"), partnerId: p.id, channel: f.channel, category: f.category,
+      id: f.id || ST.nextId("pr"), partnerId: partnerId, channel: f.channel, category: f.category,
       region: f.region, days: f.days || 1, nights: f.nights || 0,
       titleKo: f.titleKo, titleEn: f.titleEn || f.titleKo, descKo: f.descKo || "", descEn: f.descEn || "",
       route: f.route || "", badges: (f.badges || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean),
       itin: JSON.parse(JSON.stringify(f.itin)), stock: f.stock || 20, departures: f.departures.slice(),
       cost: f.cost, wholesale: f.wholesale, retail: f.retail,
-      status: "pending", note: "", createdAt: f.id ? (f.createdAt || Date.now()) : Date.now()
+      image: f.image || "", live: live,
+      status: status, note: prev ? (prev.note || "") : "",
+      createdAt: f.id ? (f.createdAt || (prev && prev.createdAt) || Date.now()) : Date.now()
     };
+    /* a partner changing broadcast content has to be re-approved by HQ */
+    if (!admin && live && prev && prev.live) {
+      const sig = function (x) { return [x.title, x.url, x.deal, x.status, (x.video && x.video.name) || ""].join("|"); };
+      if (sig(prev.live) !== sig(live)) rec.live.approved = false;
+    }
+    if (admin && rec.status === "approved" && rec.live && rec.live.status !== "standby" && !prev) rec.reviewedAt = Date.now();
     const i = db().products.findIndex(function (x) { return x.id === rec.id; });
     if (i >= 0) db().products[i] = rec; else db().products.unshift(rec);
     APP.V.pform = null;
+    if (admin && APP.V.view === "products") APP.V.productSel = rec.id;
     ST.save();
     render();
-    alert("상품이 등록되어 승인대기 큐에 들어갔습니다. 본사 최종 승인 후 소비자 화면에 노출됩니다.");
+    if (admin && status === "approved") alert("상품을 「판매중」으로 저장했습니다. 소비자 화면에 즉시 노출됩니다." + (rec.live && rec.live.status !== "standby" ? (rec.live.approved ? "\n라이브 채널도 함께 송출 중입니다." : "\n라이브는 「라이브 채널」 탭에서 승인하면 송출됩니다.") : ""));
+    else if (admin) alert("상품을 「승인대기」로 저장했습니다.");
+    else alert(prev ? "수정 내용을 저장하고 재승인을 요청했습니다. 본사 승인 후 소비자 화면에 반영됩니다." : "상품이 등록되어 승인대기 큐에 들어갔습니다. 본사 최종 승인 후 소비자 화면에 노출됩니다.");
+  };
+  /* ---- live channel control (admin / partner) ---- */
+  function liveTarget(id) {
+    const pr = ST.productById(id);
+    if (!pr || !liveOf(pr)) return null;
+    return pr;
+  }
+  A.prLiveApprove = function (el) {
+    const pr = liveTarget(el.dataset.id); if (!pr) return;
+    pr.live.approved = true; pr.live.approvedAt = Date.now();
+    ST.save(); render();
+  };
+  A.prLiveReject = function (el) {
+    const pr = liveTarget(el.dataset.id); if (!pr) return;
+    pr.live.approved = false; pr.live.rejectedAt = Date.now();
+    ST.save(); render();
+  };
+  A.prLiveStop = function (el) {
+    const pr = liveTarget(el.dataset.id); if (!pr) return;
+    pr.live.status = "standby";
+    ST.save(); render();
+  };
+  A.prLiveStart = function (el) {
+    const pr = liveTarget(el.dataset.id); if (!pr) return;
+    if (pr.live.url || (pr.live.video && pr.live.video.name) || pr.live.title) {
+      pr.live.status = "live";
+      ST.save(); render();
+    }
   };
   function prNote(id) {
     const pr = ST.productById(id);
@@ -252,8 +583,8 @@
   A.prApprove = function (el) {
     const pr = ST.productById(el.dataset.id);
     if (!pr) return;
-    const pt = ST.partnerById(pr.partnerId);
-    if (!pt || pt.status !== "approved") { alert("파트너가 승인 상태가 아니므로 상품을 판매할 수 없습니다"); return; }
+    const pt = pr.partnerId ? ST.partnerById(pr.partnerId) : null;
+    if (pr.partnerId && (!pt || pt.status !== "approved")) { alert("파트너가 승인 상태가 아니므로 상품을 판매할 수 없습니다"); return; }
     prNote(pr.id);
     pr.status = "approved"; pr.reviewedAt = Date.now();
     ST.save(); APP.V.productSel = null; render();
@@ -496,7 +827,71 @@
       '<div class="bp-sum"><div class="bp-sum-row grand"><span>Net payout</span><span>' + esc(ST.money(sv.currency, net)) + "</span></div></div>"));
   };
 
-  window.B2B_VIEWS = { products: productsAdmin, myproducts: myproducts, orders: ordersView, settle: settleAdmin, mysettle: settlePartner };
+  /* ================= LIVE CHANNEL (방송 관리) ================= */
+  function liveRow(pr, admin) {
+    const pt = ST.partnerById(pr.partnerId);
+    const l = pr.live || {};
+    const v = l.video || {};
+    const air = l.approved && l.status !== "standby";
+    const acts = [];
+    if (admin && !l.approved) {
+      acts.push('<button class="bbtn xs primary" type="button" data-b="prLiveApprove" data-id="' + esc(pr.id) + '">' + ic("check", 12) + esc(t("live_approve")) + "</button>");
+      acts.push('<button class="bbtn xs ghost" type="button" data-b="prLiveReject" data-id="' + esc(pr.id) + '">' + esc(t("live_reject")) + "</button>");
+    }
+    if (air) acts.push('<button class="bbtn xs red" type="button" data-b="prLiveStop" data-id="' + esc(pr.id) + '">' + ic("x", 12) + esc(t("live_stop")) + "</button>");
+    else if (l.approved) acts.push('<button class="bbtn xs line" type="button" data-b="prLiveStart" data-id="' + esc(pr.id) + '">' + ic("check", 12) + esc(t("live_start")) + "</button>");
+    acts.push('<button class="bbtn xs line" type="button" data-b="pEdit" data-id="' + esc(pr.id) + '">✏️ ' + esc(t("edit")) + "</button>");
+    const vsrc = liveVideoSrc(l);
+    return '<div class="blive-row">' +
+      '<div class="blive-thumb">' + (pr.image
+        ? '<img src="' + esc(imgSrc(pr.image)) + '" alt="">'
+        : '<span>📡</span>') + (air ? '<i class="blive-live-tag">' + (l.status === "live" ? "🔴 LIVE" : "VOD") + "</i>" : "") + "</div>" +
+      '<div class="blive-info">' +
+      '<div class="blive-row-h"><b>' + esc(l.title || pr.titleKo) + "</b>" + liveBadge(l) + "</div>" +
+      '<div class="btiny">' + esc(pr.titleKo) + " · " + (pt ? esc(pt.company) : esc(t("p_hq"))) + " · " + esc(APP.chLbl(pr.channel)) + " · " + won(pr.retail) + "</div>" +
+      (l.deal ? '<div class="blive-deal">🎁 ' + esc(l.deal) + "</div>" : "") +
+      (l.url ? '<div class="btiny blive-url">🔗 ' + esc(l.url) + "</div>" : "") +
+      (v.name ? '<div class="btiny">🎞 ' + esc(v.name) + " · " + Math.round((v.size || 0) / 1024) + "KB</div>" : "") +
+      (vsrc ? '<video class="bvid sm" src="' + esc(vsrc) + '" controls playsinline preload="metadata"></video>' : "") +
+      '<div class="bbtn-row2">' + acts.join("") + "</div>" +
+      "</div></div>";
+  }
+  function livesView(admin) {
+    if (APP.V.pform) return productForm();
+    const p = partnerOfSession();
+    if (!admin && !p) return '<div class="bwarn">' + ic("alert", 16) + "<span>" + esc(t("p_need_partner")) + "</span></div>";
+    const base = db().products.filter(function (x) { return admin || x.partnerId === p.id; });
+    const withLive = base.filter(function (x) { return liveOf(x); });
+    const pend = withLive.filter(function (x) { return !x.live.approved; });
+    const air = withLive.filter(function (x) { return x.live.approved && x.live.status !== "standby"; });
+    const idle = withLive.filter(function (x) { return x.live.approved && x.live.status === "standby"; });
+    const attachable = base.filter(function (x) { return !liveOf(x) && x.status !== "rejected"; });
+    return '<div class="bcard-note top">' + esc(t("p_live_note")) + "</div>" +
+      '<div class="bkpis">' +
+      kpi(t("live_onair"), String(air.length), air.length ? "coral" : "", air.length ? "LIVE 중계" : "") +
+      kpi(t("live_ready"), String(idle.length), idle.length ? "teal" : "", idle.length ? "승인 후 대기" : "") +
+      kpi(t("live_pending"), String(pend.length), pend.length ? "amber" : "", pend.length ? "본사 승인 필요" : "") +
+      "</div>" +
+      (air.length ? '<div class="bcard"><div class="bcard-h">🔴 ' + esc(t("live_onair")) + ' <b class="bbadge">' + air.length + "</b>" +
+        '<a class="bbtn xs line blive-open" href="../korea/" target="_blank" rel="noopener">↗ ' + esc(t("consumer_link")) + "</a></div>" +
+        air.map(function (x) { return liveRow(x, admin); }).join("") + "</div>" : "") +
+      (pend.length ? '<div class="bcard"><div class="bcard-h">⏳ ' + esc(t("live_pending")) + ' <b class="bbadge">' + pend.length + "</b></div>" +
+        pend.map(function (x) { return liveRow(x, admin); }).join("") + "</div>" : "") +
+      (idle.length ? '<div class="bcard"><div class="bcard-h">⏸ ' + esc(t("live_ready")) + "</div>" +
+        idle.map(function (x) { return liveRow(x, admin); }).join("") + "</div>" : "") +
+      (!withLive.length ? '<div class="bcard">' + APP.emptyBox(t("live_none")) + "</div>" : "") +
+      '<div class="bcard"><div class="bcard-h">' + esc(t("live_attach_title")) + "</div>" +
+      (attachable.length ? attachable.map(function (x) {
+        return '<div class="brow"><span class="brow-mid"><span class="brow-t">' + esc(x.titleKo) + "</span>" +
+          '<span class="brow-s">' + esc(APP.catLbl(x.category)) + " · " + esc(x.region) + " · " + esc(t(APP.ST_PR[x.status])) + "</span></span>" +
+          '<button class="bbtn xs primary" type="button" data-b="pEdit" data-id="' + esc(x.id) + '">📡 ' + esc(t("live_attach")) + "</button></div>";
+      }).join("") : APP.emptyBox(t("none"))) + "</div>" +
+      '<div class="bbtn-row2"><button class="bbtn primary" type="button" data-b="pNew">' + ic("plus", 15) + esc(t("p_new_product")) + "</button></div>";
+  }
+  function livesAdmin() { return livesView(true); }
+  function livesPartner() { return livesView(false); }
+
+  window.B2B_VIEWS = { products: productsAdmin, myproducts: myproducts, lives: livesAdmin, mylive: livesPartner, orders: ordersView, settle: settleAdmin, mysettle: settlePartner };
 
   /* ================= wire-up ================= */
   Object.assign(APP.actions, A);
@@ -517,6 +912,38 @@
   });
   document.addEventListener("change", function (e) {
     if (e.target && e.target.id && e.target.id.indexOf("pf") === 0) pformSync();
+  });
+  /* cover image upload (resized to 720px before it is stored) */
+  document.addEventListener("change", function (e) {
+    const el = e.target;
+    if (!el || !el.dataset || el.dataset.pimg == null) return;
+    const file = el.files && el.files[0];
+    if (!file) return;
+    pformSync();
+    shrinkImage(file, function (dataUrl) {
+      if (!APP.V.pform) return;
+      if (!dataUrl) { alert("이미지를 읽을 수 없습니다"); return; }
+      APP.V.pform.image = dataUrl;
+      render();
+    });
+  });
+  /* live video upload (mp4 / webm preview) */
+  document.addEventListener("change", function (e) {
+    const el = e.target;
+    if (!el || !el.dataset || el.dataset.pvid == null) return;
+    const file = el.files && el.files[0];
+    if (!file) return;
+    pformSync();
+    readVideo(file, function (rec) {
+      if (!APP.V.pform) return;
+      const f = APP.V.pform;
+      if (!f.live) f.live = emptyLive();
+      f.live.video = { name: rec.name, type: rec.type, size: rec.size, data: rec.data || null };
+      f.live.videoPreview = rec.preview || null;
+      if (f.live.status === "standby") f.live.status = "live";
+      if (!f.live.title) f.live.title = f.titleKo ? f.titleKo + " 라이브" : "";
+      render();
+    });
   });
   document.addEventListener("koreapass-b2b-changed", render);
   window.addEventListener("storage", function (e) { if (!e || !e.key || e.key === ST.KEY) render(); });
