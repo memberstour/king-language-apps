@@ -280,7 +280,8 @@ h1 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
   .bnav-i { padding: 9px 11px; }
   .bside-foot { flex-direction: row; }
   .bfoot-link span, .bfoot-btn { font-size: 10.5px; padding: 7px 9px; }
-  .bfoot-link { max-width: 96px; overflow: hidden; }
+  .bside { flex-wrap: wrap; }
+  .bside-foot { width: 100%; justify-content: flex-end; }
   .bkpis { grid-template-columns: repeat(2, 1fr); }
   .bgrid2 { grid-template-columns: 1fr; }
   .bkv4 { grid-template-columns: repeat(2, 1fr); }
