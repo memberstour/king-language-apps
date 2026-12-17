@@ -64,6 +64,10 @@
       '<div class="row-body"><div class="row-t">출국 전 3가지는 꼭 확인</div>' +
       '<div class="row-s">여권 유효기간 6개월 · 전자허가(ESTA·TDAC) · 여행자보험</div></div></div>' +
       '<p class="tiny" style="text-align:center;padding:2px 0 4px">샘플 데이터 · 실제 결제는 이뤄지지 않습니다</p>' +
+      '<a class="adm-entry" href="../b2b/" target="_blank" rel="noopener"><span class="adm-entry-ic">' + ic("globe", 15) + "</span>" +
+      '<span class="adm-entry-t">B2B 파트너 포털 · 통합 ERP</span>' +
+      '<span class="adm-entry-s">해외 랜드사 입점 심사 · 상품 승인 · 다통화 정산</span>' +
+      '<span class="adm-entry-go">' + ic("chevron", 15) + "</span></a>" +
       "</div>";
   }
 

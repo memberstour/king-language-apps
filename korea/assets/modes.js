@@ -495,6 +495,7 @@
     item.id = "b" + Date.now() + Math.floor(Math.random() * 90);
     p.bookings.unshift(item);
     save();
+    try { if (window.B2B_BRIDGE) window.B2B_BRIDGE.mirrorBooking(item, MODE); } catch (e) { /* mirror is best-effort */ }
     return item;
   }
   function bookingById(id) { return (part(MODE).bookings || []).filter(function (b) { return b.id === id; })[0]; }

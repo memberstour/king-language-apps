@@ -198,6 +198,10 @@
         return '<button class="subtab' + (tab === x[0] ? " on" : "") + '" type="button" data-act="admTab" data-v="' + x[0] + '">' + esc(t(x[1])) + "</button>";
       }).join("") + "</div>" +
       (tab === "product" ? productForm() : tab === "settle" ? settlement() : queueBlock()) +
+      '<a class="adm-entry" href="../b2b/" target="_blank" rel="noopener" style="margin-top:10px"><span class="adm-entry-ic">' + ic("users", 15) + "</span>" +
+        '<span class="adm-entry-t">B2B 파트너 포털 · 통합 ERP 열기</span>' +
+        '<span class="adm-entry-s">입점 심사(KYB) · 상품 승인 큐 · 오더 · 다통화 정산 · 전자세금계산서/CI 발행</span>' +
+        '<span class="adm-entry-go">' + ic("chevron", 15) + "</span></a>" +
       '<button class="btn btn-ghost btn-block" type="button" data-act="admBack">' + esc(t("adm_back")) + "</button>" +
       '<p class="tiny" style="text-align:center">' + esc(t("adm_demo")) + "</p>" +
       "</div>";

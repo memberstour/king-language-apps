@@ -120,6 +120,9 @@
       '<button class="adm-entry" type="button" data-act="goAdmin"><span class="adm-entry-ic">' + ic("shield", 15) + '</span>' +
         '<span class="adm-entry-t">' + esc(t("adm_go")) + '</span><span class="adm-entry-s">' + esc(t("adm_sub")) + '</span>' +
         '<span class="adm-entry-go">' + ic("chevron", 15) + '</span></button>' +
+      '<a class="adm-entry" href="../b2b/" target="_blank" rel="noopener"><span class="adm-entry-ic">' + ic("users", 15) + '</span>' +
+        '<span class="adm-entry-t">B2B 파트너 포털 · 통합 ERP</span><span class="adm-entry-s">입점 심사(KYB) · 상품 승인 · 다통화 정산</span>' +
+        '<span class="adm-entry-go">' + ic("chevron", 15) + '</span></a>' +
       "</div>";
   }
 

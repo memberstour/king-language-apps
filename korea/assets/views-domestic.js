@@ -72,6 +72,10 @@
       '<div class="row-body"><div class="row-t">국가유공자 · 장애인 감면</div>' +
       '<div class="row-s">KTX 30% · 국립공원 무료 · 문화시설 감면 (증서 지참, 창구 발권)</div></div></div>' +
       '<p class="tiny" style="text-align:center;padding:2px 0 4px">샘플 데이터 · 실제 결제는 이뤄지지 않습니다</p>' +
+      '<a class="adm-entry" href="../b2b/" target="_blank" rel="noopener"><span class="adm-entry-ic">' + ic("users", 15) + "</span>" +
+      '<span class="adm-entry-t">B2B 파트너 포털 · 통합 ERP</span>' +
+      '<span class="adm-entry-s">입점 심사(KYB) · 상품 승인 · 오더 · 국내·해외 정산</span>' +
+      '<span class="adm-entry-go">' + ic("chevron", 15) + "</span></a>" +
       "</div>";
   }
 
