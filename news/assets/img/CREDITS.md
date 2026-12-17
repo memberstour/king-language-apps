@@ -20,7 +20,6 @@
 | oreum.jpg | Oreum | KOCIS_Jeju_Island_(5983304062).jpg | https://commons.wikimedia.org/wiki/File:KOCIS_Jeju_Island_%285983304062%29.jpg |
 | seodaemun.jpg | Seodaemun District | Independence_Gate_and_Hyeonjeo_overpass.jpg | https://commons.wikimedia.org/wiki/File:Independence_Gate_and_Hyeonjeo_overpass.jpg |
 | shanghai.jpg | Shanghai | Huangpu_Park_20124-Shanghai_(32208802494).jpg | https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg |
-| toyama_tram.jpg | Toyama Chihō Railway | Chitetsu_logomark.svg | https://commons.wikimedia.org/wiki/File:Chitetsu_logomark.svg |
 | toyama_tram.jpg | Toyama Light Rail | MillionMemorialTLR0606.jpg | https://commons.wikimedia.org/wiki/File:MillionMemorialTLR0606.jpg |
 | yangyang.jpg | Yangyang County | Panoramic_view_of_Yangyang-eup.jpg | https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Yangyang-eup.jpg |
 
