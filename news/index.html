@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
+<title>히든로컬타임즈 · Hidden Local Times</title>
+<meta name="description" content="히든로컬타임즈(Hidden Local Times) — 아무도 알려 주지 않은 지역을 찾아다니는 로컬·여행 전문 인터넷신문. 한국 로컬, 글로벌 로컬, 축제·미식, 관광 산업, 현장 포토·영상.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="히든로컬타임즈 · Hidden Local Times">
+<meta property="og:title" content="히든로컬타임즈 · Hidden Local Times">
+<meta property="og:description" content="아무도 알려 주지 않은 지역을 찾아다니는 로컬·여행 전문 인터넷신문.">
+<meta property="og:url" content="https://memberstour.github.io/king-language-apps/news/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="히든로컬타임즈 · Hidden Local Times">
+<meta name="twitter:description" content="아무도 알려 주지 않은 지역을 찾아다니는 로컬·여행 전문 인터넷신문.">
+<link rel="canonical" href="https://memberstour.github.io/king-language-apps/news/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f2a4a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' font-weight='700' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/news.css">
+<link rel="preload" href="assets/fonts/hlt-serif-ko.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#stream" data-i18n="skip">본문으로 바로 가기</a>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <div class="head-top">
+      <p class="head-meta">
+        <span class="edition" data-i18n="edition">창간 준비호</span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span id="issueDate">2026년 12월 17일 목요일</span>
+      </p>
+      <div class="head-tools">
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <label class="sr-only" for="searchInput" data-i18n="searchLabel">기사 검색</label>
+          <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2 21 21"/></svg>
+          <input id="searchInput" type="search" name="q" placeholder="기사 검색" data-i18n-ph="searchPh" enterkeyhint="search">
+          <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+        <div class="lang" id="langSwitch" role="group" aria-label="언어 전환 / Language">
+          <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="btn-submit" id="openEditor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg>
+          <span data-i18n="submitBtn">기사 송고</span>
+        </button>
+      </div>
+    </div>
+
+    <a class="masthead" href="./" aria-label="히든로컬타임즈 홈">
+      <span class="mast-rule" aria-hidden="true"></span>
+      <h1 class="mast-title">
+        <span class="mast-ko" id="mastKo">히든로컬타임즈</span>
+      </h1>
+      <p class="mast-en" id="mastEn">Hidden Local Times</p>
+      <p class="mast-tag" data-i18n="tagline">아무도 알려 주지 않은 지역을 찾아다니는 로컬·여행 전문 인터넷신문</p>
+    </a>
+
+    <nav class="catnav" id="catNav" aria-label="기사 카테고리"></nav>
+  </div>
+</header>
+
+<div class="ticker" id="ticker" aria-label="속보">
+  <div class="ticker-inner">
+    <span class="ticker-label" data-i18n="breaking">속보</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+    <button type="button" class="ticker-pause" id="tickerPause" aria-label="속보 멈춤" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+    </button>
+  </div>
+</div>
+
+<main class="page">
+  <section class="lead" id="lead" aria-label="주요 기사"></section>
+
+  <div class="content-row">
+    <section class="stream" id="stream" aria-labelledby="streamTitle" tabindex="-1">
+      <div class="stream-head">
+        <h2 class="stream-title" id="streamTitle">최신 기사</h2>
+        <p class="stream-count" id="streamCount"></p>
+      </div>
+      <div class="cards" id="cardGrid"></div>
+      <p class="empty" id="emptyState" hidden>
+        <span data-i18n="emptyTitle">조건에 맞는 기사가 없습니다.</span>
+        <button type="button" class="link-btn" id="emptyReset" data-i18n="emptyReset">전체 기사 보기</button>
+      </p>
+    </section>
+
+    <aside class="rail" aria-label="부가 정보">
+      <section class="rail-box">
+        <h3 class="rail-h" data-i18n="railRank">많이 읽은 기사</h3>
+        <ol class="rank" id="rankList"></ol>
+      </section>
+
+      <section class="rail-box">
+        <h3 class="rail-h" data-i18n="railRegion">지역 특집</h3>
+        <div class="chips" id="regionChips"></div>
+      </section>
+
+      <a class="rail-pass" href="../korea/" id="railPass">
+        <span class="rail-pass-kicker">Korea Pass</span>
+        <strong data-i18n="railPassTitle">이 지역 여행, 한 번에 예약</strong>
+        <span data-i18n="railPassDesc">기사 속 골목과 시장을 일정으로 옮겨 드립니다.</span>
+        <span class="rail-pass-go" data-i18n="railPassGo">여행 상품 보기 →</span>
+      </a>
+
+      <section class="rail-box rail-desk">
+        <h3 class="rail-h" data-i18n="railDesk">편집국 · 제보</h3>
+        <p data-i18n="railDeskText">현장에서 본 것을 보내 주세요. 채택된 제보는 취재를 거쳐 기사로 게재됩니다.</p>
+        <button type="button" class="btn-ghost" id="openEditor2" data-i18n="railDeskBtn">기사 송고(편집국) 열기</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <p class="foot-logo">히든로컬타임즈 <span>Hidden Local Times</span></p>
+      <p class="foot-slogan" data-i18n="tagline">아무도 알려 주지 않은 지역을 찾아다니는 로컬·여행 전문 인터넷신문</p>
+    </div>
+
+    <dl class="foot-legal">
+      <div><dt>제호</dt><dd>히든로컬타임즈 (Hidden Local Times)</dd></div>
+      <div><dt>발행인·편집인</dt><dd>이승우</dd></div>
+      <div><dt>청소년보호책임자</dt><dd>이승우</dd></div>
+      <div><dt>등록번호</dt><dd>인터넷신문 등록 준비중</dd></div>
+      <div><dt>발행소</dt><dd>서울특별시</dd></div>
+      <div><dt>제보 안내</dt><dd>상단 ‘기사 송고(편집국)’ 메뉴 또는 편집국 메일 editor@hiddenlocaltimes.kr (준비중)</dd></div>
+    </dl>
+
+    <p class="foot-law" data-i18n="footLaw">히든로컬타임즈는 「신문 등의 진흥에 관한 법률」에 따른 인터넷신문 등록을 준비하고 있으며, 자체 생산 기사 30% 이상 편성과 주 1회 이상 발행을 준수합니다. 게재된 기사는 창간 준비호 샘플 콘텐츠를 포함합니다.</p>
+
+    <div class="foot-links">
+      <button type="button" class="link-btn" data-info="youth" data-i18n="footYouth">청소년보호정책</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-info="ethics" data-i18n="footEthics">기사 윤리·정정 보도</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-info="privacy" data-i18n="footPrivacy">개인정보 처리방침</button>
+    </div>
+    <p class="foot-copy">© 2026 히든로컬타임즈 · Hidden Local Times. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- 기사 상세 -->
+<div class="sheet" id="articleSheet" hidden>
+  <div class="sheet-backdrop" data-close="article"></div>
+  <div class="sheet-panel sheet-panel--article" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+    <div class="sheet-bar">
+      <span class="sheet-kicker" id="aKicker"></span>
+      <button type="button" class="sheet-close" data-close="article" aria-label="기사 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll" id="articleScroll"></div>
+  </div>
+</div>
+
+<!-- 편집국(기사 송고) -->
+<div class="sheet" id="editorSheet" hidden>
+  <div class="sheet-backdrop" data-close="editor"></div>
+  <div class="sheet-panel sheet-panel--editor" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="sheet-bar">
+      <span class="sheet-kicker" data-i18n="edDesk">편집국</span>
+      <button type="button" class="sheet-close" data-close="editor" aria-label="편집국 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll">
+      <h2 class="ed-title" id="edTitle" data-i18n="edTitle">기사 송고</h2>
+      <p class="ed-sub" data-i18n="edSub">제목과 본문을 입력하면 편집국 데모 목록에 즉시 등록되고, 뉴스 목록에도 바로 노출됩니다. 데모는 이 브라우저에만 저장됩니다.</p>
+
+      <form class="ed-form" id="submitForm" novalidate>
+        <div class="field">
+          <label for="edHeadline" data-i18n="edHeadline">제목</label>
+          <input id="edHeadline" name="headline" type="text" maxlength="90" required placeholder="예: 은평 골목의 40년 철물점">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="edCat" data-i18n="edCat">카테고리</label>
+            <select id="edCat" name="cat"></select>
+          </div>
+          <div class="field">
+            <label for="edAuthor" data-i18n="edAuthor">작성자</label>
+            <input id="edAuthor" name="author" type="text" maxlength="30" required placeholder="예: 이승우">
+          </div>
+        </div>
+        <div class="field">
+          <label for="edDek" data-i18n="edDek">요약</label>
+          <textarea id="edDek" name="dek" rows="2" maxlength="220" required placeholder="한두 문장으로 요약"></textarea>
+        </div>
+        <div class="field">
+          <label for="edBody" data-i18n="edBody">본문</label>
+          <textarea id="edBody" name="body" rows="7" required placeholder="현장에서 본 것, 들은 것을 그대로 적어 주세요. 문단은 빈 줄로 나눕니다."></textarea>
+        </div>
+        <p class="ed-error" id="edError" role="alert" hidden></p>
+        <div class="ed-actions">
+          <button type="submit" class="btn-primary" data-i18n="edSubmit">기사 송고</button>
+          <button type="button" class="btn-ghost" data-close="editor" data-i18n="edCancel">닫기</button>
+        </div>
+      </form>
+
+      <section class="ed-list-wrap">
+        <h3 class="ed-list-h">
+          <span data-i18n="edListTitle">편집국 접수함</span>
+          <span class="ed-list-count" id="edListCount"></span>
+        </h3>
+        <ul class="ed-list" id="edList"></ul>
+        <p class="ed-list-empty" id="edListEmpty" data-i18n="edListEmpty">아직 접수된 기사가 없습니다.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 정책 안내 -->
+<div class="sheet" id="infoSheet" hidden>
+  <div class="sheet-backdrop" data-close="info"></div>
+  <div class="sheet-panel sheet-panel--info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="sheet-bar">
+      <span class="sheet-kicker" data-i18n="infoKicker">안내</span>
+      <button type="button" class="sheet-close" data-close="info" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll">
+      <h2 class="ed-title" id="infoTitle"></h2>
+      <div class="info-body" id="infoBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/articles.js"></script>
+<script src="assets/news.js"></script>
+</body>
+</html>
