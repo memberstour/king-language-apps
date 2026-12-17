@@ -137,7 +137,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:3px 9px;
   background:var(--red);border-radius:2px;margin-right:12px;
 }
-.ticker-viewport{flex:1 1 auto;overflow:hidden;min-width:0;mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.ticker-viewport{flex:1 1 auto;overflow:hidden;min-width:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .ticker-track{display:flex;gap:0;width:max-content;animation:ticker 58s linear infinite}
 .ticker-track.paused{animation-play-state:paused}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -161,7 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .story > a{display:block;min-width:0}
 .story--hero .story-body{padding-top:14px}
 .story-thumb{display:block;width:100%;position:relative;overflow:hidden;background:#e6e0d2;aspect-ratio:16/10}
-.story--hero .story-thumb{aspect-ratio:16/9;max-height:332px}
+.story--hero .story-thumb{aspect-ratio:16/9;max-height:280px}
 .story-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .story:hover .story-thumb img{transform:scale(1.025)}
 .story-thumb--text{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;
@@ -292,7 +294,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ------------------------------------------------------------------ sheet */
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet-backdrop{position:absolute;inset:0;background:rgba(18,15,11,.52);backdrop-filter:blur(3px);animation:fade .2s ease}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(18,15,11,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet-panel{
   position:relative;background:var(--card);width:min(920px,94vw);max-height:92vh;
@@ -465,6 +467,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .mast-en{letter-spacing:.3em}
   .mast-tag{font-size:11.5px;line-height:1.45;margin-top:5px;padding:0 6px}
   .catnav{justify-content:flex-start;padding:0 4px;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
     mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
   .catnav button{padding:10px 12px;font-size:14px}
   .cards{grid-template-columns:minmax(0,1fr);gap:22px}
