@@ -1,0 +1,107 @@
+/* Korea Pass B2B — white-label partner storefront (store.html?p=partnerId). Brand colour via --wl. */
+:root { --wl: #0B1B3B; --ink: #16213A; --mut: #64708C; --line: #E4E9F2; --bg: #F4F6FB; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; }
+input, textarea { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+img { display: block; }
+
+.wl-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+.wl-head { background: linear-gradient(135deg, var(--wl), #0B1B3B 135%); color: #fff; padding: 16px 18px 18px; }
+.wl-head-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wl-logo {
+  width: 44px; height: 44px; border-radius: 13px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
+  display: grid; place-items: center; font-weight: 900; font-size: 19px; flex: 0 0 auto;
+}
+.wl-brand { flex: 1 1 180px; min-width: 0; }
+.wl-brand b { display: block; font-size: 17px; letter-spacing: -0.02em; line-height: 1.3; overflow-wrap: anywhere; }
+.wl-brand i { display: block; font-style: normal; font-size: 11.5px; color: rgba(255, 255, 255, .72); margin-top: 1px; }
+.wl-powered { font-size: 10.5px; letter-spacing: .06em; color: rgba(255, 255, 255, .66); background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+.wl-main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 18px 16px 36px; display: flex; flex-direction: column; gap: 14px; }
+.wl-hero { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 17px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.wl-hero-t { flex: 1 1 220px; min-width: 0; }
+.wl-hero h1 { font-size: 18px; letter-spacing: -0.02em; color: var(--wl); line-height: 1.35; }
+.wl-hero p { font-size: 12px; color: var(--mut); margin-top: 4px; line-height: 1.6; }
+.wl-hero-tag { font-size: 11px; font-weight: 800; color: var(--wl); background: #EEF3FB; border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
+
+.wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.wl-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(10, 20, 50, .05); }
+.wl-cover { height: 150px; background: #DCE6F8; display: grid; place-items: center; font-size: 36px; overflow: hidden; }
+.wl-cover img { width: 100%; height: 100%; object-fit: cover; }
+.wl-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.wl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.wl-tag { font-size: 10px; font-weight: 800; color: var(--wl); background: #EEF3FB; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.wl-tag.hot { color: #D9482B; background: #FFE9E7; }
+.wl-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+.wl-desc { font-size: 11.5px; color: var(--mut); line-height: 1.55; overflow-wrap: anywhere; }
+.wl-meta { font-size: 11px; color: var(--mut); display: flex; gap: 4px 9px; flex-wrap: wrap; margin-top: 2px; }
+.wl-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.wl-price { flex: 1 1 110px; min-width: 0; }
+.wl-price span { display: block; font-size: 10px; color: var(--mut); font-weight: 700; }
+.wl-price b { display: block; font-size: 17px; font-weight: 850; letter-spacing: -0.02em; color: var(--wl); overflow-wrap: anywhere; }
+.wl-book {
+  border: 0; border-radius: 11px; padding: 10px 15px; color: #fff; font-weight: 800; font-size: 12.5px; white-space: nowrap;
+  background: linear-gradient(135deg, var(--wl), #0B1B3B);
+  box-shadow: 0 8px 16px -10px rgba(11, 27, 59, .8);
+}
+.wl-book:hover { filter: brightness(1.12); }
+.wl-note { font-size: 10.5px; color: var(--mut); text-align: center; line-height: 1.6; }
+
+/* state / locked pages */
+.wl-state { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 34px 18px; text-align: center; }
+.wl-state-ic { font-size: 38px; margin-bottom: 8px; }
+.wl-state h1 { font-size: 18px; color: var(--wl); margin-bottom: 8px; }
+.wl-state p { font-size: 12.5px; color: var(--mut); line-height: 1.65; max-width: 430px; margin: 0 auto; }
+
+/* booking success */
+.wl-done { background: #F0FAF4; border: 1px solid #9BD8BC; border-radius: 16px; padding: 16px 17px; display: flex; flex-direction: column; gap: 8px; }
+.wl-done h2 { font-size: 16px; color: #0B7A5E; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.wl-done-ic { width: 22px; height: 22px; border-radius: 50%; background: #0B8A5C; color: #fff; display: inline-grid; place-items: center; font-size: 13px; font-weight: 900; flex: 0 0 auto; }
+.wl-done-sub { font-size: 12px; color: #2A5F4E; line-height: 1.6; overflow-wrap: anywhere; }
+.wl-break { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wl-break > div { background: #fff; border: 1px solid #CBE9DB; border-radius: 11px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.wl-break span { font-size: 10px; color: var(--mut); font-weight: 700; }
+.wl-break b { font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; }
+.wl-break b.wl-teal { color: #0B8A5C; }
+.wl-done-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.wl-btn-line { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 750; text-decoration: none; }
+.wl-done .wl-note { text-align: left; }
+
+/* modal booking sheet */
+.wl-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.wl-backdrop { position: absolute; inset: 0; background: rgba(9, 16, 34, .58); }
+.wl-sheet { position: relative; background: #fff; border-radius: 18px; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; padding: 20px 18px 18px; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55); display: flex; flex-direction: column; gap: 4px; }
+.wl-x { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #F1F4FA; color: var(--mut); font-size: 16px; line-height: 1; }
+.wl-sheet h3 { font-size: 16px; letter-spacing: -0.02em; color: var(--ink); padding-right: 34px; line-height: 1.35; overflow-wrap: anywhere; }
+.wl-sheet-sub { font-size: 11.5px; color: var(--mut); margin-bottom: 8px; }
+.wl-field { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.wl-field span { font-size: 11px; font-weight: 750; color: var(--mut); }
+.wl-field input { border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; font-size: 13px; background: #FBFCFE; width: 100%; }
+.wl-field input:focus { outline: 2px solid #C9D8F2; border-color: #9FB6DF; }
+.wl-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wl-sum { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 4px 0; }
+.wl-sum span { color: var(--mut); }
+.wl-sum b { color: var(--ink); }
+.wl-total { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 850; color: var(--wl); border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 9px; }
+.wl-err { color: #DC2626; font-size: 11.5px; font-weight: 700; min-height: 16px; margin-top: 4px; }
+.wl-sheet .wl-book { width: 100%; padding: 13px; font-size: 13.5px; margin-top: 4px; }
+
+.wl-foot-note { font-size: 10.5px; color: var(--mut); text-align: center; line-height: 1.7; padding: 6px 12px 0; }
+.wl-link { color: var(--mut); text-decoration: underline; }
+
+@media (min-width: 700px) {
+  .wl-head { padding: 20px 22px 22px; }
+  .wl-main { padding: 22px 20px 44px; gap: 16px; }
+}
+@media (max-width: 520px) {
+  .wl-grid { grid-template-columns: 1fr; }
+  .wl-break { grid-template-columns: 1fr; }
+  .wl-modal { align-items: flex-end; padding: 0; }
+  .wl-sheet { max-width: none; border-radius: 20px 20px 0 0; padding-bottom: 22px; }
+  .wl-hero { padding: 14px; }
+}

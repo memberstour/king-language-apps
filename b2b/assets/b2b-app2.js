@@ -626,13 +626,21 @@
       '<div class="bkv4">' +
       "<div><span>" + esc(t("o_customer")) + "</span><b>" + esc(o.customer) + " · " + o.pax + "인</b></div>" +
       "<div><span>이용일</span><b>" + esc(APP.dLbl(o.dateISO)) + "</b></div>" +
-      "<div><span>" + esc(t("channel")) + "</span><b>" + esc(APP.chLbl(o.channel)) + " · " + esc(o.source === "app" ? t("o_from_app") : t("o_manual")) + "</b></div>" +
+      "<div><span>" + esc(t("channel")) + "</span><b>" + esc(APP.chLbl(o.channel)) + " · " + esc(o.source === "app" ? t("o_from_app") : o.source === "whitelabel" ? t("o_whitelabel_src") : t("o_manual")) + "</b></div>" +
       "<div><span>" + esc(t("partner")) + "</span><b>" + esc(pt ? pt.company : "-") + "</b></div>" +
       "<div><span>" + esc(t("o_passport")) + "</span><b>" + esc(o.passport || "-") + "</b></div>" +
       "<div><span>" + esc(t("o_flight")) + "</span><b>" + esc(o.flight || "-") + "</b></div>" +
       "<div><span>" + esc(t("o_requests")) + "</span><b>" + esc(o.requests || "-") + "</b></div>" +
       "<div><span>" + esc(t("p_wholesale")) + "</span><b>" + won(o.wholesale) + "</b></div>" +
       "</div>" +
+      (o.margin != null
+        ? '<div class="bwl-break">' +
+          '<div><span>고객 결제가 (내 판매가)</span><b>' + won(o.retail) + '</b></div>' +
+          '<div><span>본사 공급가 (정산)</span><b>' + won(o.wholesale) + '</b></div>' +
+          '<div><span>파트너 마진 (수익)</span><b class="teal">' + won(o.margin) + '</b></div>' +
+          '<div><span>판매 스토어</span><b>' + esc(o.store || '-') + '</b></div>' +
+          '</div>'
+        : '') +
       '<div class="bassign">' +
       '<label class="bfield"><span>' + esc(t("o_driver")) + '</span><input id="od_' + esc(o.id) + '_d" value="' + esc(o.driver || "") + '" placeholder="예) 김기사 (발렌 22가 7182)"></label>' +
       '<label class="bfield"><span>' + esc(t("o_guide")) + '</span><input id="od_' + esc(o.id) + '_g" value="' + esc(o.guide || "") + '" placeholder="예) 정가이드 (영어)"></label>' +
@@ -718,12 +726,15 @@
     const docs = isG
       ? '<button class="bbtn xs line" type="button" data-b="sCommDoc" data-id="' + esc(sv.id) + '">CI</button><button class="bbtn xs line" type="button" data-b="sPayoutDoc" data-id="' + esc(sv.id) + '">Payout</button>'
       : '<button class="bbtn xs line" type="button" data-b="sTaxDoc" data-id="' + esc(sv.id) + '">' + esc(t("s_taxdoc").split(" ")[0]) + "</button>";
+    const wlRow = !!sv.marginKrw;
     return '<div class="bset-row">' +
-      '<div class="bset-main"><b>' + esc(pt.company || "-") + "</b><span>" + esc(ST.ymLbl(sv.month)) + " · " + (sv.orderIds || []).length + " " + esc(t("s_orders")) + " · " + esc(isG ? "해외 · " + sv.currency : "국내 · KRW") + "</span></div>" +
-      '<div class="bset-num"><span>' + esc(t("s_amount")) + "</span><b>" + esc(won(sv.amountKrw)) + "</b>" +
-      (isG
-        ? "<small>FX " + esc(String(ST.rate(sv.currency))) + " → " + esc(ST.money(sv.currency, netCur)) + " · T/T -" + esc(won(sv.ttFee || 0)) + "</small>"
-        : "<small>공급가액 " + esc(won(supply)) + " · 부가세 " + esc(won(vat)) + "</small>") + "</div>" +
+      '<div class="bset-main"><b>' + esc(pt.company || "-") + (wlRow ? ' <span class="bchip coral">화이트라벨</span>' : "") + "</b><span>" + esc(ST.ymLbl(sv.month)) + " · " + (sv.orderIds || []).length + " " + esc(t("s_orders")) + " · " + esc(isG ? "해외 · " + sv.currency : "국내 · KRW") + "</span></div>" +
+      '<div class="bset-num"><span>' + esc(wlRow ? "본사 공급가 (정산)" : t("s_amount")) + "</span><b>" + esc(won(sv.amountKrw)) + "</b>" +
+      (wlRow
+        ? '<small class="bset-wl">파트너 마진 (수익) ' + esc(won(sv.marginKrw)) + (sv.grossKrw ? " · 고객 결제 " + esc(won(sv.grossKrw)) : "") + "</small>"
+        : (isG
+          ? "<small>FX " + esc(String(ST.rate(sv.currency))) + " → " + esc(ST.money(sv.currency, netCur)) + " · T/T -" + esc(won(sv.ttFee || 0)) + "</small>"
+          : "<small>공급가액 " + esc(won(supply)) + " · 부가세 " + esc(won(vat)) + "</small>")) + "</div>" +
       '<div class="bset-act">' + docs + APP.statusChip("s", sv.status) +
       (sv.status !== "paid" ? '<button class="bbtn xs primary" type="button" data-b="sAdvance" data-id="' + esc(sv.id) + '">' + esc(t("s_next")) + "</button>" : "") +
       "</div></div>";
@@ -732,11 +743,18 @@
     const AR = db().orders.reduce(function (a, o) { return a + (["new", "confirmed", "ongoing"].indexOf(o.status) >= 0 ? o.retail : 0); }, 0);
     const AP = db().orders.reduce(function (a, o) { return a + (o.status === "done" && !o.settled ? o.wholesale : 0); }, 0);
     const rows = db().settlements.slice().sort(function (a, b) { return a.id < b.id ? 1 : -1; });
+    const wl = db().orders.filter(function (o) { return o.source === "whitelabel" && o.status !== "canceled"; });
+    const wlSupply = wl.reduce(function (a, o) { return a + (Number(o.wholesale) || 0); }, 0);
+    const wlMargin = wl.reduce(function (a, o) { return a + (Number(o.margin) || 0); }, 0);
     return fxCard() +
       '<div class="bkpis">' +
       kpi(t("s_ar"), won(AR), "amber", "receivable") +
       kpi(t("s_ap"), won(AP), "violet", "payable") +
       kpi(t("s_rows"), String(rows.length), "", "all time") +
+      "</div>" +
+      '<div class="bkpis two">' +
+      kpi(t("sup_settle_supply"), won(wlSupply), "teal", wl.length + " 화이트라벨 오더") +
+      kpi(t("sup_settle_margin"), won(wlMargin), "coral", "파트너 수익분 · 분리 집계") +
       "</div>" +
       '<div class="bcard"><div class="bcard-h">' + esc(t("nav_settle")) +
       '<button class="bbtn xs primary" type="button" data-b="sGen">' + ic("plus", 12) + esc(t("s_gen")) + "</button></div>" +
@@ -747,8 +765,15 @@
     if (!p) return APP.emptyBox("-");
     const rows = APP.db().settlements.filter(function (sv) { return sv.partnerId === p.id; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     const isG = p.kind === "global";
+    const wl = APP.db().orders.filter(function (o) { return o.partnerId === p.id && o.source === "whitelabel" && o.status !== "canceled"; });
+    const wlSupply = wl.reduce(function (a, o) { return a + (Number(o.wholesale) || 0); }, 0);
+    const wlMargin = wl.reduce(function (a, o) { return a + (Number(o.margin) || 0); }, 0);
     return fxCard() +
       '<div class="bcard-note top">' + esc(isG ? t("s_global") : t("s_domestic")) + " · " + esc(p.currency) + "</div>" +
+      '<div class="bkpis two">' +
+      kpi(t("sup_settle_supply"), won(wlSupply), "teal", wl.length + " 화이트라벨 오더") +
+      kpi(t("sup_settle_margin"), won(wlMargin), "coral", "내 수익분 · 분리 집계") +
+      "</div>" +
       '<div class="bcard"><div class="bcard-h">' + esc(t("nav_settle")) + "</div>" +
       (rows.length ? rows.map(function (sv) { return settleRow(sv, true); }).join("") : APP.emptyBox(t("none"))) + "</div>";
   }
@@ -760,10 +785,13 @@
       const done = db().orders.filter(function (o) { return o.partnerId === pt.id && o.status === "done" && !o.settled; });
       if (!done.length) return;
       const amountKrw = done.reduce(function (a, o) { return a + o.wholesale; }, 0);
+      const marginKrw = done.reduce(function (a, o) { return a + (Number(o.margin) || 0); }, 0);
+      const grossKrw = done.reduce(function (a, o) { return a + (Number(o.retail) || 0); }, 0);
       db().settlements.push({
         id: ST.nextId("s"), partnerId: pt.id, kind: pt.kind, month: month,
         orderIds: done.map(function (o) { return o.id; }),
         amountKrw: amountKrw, vat: pt.kind === "global" ? 0 : Math.round(amountKrw * D.VAT / 1.1),
+        marginKrw: marginKrw, grossKrw: grossKrw,
         currency: pt.currency, ttFee: pt.kind === "global" ? D.TT_FEE_KRW + D.TT_INTERMEDIARY_KRW : 0,
         status: "wait", docNo: ST.docNo()
       });
@@ -946,7 +974,7 @@
     });
   });
   document.addEventListener("koreapass-b2b-changed", render);
-  window.addEventListener("storage", function (e) { if (!e || !e.key || e.key === ST.KEY) render(); });
+  window.addEventListener("storage", function (e) { if (!e || !e.key || e.key === ST.KEY) { ST.reload(); render(); } });
 
   APP.db(); /* load + seed */
   render();

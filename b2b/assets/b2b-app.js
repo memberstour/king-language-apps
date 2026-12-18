@@ -127,9 +127,9 @@ window.B2B_APP = (function () {
     const s = ST.session();
     if (!s) return [];
     if (s.role === "admin") {
-      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"]];
+      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["supply", "sparkle", "nav_supply"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"]];
     }
-    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
+    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["supply", "sparkle", "nav_supply"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
   }
   function shell(content) {
     const s = ST.session();
@@ -385,6 +385,7 @@ window.B2B_APP = (function () {
       case "partners": body = V.partnerSel ? partnerDetail(ST.partnerById(V.partnerSel)) : partnersList(); break;
       case "mypage": body = partnerMyPage(); break;
       case "products": body = window.B2B_VIEWS.products(); break;
+      case "supply": body = window.B2B_VIEWS.supply(); break;
       case "myproducts": body = window.B2B_VIEWS.myproducts(); break;
       case "lives": body = window.B2B_VIEWS.lives(); break;
       case "mylive": body = window.B2B_VIEWS.mylive(); break;

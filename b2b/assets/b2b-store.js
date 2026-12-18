@@ -32,6 +32,11 @@ window.B2B_STORE = (function () {
     try { localStorage.removeItem(KEY); } catch (e) {}
     load();
   }
+  /* drop the in-memory cache so the next load() picks up writes from another tab / the storefront */
+  function reload() {
+    db = null;
+    return load();
+  }
 
   /* ---- ids / dates ---- */
   function nextId(kind) {
@@ -117,7 +122,8 @@ window.B2B_STORE = (function () {
       insuranceNo: "공제 2080-0044-5566", website: "https://jejutool.kr", swift: "", iban: "",
       docs: { bizcert: { name: "사업자등록증_제주여행공작소.pdf", ok: true }, tourism: { name: "관광사업등록증.pdf", ok: true }, mailorder: { name: "통신판매업신고증.pdf", ok: true }, insurance: { name: "공제증서.pdf", ok: true }, bankcopy: { name: "법인통장사본.pdf", ok: true } },
       status: "approved", checks: { nts: true, docs: true, insurance: true, bank: true, call: true },
-      reviewNote: "국세청 계속사업자 확인 · 등록증 대조 완료 · 현장 실사(12/08) 완료", demo: true
+      reviewNote: "국세청 계속사업자 확인 · 등록증 대조 완료 · 현장 실사(12/08) 완료", demo: true,
+      store: { brand: "(주)제주여행공작소", tagline: "제주 동쪽 미식 · 프라이빗 투어", color: "#0E4B72", links: [] }
     };
     const P2 = {
       id: nextId("p"), kind: "global", company: "Bali Vacations Tours PT", ceo: "Wayan Sujana", phone: "+62 812-3900-4471",
@@ -126,7 +132,8 @@ window.B2B_STORE = (function () {
       insuranceNo: "Jasa Raharja Putera 2210-778", website: "https://balivacations.id", swift: "CENAIDJA", iban: "5280 1147 3920 (BCA Seminyak)",
       docs: { license: { name: "Certificate_of_Incorporation.pdf", ok: true }, travellicense: { name: "Inbound_Licence_NIB.pdf", ok: true }, refs: { name: "references_2025.pdf", ok: true }, bank: { name: "SWIFT_confirmation_BCA.pdf", ok: true } },
       status: "approved", checks: { license: true, docs: true, refs: true, swift: true, local: true },
-      reviewNote: "NIB verified via OSS · referee call completed · SWIFT confirmed with BCA", demo: true
+      reviewNote: "NIB verified via OSS · referee call completed · SWIFT confirmed with BCA", demo: true,
+      store: { brand: "Bali Vacations", tagline: "Bali honeymoon & private tours", color: "#1F5E4C", links: [] }
     };
     const P3 = {
       id: nextId("p"), kind: "domestic", company: "(주)서울투어파트너", ceo: "이종헌", phone: "010-5563-2091",
@@ -135,7 +142,8 @@ window.B2B_STORE = (function () {
       insuranceNo: "공제 2090-1188-0011", website: "https://seoultourpartner.kr", swift: "", iban: "",
       docs: { bizcert: { name: "사업자등록증_서울투어파트너.pdf", ok: true }, tourism: { name: "관광사업등록증.pdf", ok: true }, mailorder: { name: "통신판매업신고증.pdf", ok: true }, insurance: { name: "공제증서.pdf", ok: true }, bankcopy: { name: "통장사본.jpg", ok: true } },
       status: "review", checks: { nts: false, docs: false, insurance: false, bank: false, call: false },
-      reviewNote: "", demo: true
+      reviewNote: "", demo: true,
+      store: { brand: "(주)서울투어파트너", tagline: "", color: "#0B1B3B", links: [] }
     };
     const P4 = {
       id: nextId("p"), kind: "global", company: "Tokyo Sakura Travel K.K.", ceo: "佐藤 健一 (Sato Kenichi)", phone: "+81 90-4411-2266",
@@ -144,7 +152,8 @@ window.B2B_STORE = (function () {
       insuranceNo: "弁済業務保証金 5000万円", website: "https://sakura-travel.co.jp", swift: "MUFGJPJT", iban: "0005-221 (MUFG Ginza)",
       docs: { license: { name: "Tourokkyoku_Licence_2-6811.pdf", ok: true }, travellicense: { name: "Certificate_of_Incorporation.pdf", ok: true }, refs: { name: "tour_references.pdf", ok: true }, bank: { name: "bank_letter_MUFG.pdf", ok: true } },
       status: "review", checks: { license: false, docs: false, refs: false, swift: false, local: false },
-      reviewNote: "", demo: true
+      reviewNote: "", demo: true,
+      store: { brand: "Tokyo Sakura Travel", tagline: "", color: "#7A2F55", links: [] }
     };
     db.partners = [P1, P2, P3, P4];
 
@@ -262,7 +271,7 @@ window.B2B_STORE = (function () {
   }
 
   return {
-    load: load, save: save, reset: reset, nextId: nextId, docNo: docNo, ym: ym, ymLbl: ymLbl, iso: iso,
+    load: load, save: save, reset: reset, reload: reload, nextId: nextId, docNo: docNo, ym: ym, ymLbl: ymLbl, iso: iso,
     rate: rate, krwTo: krwTo, refreshFx: refreshFx, won: won, money: money, feePct: feePct,
     partnerById: partnerById, productById: productById, approvedPartner: approvedPartner, liveProducts: liveProducts,
     session: session, setSession: setSession, KEY: KEY
