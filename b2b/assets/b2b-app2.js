@@ -611,11 +611,52 @@
   };
 
   /* ================= ORDERS (OMS) ================= */
+  /* the OMS shows marketplace orders and B2E corporate closed-mall bookings together */
+  function corpOrdersSorted() {
+    return (APP.db().corpOrders || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+  }
+  function findOrder(id) {
+    const d = APP.db();
+    return d.orders.filter(function (x) { return x.id === id; })[0] ||
+      (d.corpOrders || []).filter(function (x) { return x.id === id; })[0] || null;
+  }
   function ordersView() {
     const s = ST.session();
-    const list = s.role === "partner" ? APP.db().orders.filter(function (o) { return o.partnerId === s.partnerId; }) : APP.db().orders;
+    if (s.role === "partner") {
+      const plist = APP.db().orders.filter(function (o) { return o.partnerId === s.partnerId; });
+      if (!plist.length) return APP.emptyBox(t("no_orders"));
+      return plist.slice().reverse().map(function (o) { return orderCard(o); }).join("");
+    }
+    const list = APP.db().orders.slice().reverse().concat(corpOrdersSorted());
     if (!list.length) return APP.emptyBox(t("no_orders"));
-    return list.slice().reverse().map(function (o) { return orderCard(o); }).join("");
+    return list.map(function (o) { return o.corpId ? corpOrderCard(o) : orderCard(o); }).join("");
+  }
+  function corpOrderCard(o) {
+    const CORP = window.B2B_CORP;
+    const c = ST.corpById(o.corpId);
+    const next = { new: "confirmed", confirmed: "ongoing", ongoing: "done" }[o.status];
+    const apLbl = CORP ? CORP.approvalLabel(o) : (o.approval || "-");
+    const apTone = CORP ? CORP.approvalTone(o) : "ghost";
+    return '<div class="bcard border bc-oms-card" data-order="' + esc(o.id) + '" style="--cc:' + esc((c && c.color) || "#0B1B3B") + '">' +
+      '<div class="bcard-h">' + esc(o.title) + APP.statusChip("o", o.status) +
+      '<span class="bchip ' + apTone + '">' + esc(apLbl) + '</span>' +
+      '<span class="bchip ghost">' + esc(o.no) + "</span></div>" +
+      '<div class="bkv4">' +
+      "<div><span>" + esc(t("o_customer")) + "</span><b>" + esc(o.employee) + " · " + esc(o.dept) + (o.employeeId ? " (" + esc(o.employeeId) + ")" : "") + " · " + o.pax + "인</b></div>" +
+      "<div><span>이용일</span><b>" + esc(APP.dLbl(o.dateISO)) + "</b></div>" +
+      "<div><span>기업 폐쇄몰</span><b>" + esc(c ? c.name : o.corpId) + "</b></div>" +
+      "<div><span>결제수단</span><b>" + esc((CORP && CORP.PAY_LBL[o.payment]) || o.payment || "-") + "</b></div>" +
+      "<div><span>" + esc(t("o_requests")) + "</span><b>" + esc(o.requests || "-") + "</b></div>" +
+      "<div><span>품목</span><b>" + esc(o.subtitle || "-") + "</b></div>" +
+      "<div><span>수량 · 단가</span><b>" + o.units + " × " + won(o.unitPrice) + "</b></div>" +
+      "<div><span>" + esc(t("total")) + "</span><b>" + won(o.total) + "</b></div>" +
+      "</div>" +
+      ((o.flags && o.flags.length) ? '<div class="bc-flags">' + o.flags.map(function (f) { return '<span class="bc-flag">⚠️ ' + esc(f.msg) + "</span>"; }).join("") + "</div>" : "") +
+      '<div class="bbtn-row4">' +
+      (next ? '<button class="bbtn primary" type="button" data-b="oAdvance" data-id="' + esc(o.id) + '">' + ic("check", 14) + esc(t(APP.ST_O[next])) + "</button>" : "") +
+      '<button class="bbtn sm line" type="button" data-b="oVoucher" data-id="' + esc(o.id) + '">' + ic("qr", 14) + esc(t("o_voucher")) + "</button>" +
+      (["new", "confirmed", "ongoing"].indexOf(o.status) >= 0 ? '<button class="bbtn sm red" type="button" data-b="oCancel" data-id="' + esc(o.id) + '">' + esc(t("o_cancel")) + "</button>" : "") +
+      "</div></div>";
   }
   function orderCard(o) {
     const pt = ST.partnerById(o.partnerId);
@@ -654,27 +695,27 @@
   }
   A.selOrder = function (el) { APP.V.view = "orders"; render(); setTimeout(function () { const c = document.getElementById("bcontent"); if (c) { const card = c.querySelector('[data-b="oVoucher"][data-id="' + el.dataset.id + '"]'); if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" }); } }, 30); };
   A.oAssign = function (el) {
-    const o = APP.db().orders.filter(function (x) { return x.id === el.dataset.id; })[0];
+    const o = findOrder(el.dataset.id);
     if (!o) return;
     const d = document.getElementById("od_" + o.id + "_d"), g = document.getElementById("od_" + o.id + "_g");
     if (d) o.driver = d.value; if (g) o.guide = g.value;
     ST.save(); render();
   };
   A.oAdvance = function (el) {
-    const o = APP.db().orders.filter(function (x) { return x.id === el.dataset.id; })[0];
+    const o = findOrder(el.dataset.id);
     if (!o) return;
     const next = { new: "confirmed", confirmed: "ongoing", ongoing: "done" }[o.status];
     if (next) { o.status = next; ST.save(); render(); }
   };
   A.oCancel = function (el) {
-    const o = APP.db().orders.filter(function (x) { return x.id === el.dataset.id; })[0];
+    const o = findOrder(el.dataset.id);
     if (!o) return;
     if (!confirm("이 오더를 취소·환불 처리합니까?")) return;
     o.status = "canceled"; o.refund = o.retail;
     ST.save(); render();
   };
   A.oVoucher = function (el) {
-    const o = APP.db().orders.filter(function (x) { return x.id === el.dataset.id; })[0];
+    const o = findOrder(el.dataset.id);
     if (!o) return;
     openDoc(APP.paper("이용 바우처 · Voucher", o.no,
       '<div class="bp-voucher">' + APP.qrHTML(o.no + o.customer) +
@@ -689,7 +730,7 @@
       "</tbody></table>"));
   };
   A.oInvoice = function (el) {
-    const o = APP.db().orders.filter(function (x) { return x.id === el.dataset.id; })[0];
+    const o = findOrder(el.dataset.id);
     if (!o) return;
     openDoc(b2bInvoice(o));
   };

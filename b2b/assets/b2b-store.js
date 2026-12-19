@@ -7,7 +7,7 @@ window.B2B_STORE = (function () {
   const SKEY = "koreapass.b2b.session";
 
   function empty() {
-    return { partners: [], products: [], orders: [], settlements: [], seqs: { p: 0, pr: 0, o: 0, s: 0, doc: 318 }, fx: null };
+    return { partners: [], products: [], orders: [], settlements: [], corps: [], corpOrders: [], seqs: { p: 0, pr: 0, o: 0, s: 0, c: 0, co: 0, doc: 318 }, fx: null };
   }
   let db = null;
   function load() {
@@ -17,9 +17,20 @@ window.B2B_STORE = (function () {
     if (!Array.isArray(db.products)) db.products = [];
     if (!Array.isArray(db.orders)) db.orders = [];
     if (!Array.isArray(db.settlements)) db.settlements = [];
-    if (!db.seqs) db.seqs = { p: 0, pr: 0, o: 0, s: 0, doc: 318 };
+    if (!Array.isArray(db.corps)) db.corps = [];
+    if (!Array.isArray(db.corpOrders)) db.corpOrders = [];
+    if (!db.seqs) db.seqs = { p: 0, pr: 0, o: 0, s: 0, c: 0, co: 0, doc: 318 };
+    if (db.seqs.c == null) db.seqs.c = 0;
+    if (db.seqs.co == null) db.seqs.co = 0;
     if (!db.fx) db.fx = liveFx();
     seedIfEmpty();
+    /* migration for stores seeded before the B2E corporate mall existed */
+    if (!db.corpsSeeded) {
+      db.corpsSeeded = true;
+      if (!db.corps.length) db.corps = seedCorps();
+      if (!db.corpOrders.length) db.corpOrders = seedCorpOrders();
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+    }
     return db;
   }
   function save() {
@@ -39,6 +50,12 @@ window.B2B_STORE = (function () {
   }
 
   /* ---- ids / dates ---- */
+  function seedDay(k) {
+    const now = new Date();
+    const base = Math.min(now.getDate() + 1, 22);
+    const day = Math.min(28, base + (k || 0));
+    return ym() + "-" + String(day).padStart(2, "0");
+  }
   function nextId(kind) {
     db.seqs[kind] = (db.seqs[kind] || 0) + 1;
     return kind + "_" + String(db.seqs[kind]).padStart(4, "0");
@@ -267,13 +284,101 @@ window.B2B_STORE = (function () {
         status: "scheduled", docNo: docNo()
       }
     ];
+
+    /* ---- B2E corporate closed mall: corporate clients + demo corporate bookings ---- */
+    db.corps = seedCorps();
+    db.corpOrders = seedCorpOrders();
+    db.corpsSeeded = true;
     save();
+  }
+
+  /* ---- B2E corporate clients (기업 전용 · 폐쇄몰) ---- */
+  function seedCorps() {
+    return [
+      {
+        id: nextId("c"), name: "(주)에이맨테크 임직원 복지몰", brand: "에이맨테크",
+        tagline: "임직원 복지몰 · 출장·휴가 통합 예약", color: "#0E7C86",
+        accessCode: "AMEN2026", emailDomain: "amentech.co.kr",
+        contact: "복지팀 김하늘 · 02-555-0181",
+        departments: ["경영지원", "개발", "영업", "디자인", "물류"],
+        policy: {
+          cabins: ["economy"], businessExecOnly: true, hotelCap: 250000,
+          approvalThreshold: 500000, subsidyPct: 10, billingDay: "익월 10일",
+          note: "법인 후불 월말 통합 정산 · 세금계산서 1건 발행"
+        },
+        createdAt: Date.now() - 86400000 * 30, demo: true
+      },
+      {
+        id: nextId("c"), name: "한빛바이오 글로벌 출장", brand: "한빛바이오",
+        tagline: "해외 출장 · 임원 Business 허용 · 임직원 복지", color: "#2F5DA8",
+        accessCode: "HBIO2026", emailDomain: "hanbitbio.co.kr",
+        contact: "총무팀 박도윤 · 02-555-0244",
+        departments: ["해외영업", "연구소", "임원실", "재무", "품질"],
+        policy: {
+          cabins: ["economy", "business"], businessExecOnly: true, hotelCap: 300000,
+          approvalThreshold: 800000, subsidyPct: 5, billingDay: "익월 15일",
+          note: "법인 후불 월말 통합 정산 · 세금계산서 1건 발행"
+        },
+        createdAt: Date.now() - 86400000 * 21, demo: true
+      }
+    ];
+  }
+  function seedCorpOrders() {
+    const yr = new Date().getFullYear();
+    const mk = function (o) {
+      const id = nextId("co");
+      return {
+        id: id, no: "CP-" + yr + "-" + String(db.seqs.co).padStart(4, "0"), corpId: o.corpId,
+        itemType: o.itemType, itemId: o.itemId, title: o.title, subtitle: o.subtitle || "",
+        employee: o.employee, dept: o.dept, employeeId: o.employeeId || "",
+        dateISO: seedDay(o.day), pax: o.pax == null ? 1 : o.pax, nights: o.nights || 0, rooms: o.rooms || 0,
+        units: o.units, unitPrice: o.unitPrice, total: o.units * o.unitPrice, cabin: o.cabin || null,
+        payment: o.payment || "corp", requests: o.requests || "",
+        policyOk: !(o.flags && o.flags.length), flags: o.flags || [],
+        approval: o.approval || "auto", approvedBy: "", approvedAt: o.approval === "approved" ? Date.now() - 3600000 : null,
+        status: o.status || "new", month: ym(), createdAt: Date.now() - (o.ageH || 1) * 3600000
+      };
+    };
+    const F_CABIN1 = { code: "cabin", short: "Business 캐빈 · 팀장 승인 필요", msg: "Business 캐빈은 우리 회사 규정상 임원 전용입니다 · 팀장 승인 필요" };
+    const F_CAP1 = { code: "cap", short: "1박 상한 초과 · 팀장 승인 필요", msg: "1박 상한(₩250,000) 초과 +₩70,000 · 팀장 승인 필요" };
+    const F_TH1 = { code: "threshold", short: "승인 기준액 초과 · 팀장 승인 필요", msg: "승인 기준액(₩500,000) 초과 · 팀장 승인 필요" };
+    const F_TH2 = { code: "threshold", short: "승인 기준액 초과 · 팀장 승인 필요", msg: "승인 기준액(₩800,000) 초과 · 팀장 승인 필요" };
+    return [
+      mk({ corpId: "c_0001", employee: "김민준", dept: "개발", employeeId: "A1024", itemType: "flight", itemId: "fl_0001",
+        title: "김포 → 제주 · 대한항공 KE1201", subtitle: "08:20 출발 · Economy · 편도", cabin: "economy",
+        units: 1, unitPrice: 98000, pax: 1, day: 0, status: "confirmed", ageH: 52 }),
+      mk({ corpId: "c_0001", employee: "박지현", dept: "영업", employeeId: "A0871", itemType: "hotel", itemId: "ht_0001",
+        title: "신라스테이 제주 · 스탠다드 더블", subtitle: "제주시 연동 · 조식 포함",
+        units: 2, unitPrice: 185000, nights: 2, rooms: 1, day: 1, status: "new", ageH: 30 }),
+      mk({ corpId: "c_0001", employee: "이도윤", dept: "경영지원", employeeId: "A0112", itemType: "flight", itemId: "fl_0003",
+        title: "김포 → 제주 · 대한항공 KE1209 (Business)", subtitle: "19:20 출발 · Business · 편도", cabin: "business",
+        units: 1, unitPrice: 168000, pax: 1, day: 2, approval: "pending", flags: [F_CABIN1], ageH: 5 }),
+      mk({ corpId: "c_0001", employee: "최유진", dept: "디자인", employeeId: "A1039", itemType: "hotel", itemId: "ht_0003",
+        title: "제주신라호텔 · 디럭스 오션", subtitle: "서귀포 중문 · 조식 포함",
+        units: 1, unitPrice: 320000, nights: 1, rooms: 1, day: 3, approval: "pending", flags: [F_CAP1], ageH: 3 }),
+      mk({ corpId: "c_0001", employee: "정하윤", dept: "물류", employeeId: "A0567", itemType: "tour", itemId: "pr_0001",
+        title: "제주 동쪽 미식 투어 1박2일 (파트너)", subtitle: "제주 · 2일 1박 · 1인",
+        units: 1, unitPrice: 398000, pax: 1, day: 4, status: "new", ageH: 20 }),
+      mk({ corpId: "c_0001", employee: "김민준", dept: "개발", employeeId: "A1024", itemType: "tour", itemId: "pr_0001",
+        title: "제주 동쪽 미식 투어 1박2일 (파트너)", subtitle: "제주 · 2일 1박 · 2인 (복지포인트)",
+        units: 2, unitPrice: 398000, pax: 2, payment: "points", day: 5, approval: "pending", flags: [F_TH1], ageH: 2 }),
+      mk({ corpId: "c_0002", employee: "정우성", dept: "해외영업", employeeId: "H2210", itemType: "flight", itemId: "fl_0004",
+        title: "인천 → 도쿄 나리타 · 대한항공 KE703 (왕복)", subtitle: "10:05 출발 · Economy · 왕복", cabin: "economy",
+        units: 1, unitPrice: 486000, pax: 1, day: 1, payment: "card", status: "confirmed", ageH: 48 }),
+      mk({ corpId: "c_0002", employee: "오세훈", dept: "연구소", employeeId: "H1180", itemType: "hotel", itemId: "ht_0004",
+        title: "신주쿠 워싱턴 호텔 · 스탠다드 트윈", subtitle: "도쿄 신주쿠 · 조식 포함",
+        units: 2, unitPrice: 168000, nights: 2, rooms: 1, day: 4, status: "new", ageH: 26 }),
+      mk({ corpId: "c_0002", employee: "한지민", dept: "임원실", employeeId: "H0002", itemType: "flight", itemId: "fl_0005",
+        title: "인천 → 도쿄 하네다 · 아시아나 OZ1085 (Business, 왕복)", subtitle: "08:50 출발 · Business · 왕복", cabin: "business",
+        units: 1, unitPrice: 1640000, pax: 1, day: 2, approval: "pending", flags: [F_TH2], ageH: 4 })
+    ];
   }
 
   return {
     load: load, save: save, reset: reset, reload: reload, nextId: nextId, docNo: docNo, ym: ym, ymLbl: ymLbl, iso: iso,
     rate: rate, krwTo: krwTo, refreshFx: refreshFx, won: won, money: money, feePct: feePct,
     partnerById: partnerById, productById: productById, approvedPartner: approvedPartner, liveProducts: liveProducts,
+    corpById: function (id) { return db.corps.filter(function (x) { return x.id === id; })[0] || null; },
     session: session, setSession: setSession, KEY: KEY
   };
 })();

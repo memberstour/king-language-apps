@@ -38,7 +38,8 @@ window.B2B_APP = (function () {
     alert: '<path d="M12 3.6 2.9 20h18.2z"/><path d="M12 9.4v4.6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>',
     clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 1.9"/>',
     sparkle: '<path d="M12 3.2l1.9 5.2 5.2 1.9-5.2 1.9L12 17.4l-1.9-5.2L4.9 10.3l5.2-1.9z"/><path d="M18.4 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>',
-    live: '<circle cx="12" cy="12" r="2.3"/><path d="M8.1 8.1a5.5 5.5 0 0 0 0 7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>'
+    live: '<circle cx="12" cy="12" r="2.3"/><path d="M8.1 8.1a5.5 5.5 0 0 0 0 7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>',
+    building: '<path d="M4.5 20.4V7.2L12 4l7.5 3.2v13.2z"/><path d="M9.5 20.4v-5.2h5v5.2M8.5 9.6h.01M12 9.6h.01M15.5 9.6h.01M8.5 12.6h.01M15.5 12.6h.01"/>'
   };
   function ic(name, size, stroke) {
     const s = size || 18;
@@ -127,7 +128,7 @@ window.B2B_APP = (function () {
     const s = ST.session();
     if (!s) return [];
     if (s.role === "admin") {
-      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["supply", "sparkle", "nav_supply"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"]];
+      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["supply", "sparkle", "nav_supply"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"], ["corp", "building", "nav_corp"]];
     }
     return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["supply", "sparkle", "nav_supply"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
   }
@@ -136,11 +137,12 @@ window.B2B_APP = (function () {
     const partner = s && s.role === "partner" ? ST.partnerById(s.partnerId) : null;
     const pendP = db().partners.filter(function (p) { return p.status === "review" || p.status === "info"; }).length;
     const pendPr = db().products.filter(function (p) { return p.status === "pending"; }).length;
+    const pendCorp = (db().corpOrders || []).filter(function (o) { return o.approval === "pending" && o.status !== "canceled"; }).length;
     return '<div class="bshell" id="bshell">' +
       '<aside class="bside">' +
       '<div class="bbrand"><span class="bbrand-mark">' + ic("globe", 18) + "</span><div><b>" + esc(t("brand")) + "</b><i>" + esc(t("sub_brand")) + "</i></div></div>" +
       '<nav class="bnav">' + navItems().map(function (n) {
-        const badge = n[0] === "partners" && pendP ? '<b class="bbadge">' + pendP + "</b>" : (n[0] === "products" && pendPr ? '<b class="bbadge">' + pendPr + "</b>" : "");
+        const badge = n[0] === "partners" && pendP ? '<b class="bbadge">' + pendP + "</b>" : (n[0] === "products" && pendPr ? '<b class="bbadge">' + pendPr + "</b>" : (n[0] === "corp" && pendCorp ? '<b class="bbadge">' + pendCorp + "</b>" : ""));
         return '<button class="bnav-i' + (V.view === n[0] ? " on" : "") + '" type="button" data-b="nav" data-v="' + n[0] + '">' + ic(n[1], 17) + "<span>" + esc(t(n[2])) + "</span>" + badge + "</button>";
       }).join("") + "</nav>" +
       '<div class="bside-foot">' +
@@ -392,6 +394,7 @@ window.B2B_APP = (function () {
       case "orders": body = window.B2B_VIEWS.orders(); break;
       case "settle": body = window.B2B_VIEWS.settle(); break;
       case "mysettle": body = window.B2B_VIEWS.mysettle(); break;
+      case "corp": body = window.B2B_VIEWS.corp ? window.B2B_VIEWS.corp() : emptyBox("기업 전용 · 폐쇄몰 모듈을 불러오지 못했습니다"); break;
       default: body = dash();
     }
     root.innerHTML = shell(body);

@@ -49,6 +49,7 @@ window.B2B_DATA = (function () {
     nav_settle: ["정산 · 회계", "Settlement · ERP"],
     nav_live: ["📡 라이브 채널", "📡 Live channel"],
     nav_supply: ["무재고 공급", "Zero-stock supply"],
+    nav_corp: ["기업 전용 · 폐쇄몰", "B2E · Corporate mall"],
     role_admin: ["본사 총괄 관리자", "Super Admin"],
     role_partner: ["입점 파트너", "Partner"],
     switch_role: ["계정 전환", "Switch account"],
