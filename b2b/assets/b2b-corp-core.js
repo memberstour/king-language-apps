@@ -206,6 +206,8 @@ window.B2B_CORP = (function () {
       status: "new", month: String(payload.dateISO || "").slice(0, 7) || ST.ym(), createdAt: Date.now()
     };
     db.corpOrders.push(order);
+    /* ① 예약 접수 → 고객(임직원)·판매사(본사 데스크)·파트너사(기업 고객) 알림 3종 자동 적재 */
+    if (window.B2B_NOTIFY) window.B2B_NOTIFY.fire("booked", order, { source: "corp" });
     ST.save();
     return order;
   }

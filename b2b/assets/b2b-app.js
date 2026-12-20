@@ -39,7 +39,8 @@ window.B2B_APP = (function () {
     clock: '<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 1.9"/>',
     sparkle: '<path d="M12 3.2l1.9 5.2 5.2 1.9-5.2 1.9L12 17.4l-1.9-5.2L4.9 10.3l5.2-1.9z"/><path d="M18.4 15.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/>',
     live: '<circle cx="12" cy="12" r="2.3"/><path d="M8.1 8.1a5.5 5.5 0 0 0 0 7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/>',
-    building: '<path d="M4.5 20.4V7.2L12 4l7.5 3.2v13.2z"/><path d="M9.5 20.4v-5.2h5v5.2M8.5 9.6h.01M12 9.6h.01M15.5 9.6h.01M8.5 12.6h.01M15.5 12.6h.01"/>'
+    building: '<path d="M4.5 20.4V7.2L12 4l7.5 3.2v13.2z"/><path d="M9.5 20.4v-5.2h5v5.2M8.5 9.6h.01M12 9.6h.01M15.5 9.6h.01M8.5 12.6h.01M15.5 12.6h.01"/>',
+    bell: '<path d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.2H4.4z"/><path d="M9.8 20.4a2.3 2.3 0 0 0 4.4 0"/>'
   };
   function ic(name, size, stroke) {
     const s = size || 18;
@@ -128,9 +129,9 @@ window.B2B_APP = (function () {
     const s = ST.session();
     if (!s) return [];
     if (s.role === "admin") {
-      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["supply", "sparkle", "nav_supply"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"], ["corp", "building", "nav_corp"]];
+      return [["dash", "grid", "nav_dash"], ["partners", "shield", "nav_partners"], ["products", "box", "nav_products"], ["supply", "sparkle", "nav_supply"], ["lives", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["settle", "coins", "nav_settle"], ["corp", "building", "nav_corp"], ["notify", "bell", "nav_notify"]];
     }
-    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["supply", "sparkle", "nav_supply"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"]];
+    return [["dash", "grid", "nav_dash"], ["mypage", "shield", "nav_partners"], ["supply", "sparkle", "nav_supply"], ["myproducts", "box", "nav_products"], ["mylive", "live", "nav_live"], ["orders", "cart", "nav_orders"], ["mysettle", "coins", "nav_settle"], ["notify", "bell", "nav_notify"]];
   }
   function shell(content) {
     const s = ST.session();
@@ -395,6 +396,7 @@ window.B2B_APP = (function () {
       case "settle": body = window.B2B_VIEWS.settle(); break;
       case "mysettle": body = window.B2B_VIEWS.mysettle(); break;
       case "corp": body = window.B2B_VIEWS.corp ? window.B2B_VIEWS.corp() : emptyBox("기업 전용 · 폐쇄몰 모듈을 불러오지 못했습니다"); break;
+      case "notify": body = window.B2B_VIEWS.notify ? window.B2B_VIEWS.notify() : emptyBox("알림 · 메시징 모듈을 불러오지 못했습니다"); break;
       default: body = dash();
     }
     root.innerHTML = shell(body);

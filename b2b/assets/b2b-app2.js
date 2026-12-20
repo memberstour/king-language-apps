@@ -620,6 +620,54 @@
     return d.orders.filter(function (x) { return x.id === id; })[0] ||
       (d.corpOrders || []).filter(function (x) { return x.id === id; })[0] || null;
   }
+  /* ---------- 🔔 알림 · 예약금 입금 확인 (OMS ↔ 알림 센터 연동) ---------- */
+  function notifyApi() { return window.B2B_NOTIFY || null; }
+  function depositBlock(o) {
+    const N = notifyApi();
+    if (!N) return "";
+    const dep = o.deposit;
+    if (o.status === "canceled") {
+      return (dep && dep.paid)
+        ? '<div class="bnt-dep paid" data-dep="refund"><div class="bnt-dep-h"><span class="bchip red">💳 예약금 입금 후 취소 · 환불</span><b>' + won(dep.amount) + '</b><span>입금자 ' + esc(dep.payer) + ' · 환불 규정에 따라 반환 처리</span></div></div>'
+        : "";
+    }
+    if (dep && dep.paid) {
+      const total = N.orderTotal(o);
+      return '<div class="bnt-dep paid" data-dep="paid"><div class="bnt-dep-h"><span class="bchip green">💳 예약금 입금 완료</span><b>' + won(dep.amount) + '</b>' +
+        '<span>입금자 ' + esc(dep.payer) + ' · 잔금기한 ' + esc(APP.dLbl(dep.dueISO)) + ' · 잔금 ' + won(Math.max(0, total - dep.amount)) + '</span></div>' +
+        '<div class="btiny">예약금 입금 확인 알림이 고객·판매사·파트너사에게 자동 발송되어 발송 로그에 적재되었습니다.</div></div>';
+    }
+    const defAmt = N.defaultDeposit(o), defPayer = N.custName(o), defDue = N.defaultDue(o);
+    return '<div class="bnt-dep" data-dep="pending"><div class="bnt-dep-h"><span class="bchip amber">💳 예약금 입금 대기</span>' +
+      '<span class="btiny">금액·입금자·잔금일을 지정하고 「💳 예약금 입금 확인」을 누르면 3종 알림이 즉시 발송됩니다.</span></div>' +
+      '<div class="bnt-dep-f">' +
+      '<label class="bfield"><span>예약금 (₩)</span><input id="od_' + esc(o.id) + '_amt" type="number" min="0" step="1000" value="' + defAmt + '"></label>' +
+      '<label class="bfield"><span>입금자</span><input id="od_' + esc(o.id) + '_payer" value="' + esc(defPayer) + '"></label>' +
+      '<label class="bfield"><span>잔금기한</span><input id="od_' + esc(o.id) + '_due" type="date" value="' + esc(defDue) + '"></label>' +
+      '<button class="bbtn sm primary bnt-dep-btn" type="button" data-b="oDeposit" data-id="' + esc(o.id) + '">💳 예약금 입금 확인</button>' +
+      '</div></div>';
+  }
+  function fireOrderNotify(trigger, o, extra) {
+    const N = notifyApi();
+    if (!N) return null;
+    const opts = Object.assign({ source: "oms" }, extra || {});
+    const res = N.fire(trigger, o, opts);
+    o.notified = o.notified || {};
+    o.notified[trigger] = Date.now();
+    return res;
+  }
+  function afterOrderNotify(res, label) {
+    if (!res || !res.items.length || !window.B2B_NOTIFY_UI) return;
+    window.B2B_NOTIFY_UI.setLastGroup(res.groupId);
+    window.B2B_NOTIFY_UI.UI.previewGroup = res.groupId;
+    window.B2B_NOTIFY_UI.toast("🔔 " + esc(label) + " 알림 <b>" + res.items.length + "건</b> 자동 발송 — 발송 로그 적재 완료" +
+      '<button class="bbtn xs line" type="button" data-b="nToastOpen" data-g="' + esc(res.groupId) + '">미리보기</button>');
+    setTimeout(function () {
+      const p = document.getElementById("bntOmsPanel");
+      if (p && p.scrollIntoView) { try { p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+    }, 60);
+  }
+
   function ordersView() {
     const s = ST.session();
     if (s.role === "partner") {
@@ -629,7 +677,8 @@
     }
     const list = APP.db().orders.slice().reverse().concat(corpOrdersSorted());
     if (!list.length) return APP.emptyBox(t("no_orders"));
-    return list.map(function (o) { return o.corpId ? corpOrderCard(o) : orderCard(o); }).join("");
+    const panel = window.B2B_NOTIFY_UI ? window.B2B_NOTIFY_UI.omsPanel() : "";
+    return panel + list.map(function (o) { return o.corpId ? corpOrderCard(o) : orderCard(o); }).join("");
   }
   function corpOrderCard(o) {
     const CORP = window.B2B_CORP;
@@ -651,10 +700,12 @@
       "<div><span>수량 · 단가</span><b>" + o.units + " × " + won(o.unitPrice) + "</b></div>" +
       "<div><span>" + esc(t("total")) + "</span><b>" + won(o.total) + "</b></div>" +
       "</div>" +
+      depositBlock(o) +
       ((o.flags && o.flags.length) ? '<div class="bc-flags">' + o.flags.map(function (f) { return '<span class="bc-flag">⚠️ ' + esc(f.msg) + "</span>"; }).join("") + "</div>" : "") +
       '<div class="bbtn-row4">' +
       (next ? '<button class="bbtn primary" type="button" data-b="oAdvance" data-id="' + esc(o.id) + '">' + ic("check", 14) + esc(t(APP.ST_O[next])) + "</button>" : "") +
       '<button class="bbtn sm line" type="button" data-b="oVoucher" data-id="' + esc(o.id) + '">' + ic("qr", 14) + esc(t("o_voucher")) + "</button>" +
+      (["confirmed", "ongoing"].indexOf(o.status) >= 0 ? '<button class="bbtn sm line" type="button" data-b="oRemind" data-id="' + esc(o.id) + '">⏰ D-1 리마인드</button>' : "") +
       (["new", "confirmed", "ongoing"].indexOf(o.status) >= 0 ? '<button class="bbtn sm red" type="button" data-b="oCancel" data-id="' + esc(o.id) + '">' + esc(t("o_cancel")) + "</button>" : "") +
       "</div></div>";
   }
@@ -682,6 +733,7 @@
           '<div><span>판매 스토어</span><b>' + esc(o.store || '-') + '</b></div>' +
           '</div>'
         : '') +
+      depositBlock(o) +
       '<div class="bassign">' +
       '<label class="bfield"><span>' + esc(t("o_driver")) + '</span><input id="od_' + esc(o.id) + '_d" value="' + esc(o.driver || "") + '" placeholder="예) 김기사 (발렌 22가 7182)"></label>' +
       '<label class="bfield"><span>' + esc(t("o_guide")) + '</span><input id="od_' + esc(o.id) + '_g" value="' + esc(o.guide || "") + '" placeholder="예) 정가이드 (영어)"></label>' +
@@ -690,6 +742,7 @@
       (next ? '<button class="bbtn primary" type="button" data-b="oAdvance" data-id="' + esc(o.id) + '">' + ic("check", 14) + esc(t(APP.ST_O[next])) + "</button>" : "") +
       '<button class="bbtn sm line" type="button" data-b="oVoucher" data-id="' + esc(o.id) + '">' + ic("qr", 14) + esc(t("o_voucher")) + "</button>" +
       '<button class="bbtn sm line" type="button" data-b="oInvoice" data-id="' + esc(o.id) + '">' + ic("doc", 14) + esc(t("o_invoice")) + "</button>" +
+      (["confirmed", "ongoing"].indexOf(o.status) >= 0 ? '<button class="bbtn sm line" type="button" data-b="oRemind" data-id="' + esc(o.id) + '">⏰ D-1 리마인드</button>' : "") +
       (["new", "confirmed", "ongoing"].indexOf(o.status) >= 0 ? '<button class="bbtn sm red" type="button" data-b="oCancel" data-id="' + esc(o.id) + '">' + esc(t("o_cancel")) + "</button>" : "") +
       "</div></div>";
   }
@@ -705,14 +758,60 @@
     const o = findOrder(el.dataset.id);
     if (!o) return;
     const next = { new: "confirmed", confirmed: "ongoing", ongoing: "done" }[o.status];
-    if (next) { o.status = next; ST.save(); render(); }
+    if (!next) return;
+    o.status = next;
+    /* ③ 최종 확정: new → confirmed 전환 시 고객(확정 바우처)·파트너사(정산 예정) 알림 자동 발송 */
+    let res = null;
+    if (next === "confirmed" && !(o.notified && o.notified.confirmed)) res = fireOrderNotify("confirmed", o);
+    ST.save();
+    if (res) afterOrderNotify(res, "최종 확정");
+    render();
+  };
+  A.oDeposit = function (el) {
+    const o = findOrder(el.dataset.id);
+    if (!o) return;
+    if (o.deposit && o.deposit.paid) return;
+    const N = notifyApi();
+    const amtEl = document.getElementById("od_" + o.id + "_amt");
+    const payerEl = document.getElementById("od_" + o.id + "_payer");
+    const dueEl = document.getElementById("od_" + o.id + "_due");
+    const total = N ? N.orderTotal(o) : (o.retail != null ? o.retail : (o.total || 0));
+    let amount = amtEl ? Number(String(amtEl.value).replace(/[^0-9.]/g, "")) : 0;
+    if (!(amount > 0)) amount = N ? N.defaultDeposit(o) : Math.round(total * 0.1);
+    const payer = (payerEl && String(payerEl.value).trim()) || (N ? N.custName(o) : (o.customer || "-"));
+    const dueISO = (dueEl && dueEl.value) || (N ? N.defaultDue(o) : ST.iso(3));
+    o.deposit = { paid: true, amount: amount, payer: payer, paidAt: Date.now(), dueISO: dueISO };
+    /* ② 예약금 입금 확인 → 고객(영수증·잔금기한) + 판매사(수배/출발 준비 개시) + 파트너사(마진/커미션 확정 대기) */
+    let res = null;
+    if (N) res = fireOrderNotify("deposit", o, { deposit: o.deposit });
+    if (res && window.B2B_NOTIFY_UI) {
+      window.B2B_NOTIFY_UI.UI.lastGroup = res.groupId;
+      window.B2B_NOTIFY_UI.UI.previewGroup = res.groupId;
+    }
+    ST.save();
+    if (res) afterOrderNotify(res, "예약금 입금 확인");
+    render();
+  };
+  A.oRemind = function (el) {
+    const o = findOrder(el.dataset.id);
+    if (!o) return;
+    /* ④ 출발 1일 전 리마인드 → 고객(집합 장소·담당/가이드) + 판매사(최종 인원·특이사항 재확인) */
+    const res = fireOrderNotify("remind", o);
+    ST.save();
+    if (res) afterOrderNotify(res, "출발 1일 전 리마인드");
+    render();
   };
   A.oCancel = function (el) {
     const o = findOrder(el.dataset.id);
     if (!o) return;
     if (!confirm("이 오더를 취소·환불 처리합니까?")) return;
-    o.status = "canceled"; o.refund = o.retail;
-    ST.save(); render();
+    o.status = "canceled"; o.refund = o.retail != null ? o.retail : (o.total || 0);
+    /* ⑤ 취소 · 환불 → 고객(환불 규정·예약금 반환) + 판매사/파트너사(취소 통보) */
+    let res = null;
+    if (!(o.notified && o.notified.canceled)) res = fireOrderNotify("canceled", o);
+    ST.save();
+    if (res) afterOrderNotify(res, "취소 · 환불");
+    render();
   };
   A.oVoucher = function (el) {
     const o = findOrder(el.dataset.id);

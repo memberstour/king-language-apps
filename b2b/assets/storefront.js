@@ -177,6 +177,8 @@
       status: "new", driver: "", guide: "", settled: false, createdAt: Date.now()
     };
     db.orders.push(order);
+    /* ① 예약 접수 → 고객·판매사·파트너사 알림 3종 자동 적재 */
+    if (window.B2B_NOTIFY) window.B2B_NOTIFY.fire("booked", order, { source: "store" });
     last = order;
     cur = null;
     ST.save();

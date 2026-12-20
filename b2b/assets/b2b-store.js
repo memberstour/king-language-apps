@@ -264,7 +264,7 @@ window.B2B_STORE = (function () {
     };
     const O5 = {
       id: nextId("o"), no: docNo(), partnerId: P2.id, productId: PR2.id, channel: "outbound",
-      source: "b2b", title: PR2.titleKo, customer: "Moon couple (walk-in)", pax: 2, dateISO: iso(9),
+      source: "b2b", title: PR2.titleKo, customer: "Moon couple (walk-in)", pax: 2, dateISO: iso(9), lang: "en",
       passport: "-", flight: "KE631 예약대기", requests: "_vegan meal x2",
       retail: PR2.retail * 2, wholesale: PR2.wholesale * 2, cost: PR2.cost * 2,
       status: "new", driver: "", guide: "", settled: false
