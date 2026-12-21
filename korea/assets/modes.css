@@ -251,3 +251,20 @@ html[dir="rtl"] .hero-sub,html[dir="rtl"] .hero-route,html[dir="rtl"] .m-hero-s{
 html[dir="rtl"] .hero-stat b,html[dir="rtl"] .hero-stat span{unicode-bidi:plaintext}
 /* photo helper classes never collide with .card / .sheet */
 .ph-img{max-height:none !important;padding:0 !important;border-radius:0 !important}
+
+/* ---------- Korea Pass GOLF 전용관 연결 배너 (아웃바운드 홈·투어) ---------- */
+.golf-banner{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:18px;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,#0E3B2A 0%,#0E6B45 55%,#0A3F5C 100%);
+  border:1px solid rgba(200,241,105,.35);
+  box-shadow:0 18px 38px -26px rgba(14,107,69,.95);margin:2px 0 12px;
+}
+.golf-banner:active{transform:scale(.99)}
+.golf-banner-ic{
+  width:36px;height:36px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:rgba(200,241,105,.18);color:#C8F169;
+}
+.golf-banner-k{font-size:9.2px;letter-spacing:.1em;text-transform:uppercase;color:#C8F169;font-weight:800}
+a.golf-entry{border-color:#9AD7B8;background:#F4FBF7;text-decoration:none;margin-bottom:6px}
+a.golf-entry .adm-entry-ic{background:#E3F6EC;color:#0E6B45}

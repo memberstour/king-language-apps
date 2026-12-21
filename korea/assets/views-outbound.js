@@ -43,6 +43,13 @@
       '<span class="ai-banner-s">자유 · 패키지 · 골프 · 허니문 · 출장</span></span>' +
       '<span class="ai-banner-go">' + ic("chevron", 17) + "</span></button>" +
 
+      '<a class="golf-banner" href="../golf/" data-testid="golf-home-link">' +
+      '<span class="golf-banner-ic">' + ic("golf", 19) + "</span>" +
+      '<span class="ai-banner-body"><span class="golf-banner-k">KOREA PASS GOLF 전용관</span>' +
+      '<span class="ai-banner-t">해외 골프 패키지 6종 · 1분 맞춤 견적</span>' +
+      '<span class="ai-banner-s">광저우 72홀 · 구마모토 아소 온천 · 가고시마 · 다낭 · 치앙마이 · 삿포로</span></span>' +
+      '<span class="ai-banner-go">' + ic("chevron", 17) + "</span></a>" +
+
       '<section class="m-sec"><div class="m-sec-head"><div><h2>출국 필수 준비</h2><p>예약하고 QR·바우처로 받으세요</p></div></div>' +
       '<div class="tiles">' + tiles.map(function (t) {
         return '<button class="tile" type="button" data-mact="' + t.act + '"' + (t.tab ? ' data-tab="' + t.tab + '"' : "") + ">" +
@@ -74,7 +81,12 @@
   /* ---------------- tours ---------------- */
   function tours() {
     return MI.toursView("outbound") +
-      '<div style="padding:0 0 4px"><button class="adm-entry" type="button" data-mact="ob2b">' +
+      '<div style="padding:0 0 4px"><a class="adm-entry golf-entry" href="../golf/" data-testid="golf-tours-link">' +
+      '<span class="adm-entry-ic">' + ic("golf", 15) + "</span>" +
+      '<span class="adm-entry-t">해외 골프 패키지 전용관</span>' +
+      '<span class="adm-entry-s">6개 지역 54~72홀 · 1분 맞춤 견적</span>' +
+      '<span class="adm-entry-go">' + ic("chevron", 15) + "</span></a>" +
+      '<button class="adm-entry" type="button" data-mact="ob2b">' +
       '<span class="adm-entry-ic">' + ic("doc", 15) + "</span>" +
       '<span class="adm-entry-t">단체 · 출장 · 학회 견적</span>' +
       '<span class="adm-entry-s">항공·호텔·통역·차량까지 부가세 포함 견적서(PDF)</span>' +
